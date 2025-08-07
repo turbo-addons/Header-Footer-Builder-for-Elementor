@@ -1,0 +1,69 @@
+<?php
+/**
+ * ============================
+ * 1. TA Templates Admin Menu
+ * ============================
+ */
+add_action('admin_menu', function () {
+    add_menu_page(
+        __('TA Templates', 'turbo-header-footer-builder-for-elementor'),
+        __('TA Templates', 'turbo-header-footer-builder-for-elementor'),
+        'manage_options',
+        'ta_templates',
+        function() {
+            // Render the templates page content
+            echo '<div class="">';
+               echo '<h1>' . esc_html__( 'TA Templates', 'turbo-header-footer-builder-for-elementor' ) . '</h1>';
+                echo '<p>' . esc_html__( 'Welcome to TA Templates. Here you can manage your header and footer templates.', 'turbo-header-footer-builder-for-elementor' ) . '</p>';
+            echo '</div>';
+        },
+        TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turboFile.svg',
+        21
+    );
+});
+
+
+/**
+ * ======================================================
+ * 4. Inject Settings Form Above the Template Post List
+ * ======================================================
+ */
+add_action('all_admin_notices', function () {
+    global $pagenow, $post_type;
+    if ($pagenow === 'edit.php' && $post_type === 'trad_single_template') {
+        trad_render_template_settings_page();
+    }
+});
+
+
+/**
+ * ==================================
+ * 8. Elementor and WC Styling Support
+ * ==================================
+ */
+
+add_action('elementor/init', function () {
+    add_post_type_support('trad_single_template', 'elementor');
+});
+if (class_exists('WooCommerce')) {
+add_action('wp_enqueue_scripts', function () {
+
+    if (is_product()) {
+        \Elementor\Plugin::instance()->frontend->enqueue_styles();
+        if (function_exists('is_woocommerce') && is_woocommerce()) {
+            wp_enqueue_style('woocommerce-general');
+            wp_enqueue_style('woocommerce-layout');
+            wp_enqueue_style('woocommerce-smallscreen');
+        }
+    }
+    
+});
+}
+if (class_exists('WooCommerce')) {
+add_action('wp_footer', function () {
+    if (is_product() && class_exists('\Elementor\Plugin')) {
+        \Elementor\Plugin::instance()->frontend->enqueue_scripts();
+    }
+});
+}
+add_filter('elementor/frontend/print_css', '__return_true');

@@ -1,0 +1,230 @@
+<?php
+/**
+ * Plugin Name: Header Footer Builder for Elementor
+ * Plugin URI: https://turbo-addons.com/
+ * Description: Create and manage your website's header and footer sections with ease using Elementor.
+ * Version: 1.0.0
+ * Elementor tested up to: 3.27.4
+ * Author: turbo addons 
+ * Author URI: https://turbo-addons.com/pricing/
+ * License: GPLv3
+ * License URI: https://opensource.org/licenses/GPL-3.0
+ * Text Domain: turbo-header-footer-builder-for-elementor
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Main Plugin Class
+ * @since 1.0.0
+ */
+final class TA_Header_Footer_Builder_For_Elementor {
+    const TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION = '3.0.0';
+    const TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION = '7.4';
+    
+    private static $_instance = null;
+
+    /**
+     * Singleton Instance Method
+     * @since 1.0.0
+     */
+    public static function instance() {
+        if ( is_null( self::$_instance ) ) {
+            self::$_instance = new self();
+        }
+        return self::$_instance;
+    }
+
+    /**
+     * Constructor
+     * @since 1.0.0
+     */
+    public function __construct() {
+        $this->define_constants();
+        add_action( 'wp_enqueue_scripts', [ $this, 'ta_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
+        add_action( 'init', [ $this, 'ta_header_footer_builder_for_elementor_load_textdomain' ] );
+        add_action( 'plugins_loaded', [ $this, 'init' ] );
+        add_action( 'elementor/editor/wp_head', [ $this, 'ta_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
+    }
+
+    /**
+     * Define Plugin Constants
+     * @since 1.0.0
+     */
+    private function define_constants() {
+        define( 'TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
+        define( 'TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+        define( 'TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.0.0' );
+    }
+
+    /**
+     * Enqueue Scripts & Styles
+     * @since 1.0.0
+     */
+    public function ta_header_footer_builder_for_elementor_enqueue_scripts_styles() {   
+        // turbo header footer css //
+        wp_enqueue_style( 'thfb-header-style', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-style.css', [], filemtime( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/turbo-header-style.css' ), 'all' );
+        
+        // turbo header footer js //
+        wp_enqueue_script( 'thfb-header-behavior', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-behavior.js', ['jquery'], filemtime( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/js/turbo-header-behavior.js' ), true );
+    }
+
+    /**
+     * Enqueue Styles For Widget Icon
+     * @since 1.0.0
+    */
+    public function ta_header_footer_builder_for_elementor_editor_icon_enqueue_scripts() {
+        wp_enqueue_style( 'thfb-editor-icon', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/editor-warning.css', [], filemtime( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/editor-warning.css' ), 'all' );
+    }
+
+    /**
+     * Load Text Domain for Translations
+     * @since 1.0.0
+     */
+    public function ta_header_footer_builder_for_elementor_load_textdomain() {
+        load_plugin_textdomain( 'turbo-header-footer-builder-for-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    }
+
+    /**
+     * Initialize the plugin
+     * @since 1.0.0
+     */
+    public function init() {
+        if ( ! did_action( 'elementor/loaded' ) ) {
+            add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_missing_main_plugin' ] );
+            return;
+        }
+
+        if ( ! version_compare( ELEMENTOR_VERSION, self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION, '>=' ) ) {
+            add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version' ] );
+            return;
+        }
+
+        if ( ! version_compare( PHP_VERSION, self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION, '>=' ) ) {
+            add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_minimum_php_version' ] );
+            return;
+        }
+
+        // Load header and footer template functionality
+        $this->load_header_footer_templates();
+    }
+
+    /**
+     * Load Header and Footer Template Files
+     * @since 1.0.0
+     */
+    private function load_header_footer_templates() {
+        // Load header template functionality
+        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-builder/turbo-header-template.php';
+        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-builder/turbo-header-render.php';
+        
+        // Load footer template functionality
+        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/footer-builder/turbo-footer-template.php';
+        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/footer-builder/turbo-footer-render.php';
+        
+        // Load admin menu functionality
+        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-footer-menu/header-footer-menu.php';
+    }
+
+    /**
+     * Admin Notice for Missing Elementor
+     * @since 1.0.0
+     */
+    public function ta_header_footer_builder_for_elementor_admin_notice_missing_main_plugin() {
+        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
+            return; // Nonce verification failed
+        }
+
+        if ( isset( $_GET['activate'] ) ) {
+            unset( $_GET['activate'] );
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Header Footer Builder), 2: Dependency name (Elementor) */
+                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>'
+            ) )
+        );
+     }
+
+    /**
+     * Admin Notice for Minimum Elementor Version
+     * @since 1.0.0
+     */
+    public function ta_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version() {
+        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
+            return; // Nonce verification failed
+        }
+
+        if ( isset( $_GET['activate'] ) ) {
+            unset( $_GET['activate'] );
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Header Footer Builder), 2: Dependency name (Elementor), 3: Minimum required Elementor version */
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                esc_html( self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION )
+            ) )
+        );
+    }
+
+    /**
+     * Admin Notice for Minimum PHP Version
+     * @since 1.0.0
+     */
+    public function ta_header_footer_builder_for_elementor_admin_notice_minimum_php_version() {
+        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
+            return; // Nonce verification failed
+        }
+
+        if ( isset( $_GET['activate'] ) ) {
+            unset( $_GET['activate'] );
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Header Footer Builder), 2: Software name (PHP), 3: Minimum required PHP version */
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'PHP', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                esc_html( self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION )
+            ) )
+        );
+    }
+}
+
+/**
+ * Initializes the Plugin
+ * @since 1.0.0
+ */
+/**
+ * Initializes the Plugin only if Turbo Addons Pro is NOT active
+ */
+function ta_header_footer_builder_for_elementor() {
+    // If Turbo Addons Pro is active, do NOT load anything
+    if ( class_exists( 'TRAD_Turbo_Addons_Pro' ) ) {
+        // Optional admin notice to inform user
+        add_action( 'admin_notices', function () {
+            echo '<div class="notice notice-warning is-dismissible">';
+            echo '<p><strong>Turbo Addons Pro</strong> is active. <strong>Header Footer Builder for Elementor</strong> features are disabled to prevent conflicts.</p>';
+            echo '</div>';
+        } );
+
+        return;
+    }
+
+    return TA_Header_Footer_Builder_For_Elementor::instance();
+}
+
+ta_header_footer_builder_for_elementor();
+

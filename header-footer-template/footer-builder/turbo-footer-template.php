@@ -1,0 +1,390 @@
+<?php
+if (!defined('ABSPATH')) exit;
+
+/**
+ * 1. Register Footer Template CPT
+ */
+add_action('init', function () {
+    register_post_type('trad_footer_template', [
+        'labels' => [
+            'name' => __('Footer Templates', 'turbo-header-footer-builder-for-elementor'),
+            'singular_name' => __('Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'menu_name' => __('Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'add_new' => __('Add Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'add_new_item' => __('Add New Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'edit_item' => __('Edit Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'new_item' => __('New Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'view_item' => __('View Footer Template', 'turbo-header-footer-builder-for-elementor'),
+            'all_items' => __('Footer Templates', 'turbo-header-footer-builder-for-elementor'),
+        ],
+        'public' => true,
+        'show_ui' => true,
+        'show_in_menu' => 'ta_templates',
+        'supports' => ['title', 'editor', 'elementor'],
+        'exclude_from_search' => true,
+        'show_in_rest' => true,
+        'rewrite' => false,
+        'capability_type' => 'post',
+    ]);
+});
+
+/**
+ * 2. Enable Elementor support
+ */
+add_action('elementor/init', function () {
+    add_post_type_support('trad_footer_template', 'elementor');
+});
+
+/**
+ * 3. Inject Footer Template Popup Modal
+ */
+add_action('admin_footer-edit.php', 'trad_render_footer_template_popup');
+function trad_render_footer_template_popup() {
+    $screen = get_current_screen();
+    if ($screen->post_type !== 'trad_footer_template') return;
+
+    $pages = get_pages();
+    ?>
+    <div id="trad-footer-template-popup" class="trad-header-popup-overlay" style="display:none;">
+        <div class="trad-header-popup-modal">
+            <div class="modal-header-style">
+                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Create New Footer', 'turbo-header-footer-builder-for-elementor'); ?></h2>
+                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'turbo-header-footer-builder-for-elementor'); ?>">
+            </div>
+
+            <!-- Footer Title Input -->
+            <p class="header-title-modal">Footer Name</p>
+            <input type="text" id="trad-footer-template-title" placeholder="Type footer name" />
+
+            <!-- Include Pages Selector -->
+           <div class="modal-include-exclude-style">
+             <label><?php esc_html_e('Include Pages:', 'turbo-header-footer-builder-for-elementor'); ?></label><br>
+            <!-- select all page// -->
+            <label><input type="checkbox" id="select_all_include_footer"> Select All</label><br>
+           </div>
+
+            <select class="trad-footer-template-title" id="trad_footer_include_pages" multiple>
+                <?php foreach ($pages as $page): ?>
+                    <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
+                <?php endforeach; ?>
+            </select>
+            
+            <!-- New: Display On -->
+            <div class="modal-include-exclude-style">
+                <label><?php esc_html_e('Set Display Condition:', 'turbo-header-footer-builder-for-elementor'); ?></label>
+            </div>
+
+            <select id="trad_footer_display_targets" multiple>
+                <option value="entire_site"><?php esc_html_e('Entire Site', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                <option value="all_posts"><?php esc_html_e('All Blog Posts', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                <option value="all_archives"><?php esc_html_e('All Archive Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+
+                <?php if (class_exists('WooCommerce')) : ?>
+                    <option value="all_products"><?php esc_html_e('All WooCommerce Products', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_woo"><?php esc_html_e('All WooCommerce Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                <?php endif; ?>
+            </select>
+
+            <!-- Exclude Pages Selector -->
+             <div class="modal-include-exclude-style">
+                <label><?php esc_html_e('Exclude Pages:', 'turbo-header-footer-builder-for-elementor'); ?></label><br>
+                <label><input type="checkbox" id="select_all_exclude_footer"> Select All</label><br>
+             </div>
+           
+            <select id="trad_footer_exclude_pages" multiple style="width:100%; min-height:100px;">
+                <?php foreach ($pages as $page): ?>
+                    <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
+                <?php endforeach; ?>
+            </select>
+
+            <!-- Buttons --submit and cancel -->
+            <div class="trad-header-popup-actions" style="margin-top: 15px;">
+                <button class="button trad-header-creat-edit-button" id="trad-create-footer-template"><?php esc_html_e('Create', 'turbo-header-footer-builder-for-elementor'); ?></button>
+                <button class="button trad-header-cancel-button" id="trad-cancel-footer-template"><?php esc_html_e('Cancel', 'turbo-header-footer-builder-for-elementor'); ?></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Conditions Modal -->
+    <div id="trad-footer-conditions-modal" class="trad-header-popup-overlay" style="display:none;">
+        <div class="trad-header-popup-modal">
+            <div class="modal-header-style">
+                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Edit Footer Conditions', 'turbo-header-footer-builder-for-elementor'); ?></h2>
+                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'turbo-header-footer-builder-for-elementor'); ?>">
+            </div>
+
+            <div class="modal-display-conditions-field-style">
+                <input type="hidden" id="trad_footer_conditions_post_id" value="">
+
+                <label><strong>Include Pages:</strong></label>
+                <select id="trad_footer_edit_include_pages" multiple style="width:100%; min-height:100px;">
+                    <?php foreach ($pages as $page): ?>
+                        <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
+                    <?php endforeach; ?>
+                </select>
+                 <!-- New: Display On -->
+                <div class="modal-include-exclude-style">
+                    <label><?php esc_html_e('Set Display Condition:', 'turbo-header-footer-builder-for-elementor'); ?></label>
+                </div>
+
+                <select id="trad_footer_edit_display_targets" multiple>
+                    <option value="entire_site"><?php esc_html_e('Entire Site', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_posts"><?php esc_html_e('All Blog Posts', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_archives"><?php esc_html_e('All Archive Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+
+                    <?php if (class_exists('WooCommerce')) : ?>
+                        <option value="all_products"><?php esc_html_e('All WooCommerce Products', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                        <option value="all_woo"><?php esc_html_e('All WooCommerce Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                    <?php endif; ?>
+                </select>
+            </div>
+
+            <div class="modal-display-conditions-field-style">
+            <label><strong>Exclude Pages:</strong></label>
+                <select id="trad_footer_edit_exclude_pages" multiple style="width:100%; min-height:100px;">
+                    <?php foreach ($pages as $page): ?>
+                        <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
+                    <?php endforeach; ?>
+                </select>   
+            </div>
+
+            <div class="trad-header-popup-actions">
+                <div>
+                    <button class="button trad-header-creat-edit-button" id="trad-save-footer-condition-edit"><?php esc_html_e('Update', 'turbo-header-footer-builder-for-elementor'); ?></button>
+                </div>
+                <button class="button trad-header-cancel-button" id="trad-cancel-footer-condition-edit"><?php esc_html_e('Cancel', 'turbo-header-footer-builder-for-elementor'); ?></button>
+            </div>
+        </div>
+    </div>
+    <?php
+}
+
+/**
+ * 4. Note: Default Add New Button is now used and intercepted by JavaScript
+ */
+
+/**
+ * 5. AJAX Create Footer Template
+ */
+add_action('wp_ajax_trad_create_footer_template', function () {
+    check_ajax_referer('trad_save_conditions_nonce', '_ajax_nonce');
+
+    $title = '';
+
+    if ( isset( $_POST['title'] ) ) {
+        $title = sanitize_text_field( wp_unslash( $_POST['title'] ) );
+    }
+    $post_id = wp_insert_post([
+        'post_type' => 'trad_footer_template',
+        'post_title' => $title,
+        'post_status' => 'publish',
+    ]);
+
+    if ($post_id) {
+        // ✅ Save include/exclude pages
+        $include_pages = array_map('intval', $_POST['include_pages'] ?? []);
+        $exclude_pages = array_map('intval', $_POST['exclude_pages'] ?? []);
+        // $display_targets = array_map('sanitize_text_field', $_POST['display_targets'] ?? []);
+        $display_targets = [];
+        if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
+            $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
+        }
+        update_post_meta($post_id, '_trad_include_pages', $include_pages);
+        update_post_meta($post_id, '_trad_exclude_pages', $exclude_pages);
+        update_post_meta($post_id, '_trad_display_targets', $display_targets);
+
+        wp_send_json_success([
+            'edit_url' => admin_url("post.php?post={$post_id}&action=elementor")
+        ]);
+    } else {
+        wp_send_json_error(['message' => 'Failed to create footer template.']);
+    }
+});
+
+/**
+ * 6. AJAX Save Footer Conditions
+ */
+add_action('wp_ajax_trad_save_footer_conditions', function () {
+    check_ajax_referer('trad_save_conditions_nonce');
+
+    $post_id = 0;
+    if ( isset( $_POST['post_id'] ) ) {
+        $post_id = intval( wp_unslash( $_POST['post_id'] ) );
+    }
+    $include_pages = array_map('intval', $_POST['include_pages'] ?? []);
+    $exclude_pages = array_map('intval', $_POST['exclude_pages'] ?? []);
+    // $display_targets = array_map('sanitize_text_field', $_POST['display_targets'] ?? []);
+    $display_targets = [];
+    if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
+        $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
+    }
+    
+    update_post_meta($post_id, '_trad_display_targets', $display_targets);
+    update_post_meta($post_id, '_trad_include_pages', $include_pages);
+    update_post_meta($post_id, '_trad_exclude_pages', $exclude_pages);
+
+    wp_send_json_success(['message' => 'Conditions saved']);
+});
+
+/**
+ * 7. AJAX Load Footer Conditions Modal
+ */
+/**
+ * 7. AJAX Load Footer Conditions Modal
+ */
+add_action('wp_ajax_trad_get_footer_conditions_popup', function () {
+    check_ajax_referer('trad_save_conditions_nonce');
+    // $post_id = intval($_POST['post_id']);
+    $post_id = 0;
+    if ( isset( $_POST['post_id'] ) ) {
+        $post_id = intval( wp_unslash( $_POST['post_id'] ) );
+    }
+    $include_pages = get_post_meta($post_id, '_trad_include_pages', true) ?: [];
+    $exclude_pages = get_post_meta($post_id, '_trad_exclude_pages', true) ?: [];
+    $display_targets = get_post_meta($post_id, '_trad_display_targets', true) ?: [];
+
+    wp_send_json_success([
+        'include' => array_map('strval', $include_pages),
+        'exclude' => array_map('strval', $exclude_pages),
+        'targets' => array_map('strval', $display_targets),
+    ]);
+});
+
+
+/**
+ * 9. Add column in admin table for Edit Conditions
+ */
+add_filter('manage_trad_footer_template_posts_columns', function ($columns) {
+    $columns['trad_footer_display_conditions'] = __('Display Conditions', 'turbo-header-footer-builder-for-elementor');
+    return $columns;
+});
+
+add_action('manage_trad_footer_template_posts_custom_column', function ($column, $post_id) {
+    if ($column === 'trad_footer_display_conditions') {
+        echo '<button type="button" class="button trad-footer-edit-conditions-button" data-post-id="' . esc_attr($post_id) . '">Edit Conditions</button>';
+    }
+}, 10, 2);
+
+/**
+ * 10. Footer Template Matching Function
+ */
+function trad_get_matching_footer_template_id() {
+    if (is_admin() || wp_doing_ajax()) return null;
+
+    $current_page_id = get_queried_object_id();
+    $candidates = get_posts([
+        'post_type'      => 'trad_footer_template',
+        'posts_per_page' => -1,
+        'post_status'    => 'publish',
+        // 'suppress_filters' => true,
+    ]);
+
+    $woo_pages = function_exists('wc_get_page_id') ? [
+        'shop'      => wc_get_page_id('shop'),
+        'cart'      => wc_get_page_id('cart'),
+        'checkout'  => wc_get_page_id('checkout'),
+        'myaccount' => wc_get_page_id('myaccount'),
+    ] : [];
+
+    $global_fallback = null;
+
+    foreach ($candidates as $footer) {
+        $include         = get_post_meta($footer->ID, '_trad_include_pages', true) ?: [];
+        $exclude         = get_post_meta($footer->ID, '_trad_exclude_pages', true) ?: [];
+        $display_targets = get_post_meta($footer->ID, '_trad_display_targets', true) ?: [];
+
+        // Normalize page IDs as int
+        $include = array_map('intval', $include);
+        $exclude = array_map('intval', $exclude);
+
+        // Skip if excluded
+        if (in_array($current_page_id, $exclude)) continue;
+
+        // Match by Display Target
+        if (!empty($display_targets)) {
+            if (in_array('entire_site', $display_targets)) return $footer->ID;
+            if (in_array('all_posts', $display_targets) && is_singular('post')) return $footer->ID;
+            if (in_array('all_products', $display_targets) && is_singular('product')) return $footer->ID;
+            if (in_array('all_archives', $display_targets) && is_archive()) return $footer->ID;
+            if (in_array('all_woo', $display_targets)) {
+                if (
+                    function_exists('is_woocommerce') && is_woocommerce() ||
+                    is_cart() || is_checkout() || is_account_page() ||
+                    is_shop() || is_product() || is_product_category() || is_product_tag()
+                ) {
+                    return $footer->ID;
+                }
+            }
+        }
+
+        // Match by include_pages (including Woo special pages)
+        if ($current_page_id > 0 && !empty($include)) {
+            // Match product single
+            if (is_singular('product') && in_array(get_the_ID(), $include)) {
+                return $footer->ID;
+            }
+
+            // Match Shop archive safely if WooCommerce is active
+            if ( function_exists('is_shop') && is_shop() && in_array($woo_pages['shop'], $include) ) {
+                return $footer->ID;
+            }
+
+            // Match Woo special pages
+            foreach ($woo_pages as $woo_id) {
+                if ($woo_id && in_array($woo_id, $include)) {
+                    if (is_page($woo_id) || is_shop() && $woo_id === wc_get_page_id('shop')) {
+                        return $footer->ID;
+                    }
+                }
+            }
+
+            if (in_array($current_page_id, $include)) {
+                return $footer->ID;
+            }
+        }
+
+        // Save fallback if nothing matched
+        if (empty($include) && empty($display_targets)) {
+            $global_fallback = $footer->ID;
+        }
+    }
+
+    return $global_fallback;
+}
+
+/**
+ * 11. Add body class when footer template is active
+ */
+add_filter('body_class', function ($classes) {
+    if (!is_admin() && !wp_doing_ajax() && function_exists('trad_get_matching_footer_template_id')) {
+        $footer_template_id = trad_get_matching_footer_template_id();
+        if ($footer_template_id) {
+            $classes[] = 'ta-custom-footer-enabled';
+        }
+    }
+    return $classes;
+});
+
+
+/**
+ * 8. Enqueue Scripts and Styles for Footer Template
+ */
+add_action('admin_enqueue_scripts', function ($hook) {
+    if (
+        $hook === 'edit.php' &&
+        isset($_GET['post_type']) && // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $_GET['post_type'] === 'trad_footer_template' // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    ) {
+        // Enqueue Select2
+        wp_enqueue_style('select2', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.css',[],'4.1.0');
+        wp_enqueue_script('select2', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.js', ['jquery'], '4.1.0', true );
+        
+        // Enqueue custom CSS and JS
+        wp_enqueue_style('trad-popup-css', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css', [], TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION);
+        wp_enqueue_script('trad-footer-popup', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-footer-template-popup.js', ['jquery', 'select2'], TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, true);
+        wp_localize_script('trad-footer-popup', 'trad_footer_condition_nonce', [
+            'nonce' => wp_create_nonce('trad_save_conditions_nonce')
+        ]);
+    }
+});
+
