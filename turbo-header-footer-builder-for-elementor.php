@@ -211,17 +211,6 @@ final class TA_Header_Footer_Builder_For_Elementor {
  * Initializes the Plugin only if Turbo Addons Pro is NOT active
  */
 function ta_header_footer_builder_for_elementor() {
-    // If Turbo Addons Pro is active, do NOT load anything
-    if ( class_exists( 'TRAD_Turbo_Addons_Pro' ) ) {
-        // Optional admin notice to inform user
-        add_action( 'admin_notices', function () {
-            echo '<div class="notice notice-warning is-dismissible">';
-            echo '<p><strong>Turbo Addons Pro</strong> is active. <strong>Header Footer Builder for Elementor</strong> features are disabled to prevent conflicts.</p>';
-            echo '</div>';
-        } );
-
-        return;
-    }
 
     return TA_Header_Footer_Builder_For_Elementor::instance();
 }

@@ -6,15 +6,15 @@
  */
 add_action('admin_menu', function () {
     add_menu_page(
-        __('TA Templates', 'turbo-header-footer-builder-for-elementor'),
-        __('TA Templates', 'turbo-header-footer-builder-for-elementor'),
+        __('Turbo H&F Builder', 'turbo-header-footer-builder-for-elementor'),
+        __('Turbo H&F Builder', 'turbo-header-footer-builder-for-elementor'),
         'manage_options',
         'ta_templates',
         function() {
             // Render the templates page content
             echo '<div class="">';
-               echo '<h1>' . esc_html__( 'TA Templates', 'turbo-header-footer-builder-for-elementor' ) . '</h1>';
-                echo '<p>' . esc_html__( 'Welcome to TA Templates. Here you can manage your header and footer templates.', 'turbo-header-footer-builder-for-elementor' ) . '</p>';
+               echo '<h1>' . esc_html__( 'Turbo H&F Builder', 'turbo-header-footer-builder-for-elementor' ) . '</h1>';
+                echo '<p>' . esc_html__( 'Welcome to Turbo H&F Builder. Here you can manage your header and footer templates.', 'turbo-header-footer-builder-for-elementor' ) . '</p>';
             echo '</div>';
         },
         TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turboFile.svg',
