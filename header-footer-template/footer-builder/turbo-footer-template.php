@@ -160,10 +160,6 @@ function trad_render_footer_template_popup() {
 }
 
 /**
- * 4. Note: Default Add New Button is now used and intercepted by JavaScript
- */
-
-/**
  * 5. AJAX Create Footer Template
  */
 add_action('wp_ajax_trad_create_footer_template', function () {
