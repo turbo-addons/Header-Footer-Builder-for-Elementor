@@ -135,7 +135,7 @@ Set up smart display rules for your headers and footers:
 - **Browsers**: Chrome, Firefox, Safari, Edge
 - **Themes**: Compatible with most WordPress themes
 
-## Support & Documentation
+<!-- ## Support & Documentation -->
 
 ### Getting Help:
 - **Documentation**: Visit our comprehensive documentation
