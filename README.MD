@@ -17,27 +17,27 @@ Create stunning, fully customizable headers and footers that perfectly match you
 
 ## Key Features
 
-### 🎨 **Custom Header Builder**
+### **Custom Header Builder**
 - Drag-and-drop header design with Elementor
 - Multiple header templates to choose from
 - Responsive design for all devices
 - Advanced styling options and animations
 - Conditional display rules for different pages
 
-### 🦶 **Custom Footer Builder**
+### **Custom Footer Builder**
 - Create professional footers with ease
 - Multiple footer layout options
 - Widget areas and custom content sections
 
 
-### ⚙️ **Advanced Features**
+### **Advanced Features**
 - **Conditional Logic**: Display different headers/footers based on page type or custom conditions
 - **Template Library**: Pre-built header and footer templates for quick setup
 - **Responsive Design**: Automatically adapts to mobile, tablet, and desktop devices
 - **Performance Optimized**: Lightweight and fast-loading
 - **SEO Friendly**: Clean, semantic HTML output
 
-### 🔧 **Easy Management**
+### **Easy Management**
 - Simple template management system
 - Live preview of changes
 - Version control for templates
