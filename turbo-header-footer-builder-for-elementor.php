@@ -9,12 +9,55 @@
  * Author URI: https://turbo-addons.com/pricing/
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
- * Text Domain: turbo-header-footer-builder-for-elementor
+ * Text Domain: header-footer-builder-for-elementor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
+// Check if Turbo Addons Elementor is active before loading this plugin
+include_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+if ( ! is_plugin_active( 'turbo-addons-elementor/turbo-addons-elementor.php' ) ) {
+
+    // Show admin notice
+    add_action( 'admin_notices', function() {
+    // Install URL with nonce for security
+    $install_url = wp_nonce_url(
+        self_admin_url( 'update.php?action=install-plugin&plugin=turbo-addons-elementor' ),
+        'install-plugin_turbo-addons-elementor'
+    );
+
+    // Activate URL with nonce
+    $activate_url = wp_nonce_url(
+        self_admin_url( 'plugins.php?action=activate&plugin=turbo-addons-elementor%2Fturbo-addons-elementor.php' ),
+        'activate-plugin_turbo-addons-elementor/turbo-addons-elementor.php'
+    );
+
+    echo '<div class="notice notice-error"><p>';
+    esc_html_e( 'To activate "Header Footer Builder for Elementor", you must first install and activate the Turbo Addons Elementor plugin.', 'header-footer-builder-for-elementor' );
+    echo '</p><p>';
+
+    // Check if Turbo Addons Elementor is installed but inactive
+    if ( file_exists( WP_PLUGIN_DIR . '/turbo-addons-elementor/turbo-addons-elementor.php' ) ) {
+        echo '<a href="' . esc_url( $activate_url ) . '" class="button button-primary">' . esc_html__( 'Activate Turbo Addons', 'header-footer-builder-for-elementor' ) . '</a>';
+    } else {
+        echo '<a href="' . esc_url( $install_url ) . '" class="button button-primary">' . esc_html__( 'Install Turbo Addons', 'header-footer-builder-for-elementor' ) . '</a>';
+    }
+
+    echo '</p></div>';
+});
+
+    // Auto-deactivate this plugin
+    add_action( 'admin_init', function() {
+        deactivate_plugins( plugin_basename( __FILE__ ) );
+    });
+
+    // Stop loading further code
+    return;
+}
+
 
 /**
  * Main Plugin Class
@@ -47,8 +90,10 @@ final class TA_Header_Footer_Builder_For_Elementor {
         add_action( 'init', [ $this, 'ta_header_footer_builder_for_elementor_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
         add_action( 'elementor/editor/wp_head', [ $this, 'ta_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
-    }
 
+         // Check if the Free version is active 
+    }
+    
     /**
      * Define Plugin Constants
      * @since 1.0.0
@@ -84,7 +129,7 @@ final class TA_Header_Footer_Builder_For_Elementor {
      * @since 1.0.0
      */
     public function ta_header_footer_builder_for_elementor_load_textdomain() {
-        load_plugin_textdomain( 'turbo-header-footer-builder-for-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+        load_plugin_textdomain( 'header-footer-builder-for-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 
     /**
@@ -145,9 +190,9 @@ final class TA_Header_Footer_Builder_For_Elementor {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Header Footer Builder), 2: Dependency name (Elementor) */
-                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'turbo-header-footer-builder-for-elementor' ),
-                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
-                '<strong>' . esc_html__( 'Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>'
+                esc_html__( '"%1$s" requires %2$s to be installed and activated. Please install and activate %2$s to use all features of %1$s.', 'header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'header-footer-builder-for-elementor' ) . '</strong>'
             ) )
         );
      }
@@ -169,9 +214,9 @@ final class TA_Header_Footer_Builder_For_Elementor {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Header Footer Builder), 2: Dependency name (Elementor), 3: Minimum required Elementor version */
-                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-header-footer-builder-for-elementor' ),
-                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
-                '<strong>' . esc_html__( 'Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
                 esc_html( self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION )
             ) )
         );
@@ -194,9 +239,9 @@ final class TA_Header_Footer_Builder_For_Elementor {
             '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
             wp_kses_post( sprintf(
                 /* translators: 1: Plugin name (Header Footer Builder), 2: Software name (PHP), 3: Minimum required PHP version */
-                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'turbo-header-footer-builder-for-elementor' ),
-                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
-                '<strong>' . esc_html__( 'PHP', 'turbo-header-footer-builder-for-elementor' ) . '</strong>',
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'PHP', 'header-footer-builder-for-elementor' ) . '</strong>',
                 esc_html( self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION )
             ) )
         );

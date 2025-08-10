@@ -7,15 +7,15 @@ if (!defined('ABSPATH')) exit;
 add_action('init', function () {
     register_post_type('trad_header_template', [
         'labels' => [
-            'name' => __('Header Templates', 'turbo-header-footer-builder-for-elementor'),
-            'singular_name' => __('Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'menu_name' => __('Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'add_new' => __('Add Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'add_new_item' => __('Add New Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'edit_item' => __('Edit Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'new_item' => __('New Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'view_item' => __('View Header Template', 'turbo-header-footer-builder-for-elementor'),
-            'all_items' => __('Header Templates', 'turbo-header-footer-builder-for-elementor'),
+            'name' => __('Header Templates', 'header-footer-builder-for-elementor'),
+            'singular_name' => __('Header Template', 'header-footer-builder-for-elementor'),
+            'menu_name' => __('Header Template', 'header-footer-builder-for-elementor'),
+            'add_new' => __('Add Header Template', 'header-footer-builder-for-elementor'),
+            'add_new_item' => __('Add New Header Template', 'header-footer-builder-for-elementor'),
+            'edit_item' => __('Edit Header Template', 'header-footer-builder-for-elementor'),
+            'new_item' => __('New Header Template', 'header-footer-builder-for-elementor'),
+            'view_item' => __('View Header Template', 'header-footer-builder-for-elementor'),
+            'all_items' => __('Header Templates', 'header-footer-builder-for-elementor'),
         ],
         'public' => true,
         'show_ui' => true,
@@ -48,8 +48,8 @@ function trad_render_header_template_popup() {
     <div id="trad-header-template-popup" class="trad-header-popup-overlay" style="display:none;">
         <div class="trad-header-popup-modal">
             <div class="modal-header-style">
-                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Create New Header', 'turbo-header-footer-builder-for-elementor'); ?></h2>
-                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'turbo-header-footer-builder-for-elementor'); ?>">
+                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Create New Header', 'header-footer-builder-for-elementor'); ?></h2>
+                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
             <!-- Header Title Input -->
@@ -58,7 +58,7 @@ function trad_render_header_template_popup() {
 
             <!-- Include Pages Selector -->
            <div class="modal-include-exclude-style">
-             <label><?php esc_html_e('Include Pages:', 'turbo-header-footer-builder-for-elementor'); ?></label><br>
+             <label><?php esc_html_e('Include Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
             <!-- selcect all page// -->
             <label><input type="checkbox" id="select_all_include"> Select All</label><br>
            </div>
@@ -71,17 +71,17 @@ function trad_render_header_template_popup() {
             
             <!-- New: Display On -->
             <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Set Display Condition:', 'turbo-header-footer-builder-for-elementor'); ?></label>
+                <label><?php esc_html_e('Set Display Condition:', 'header-footer-builder-for-elementor'); ?></label>
             </div>
 
             <select id="trad_display_targets" multiple>
-                <option value="entire_site"><?php esc_html_e('Entire Site', 'turbo-header-footer-builder-for-elementor'); ?></option>
-                <option value="all_posts"><?php esc_html_e('All Blog Posts', 'turbo-header-footer-builder-for-elementor'); ?></option>
-                <option value="all_archives"><?php esc_html_e('All Archive Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                <option value="entire_site"><?php esc_html_e('Entire Site', 'header-footer-builder-for-elementor'); ?></option>
+                <option value="all_posts"><?php esc_html_e('All Blog Posts', 'header-footer-builder-for-elementor'); ?></option>
+                <option value="all_archives"><?php esc_html_e('All Archive Pages', 'header-footer-builder-for-elementor'); ?></option>
 
                 <?php if (class_exists('WooCommerce')) : ?>
-                    <option value="all_products"><?php esc_html_e('All WooCommerce Products', 'turbo-header-footer-builder-for-elementor'); ?></option>
-                    <option value="all_woo"><?php esc_html_e('All WooCommerce Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_products"><?php esc_html_e('All WooCommerce Products', 'header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_woo"><?php esc_html_e('All WooCommerce Pages', 'header-footer-builder-for-elementor'); ?></option>
                 <?php endif; ?>
             </select>
 
@@ -89,7 +89,7 @@ function trad_render_header_template_popup() {
 
             <!-- Exclude Pages Selector -->
              <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Exclude Pages:', 'turbo-header-footer-builder-for-elementor'); ?></label><br>
+                <label><?php esc_html_e('Exclude Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
                 <label><input type="checkbox" id="select_all_exclude"> Select All</label><br>
              </div>
            
@@ -101,20 +101,20 @@ function trad_render_header_template_popup() {
             
             <!------- Header Style Options ------->
             <div class="trad-header-popup-header-style">
-                <h3><?php esc_html_e('Header Style', 'turbo-header-footer-builder-for-elementor'); ?></h3>
+                <h3><?php esc_html_e('Header Style', 'header-footer-builder-for-elementor'); ?></h3>
                 <div class="trad-style-options">
                     <label>
-                        <input type="checkbox" id="trad_is_sticky" /> <?php esc_html_e('Make Header Sticky', 'turbo-header-footer-builder-for-elementor'); ?>
+                        <input type="checkbox" id="trad_is_sticky" /> <?php esc_html_e('Make Header Sticky', 'header-footer-builder-for-elementor'); ?>
                     </label>
                     <label>
-                        <input type="checkbox" id="trad_has_animation" /> <?php esc_html_e('Enable Scroll Animation', 'turbo-header-footer-builder-for-elementor'); ?>
+                        <input type="checkbox" id="trad_has_animation" /> <?php esc_html_e('Enable Scroll Animation', 'header-footer-builder-for-elementor'); ?>
                     </label>
                 </div>  
 
                 <!-- Buttons --submit and cancel -->
                 <div class="trad-header-popup-actions" style="margin-top: 15px;">
-                    <button class="button trad-header-creat-edit-button" id="trad-create-template"><?php esc_html_e('Create', 'turbo-header-footer-builder-for-elementor'); ?></button>
-                    <button class="button trad-header-cancel-button" id="trad-cancel-template"><?php esc_html_e('Cancel', 'turbo-header-footer-builder-for-elementor'); ?></button>
+                    <button class="button trad-header-creat-edit-button" id="trad-create-template"><?php esc_html_e('Create', 'header-footer-builder-for-elementor'); ?></button>
+                    <button class="button trad-header-cancel-button" id="trad-cancel-template"><?php esc_html_e('Cancel', 'header-footer-builder-for-elementor'); ?></button>
                 </div>
             </div>
 
@@ -224,12 +224,12 @@ add_action('admin_enqueue_scripts', function ($hook) {
  * 5. Add Hidden Admin Page (Optional)
  */
 add_action('admin_menu', function () {
-    add_submenu_page(null, __('Create Header Template', 'turbo-header-footer-builder-for-elementor'), '', 'edit_posts', 'trad_header_template_popup', 'trad_render_header_popup');
+    add_submenu_page(null, __('Create Header Template', 'header-footer-builder-for-elementor'), '', 'edit_posts', 'trad_header_template_popup', 'trad_render_header_popup');
 });
 function trad_render_header_popup() {
     ?>
     <div class="wrap">
-        <h1><?php esc_html_e('Create Header Template', 'turbo-header-footer-builder-for-elementor'); ?></h1>
+        <h1><?php esc_html_e('Create Header Template', 'header-footer-builder-for-elementor'); ?></h1>
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <input type="hidden" name="action" value="trad_create_header_template">
             <?php wp_nonce_field('trad_create_header_template_nonce'); ?>
@@ -245,7 +245,7 @@ function trad_render_header_popup() {
  */
 add_action('admin_post_trad_create_header_template', function () {
     if (!current_user_can('edit_posts') || !check_admin_referer('trad_create_header_template_nonce')) {
-        wp_die( esc_html__( 'Permission denied', 'turbo-header-footer-builder-for-elementor' ) );
+        wp_die( esc_html__( 'Permission denied', 'header-footer-builder-for-elementor' ) );
     }
 
     $title = isset( $_POST['trad_header_template_title'] ) ? sanitize_text_field( wp_unslash( $_POST['trad_header_template_title'] ) ) : '';
@@ -258,7 +258,7 @@ add_action('admin_post_trad_create_header_template', function () {
     if ($post_id && !is_wp_error($post_id)) {
         wp_redirect(admin_url("post.php?post={$post_id}&action=elementor"));
     } else {
-        wp_die( esc_html__( 'Error creating template', 'turbo-header-footer-builder-for-elementor' ) );
+        wp_die( esc_html__( 'Error creating template', 'header-footer-builder-for-elementor' ) );
     }
     exit;
 });
@@ -383,7 +383,7 @@ add_filter('body_class', function ($classes) {
 
 //--------------------------Add "Edit Conditions" column with button
 add_filter('manage_trad_header_template_posts_columns', function ($columns) {
-    $columns['trad_display_conditions'] = __('Display Conditions', 'turbo-header-footer-builder-for-elementor');
+    $columns['trad_display_conditions'] = __('Display Conditions', 'header-footer-builder-for-elementor');
     return $columns;
 });
 add_action('manage_trad_header_template_posts_custom_column', function ($column, $post_id) {
@@ -402,8 +402,8 @@ add_action('admin_footer-edit.php', function () {
     <div id="trad-conditions-modal" class="trad-header-popup-overlay" style="display:none;">
         <div class="trad-header-popup-modal">
             <div class="modal-header-style">
-                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Edit Header Conditions', 'turbo-header-footer-builder-for-elementor'); ?></h2>
-                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'turbo-header-footer-builder-for-elementor'); ?>">
+                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Edit Header Conditions', 'header-footer-builder-for-elementor'); ?></h2>
+                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
             <div class="modal-display-conditions-field-style">
@@ -417,17 +417,17 @@ add_action('admin_footer-edit.php', function () {
                 </select>
                  <!-- New: Display On -->
                 <div class="modal-include-exclude-style">
-                    <label><?php esc_html_e('Set Display Condition:', 'turbo-header-footer-builder-for-elementor'); ?></label>
+                    <label><?php esc_html_e('Set Display Condition:', 'header-footer-builder-for-elementor'); ?></label>
                 </div>
 
                 <select id="trad_edit_display_targets" multiple>
-                    <option value="entire_site"><?php esc_html_e('Entire Site', 'turbo-header-footer-builder-for-elementor'); ?></option>
-                    <option value="all_posts"><?php esc_html_e('All Blog Posts', 'turbo-header-footer-builder-for-elementor'); ?></option>
-                    <option value="all_archives"><?php esc_html_e('All Archive Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                    <option value="entire_site"><?php esc_html_e('Entire Site', 'header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_posts"><?php esc_html_e('All Blog Posts', 'header-footer-builder-for-elementor'); ?></option>
+                    <option value="all_archives"><?php esc_html_e('All Archive Pages', 'header-footer-builder-for-elementor'); ?></option>
 
                     <?php if (class_exists('WooCommerce')) : ?>
-                        <option value="all_products"><?php esc_html_e('All WooCommerce Products', 'turbo-header-footer-builder-for-elementor'); ?></option>
-                        <option value="all_woo"><?php esc_html_e('All WooCommerce Pages', 'turbo-header-footer-builder-for-elementor'); ?></option>
+                        <option value="all_products"><?php esc_html_e('All WooCommerce Products', 'header-footer-builder-for-elementor'); ?></option>
+                        <option value="all_woo"><?php esc_html_e('All WooCommerce Pages', 'header-footer-builder-for-elementor'); ?></option>
                     <?php endif; ?>
                 </select>
             </div>
@@ -443,19 +443,19 @@ add_action('admin_footer-edit.php', function () {
             
             <!-- update header display style// -->
              <div class="trad-header-popup-header-style">
-                <h3><?php esc_html_e('Header Style', 'turbo-header-footer-builder-for-elementor'); ?></h3>
+                <h3><?php esc_html_e('Header Style', 'header-footer-builder-for-elementor'); ?></h3>
                 <div class="trad-style-options">
-                    <label><input type="checkbox" id="trad_edit_is_sticky" /> <?php esc_html_e('Make Header Sticky', 'turbo-header-footer-builder-for-elementor'); ?></label>
-                    <label><input type="checkbox" id="trad_edit_has_animation" /> <?php esc_html_e('Enable Scroll Animation', 'turbo-header-footer-builder-for-elementor'); ?></label>
+                    <label><input type="checkbox" id="trad_edit_is_sticky" /> <?php esc_html_e('Make Header Sticky', 'header-footer-builder-for-elementor'); ?></label>
+                    <label><input type="checkbox" id="trad_edit_has_animation" /> <?php esc_html_e('Enable Scroll Animation', 'header-footer-builder-for-elementor'); ?></label>
                 </div>
             </div>
 
 
             <div class="trad-header-popup-actions">
                 <div>
-                    <button class="button trad-header-creat-edit-button" id="trad-save-condition-edit"><?php esc_html_e('Update', 'turbo-header-footer-builder-for-elementor'); ?></button>
+                    <button class="button trad-header-creat-edit-button" id="trad-save-condition-edit"><?php esc_html_e('Update', 'header-footer-builder-for-elementor'); ?></button>
                 </div>
-                <button class="button trad-header-cancel-button" id="trad-cancel-condition-edit"><?php esc_html_e('Cancel', 'turbo-header-footer-builder-for-elementor'); ?></button>
+                <button class="button trad-header-cancel-button" id="trad-cancel-condition-edit"><?php esc_html_e('Cancel', 'header-footer-builder-for-elementor'); ?></button>
             </div>
         </div>
     </div>
