@@ -170,7 +170,6 @@ Set up smart display rules for your headers and footers:
 * Integration with Elementor drag-and-drop interface
 * Conditional display rules system
 * Responsive design support
-* Performance optimization features
 
 ## License
 
