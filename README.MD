@@ -21,33 +21,34 @@ Whether you’re building a business site, eCommerce store, or personal blog, th
 - **User-Friendly**: Designed for beginners and advanced users alike
 - **No coding required** — design entirely in Elementor  
 - Works with both **Elementor Free and Elementor Pro**  
-- Advanced **conditional display rules** for different pages, devices, and user roles  
+- Advanced **conditional display rules** for different pages. 
 - Lightweight, **SEO-friendly**, and performance optimized  
 
 ## Key Features
 
-### **Custom Header Builder**
-- Drag-and-drop header design with Elementor  
-- Multiple ready-made header templates  
-- Sticky & transparent header support  
-- Fully responsive and mobile-friendly  
-- Advanced styling, animations, and effects  
+### **Header Builder**
+- **Customizable Header Templates**: Design fully customizable headers using Elementor's drag-and-drop interface.
+- **Display Conditions**: Define when and where your header should appear on different pages, posts, or custom post types.
+- **Global or Page-Specific Headers**: Set headers globally across the site or assign them to specific pages.
+- **Header Style Options**: Customize the header style, including background color, fonts, spacing, and more.
+- **Live Editing and Preview**: Use Elementor's live preview to make real-time changes to your header.
+- **Exclude Header from Specific Pages**: Choose pages where the header should not appear, giving you granular control over your site’s design.
+- **Sticky Header**: Make your header sticky to remain at the top of the page when scrolling.
+- **Scroll Animation**: Add animation effects to headers that stay at the top while scrolling.
+- **Edit Display Conditions**: After creating the header template, you can easily edit the display conditions from the template list by clicking the **Edit Condition** button.
 
-### **Custom Footer Builder**
-- Professional footer layouts with Elementor  
-- Widget areas, menus, and custom sections  
-- Social icons, contact info, copyright text  
-- Multiple footer templates ready to use  
+### **Footer Builder**
+- **Customizable Footer Templates**: Create fully customizable footer layouts using Elementor's drag-and-drop interface.
+- **Conditional Display Rules**: Define when and where your footer should appear, including options to target specific pages, posts, or user roles.
+- **Multiple Footer Layouts**: Choose from various footer layouts to quickly set up your footer or create one from scratch.
+- **Global and Page-Specific Footers**: Easily set footers globally or assign them to specific pages, post types, or custom post types.
+- **Preview and Live Editing**: Use Elementor’s live preview feature to make adjustments and see changes in real-time.
+The **Footer Builder** gives you complete control over your footer's design, layout, and visibility, all from within the intuitive Elementor interface.
 
-### **Advanced Display Conditions**
-- Show different headers/footers for different pages  
-- Target specific post types, categories, or devices  
-- Logged-in vs. guest user display rules  
-- Date/time-based seasonal headers and footers 
 
 ## Visual Dashboard Features (Based on Plugin UI)
 
-Your header and footer templates are managed in a **simple modal-based interface** directly inside WordPress:
+Your header and footer builder managed in a **simple modal-based interface** directly inside WordPress:
 
 - **Quick Create Modals** — Create headers or footers without leaving the template list screen.
 - **Include Pages Selector** — Choose individual pages or “Select All” for global use.
@@ -67,6 +68,7 @@ This visual system ensures **fast setup** and **easy customization** for all Wor
 
 ## Benefits of Using Turbo Header Footer Builder
 
+- **Completly Free**: Unlocked all advance features completly free
 - **Save Time**: Quickly create custom header and footer in Elementor without coding.
 - **Boost Performance**: Optimized for speed and minimal resource usage
 - **SEO Friendly**: Clean, semantic HTML output for better search rankings
@@ -85,49 +87,29 @@ This visual system ensures **fast setup** and **easy customization** for all Wor
 
 ## How to Create Custom Header and Footer in Elementor
 
-**Creating a Custom Header**
-1. Go to **TA Templates > Header Templates**  
-2. Click **Add New Header Template**  
-3. Design your header using Elementor’s drag-and-drop tools  
-4. Set **display conditions** for pages or post types  
-5. Save and activate your new header  
-
-
 ### Creating a Custom Header
 
-- Go to **TA Templates > Header Templates**  
+- Go to **Turbo H&F Builder > Header Templates**  
 - Click **Add New Header Template**  
 - Enter a name for your header template.  
 - Select the page if the header is for a specific page, or leave it if it applies globally.  
 - Set **display conditions** for pages or post types.  
 - Select pages to **Exclude** the header from if needed, or leave it blank to apply globally.  
-- Mark the checkbox to **Set the Header Style**
+- Mark the checkbox to **Set the Header Style** for Sticky or Scroll Animation you can select both
 - Click the **Create** button; you will be redirected to the Elementor editor
 - Use Elementor's drag-and-drop interface to **create your header template**
 
 ### Creating a Custom Footer
 
-1. **Access Footer Builder:**
-   - Go to **TA Templates > Footer Templates**
-   - Click **Add New Footer Template**
+ Go to **Turbo H&F Builder > Footer Templates**   
+- Click **Add New Footer Template**   
+- Enter a name for your Footer template.   
+- Select the page if the header is for a specific page, or leave it if it applies globally.  
+- Set **display conditions** for pages or post types.  
+- Select pages to **Exclude** the header from if needed, or leave it blank to apply globally.  
+- Click the **Create** button; you will be redirected to the Elementor editor
+- Use Elementor's drag-and-drop interface to **create your footer template**
 
-2. **Design Your Footer:**
-   - Build your footer using Elementor widgets
-   - Add contact information, social links, and more
-   - Customize colors, fonts, and spacing
-
-3. **Configure Display Rules:**
-   - Set conditions for footer display
-   - Choose which pages should show this footer
-
-4. **Publish Your Footer:**
-   - Save and activate your footer template
-
-## Template Features
-
-### Header Templates Include:
-- **Sticky Header**: Headers that stay at the top when scrolling
-- **Transparent Header**: Overlay headers for hero sections
 
 ## Conditional Display Rules
 
@@ -155,11 +137,6 @@ Set up smart display rules for your headers and footers:
 - **Email Support**: Contact our support team directly
 - **Video Tutorials**: Step-by-step video guides
 
-### Resources:
-- Template library with pre-built designs
-- Video tutorials and guides
-- Best practices documentation
-- Performance optimization tips
 
 ## Frequently Asked Questions (FAQ)
 
@@ -169,11 +146,17 @@ Set up smart display rules for your headers and footers:
 ### Q: Can I use different headers for different pages?
 **A:** Yes, you can create multiple header templates and set conditional display rules for different pages or page types.
 
-### Q: Is the plugin translation ready?
-**A:** Yes, the plugin is fully translatable and compatible with WPML and Polylang.
-
 ### Q: Does the plugin affect my website's performance?
 **A:** No, the plugin is optimized for performance and includes caching features to ensure fast loading times.
+
+### Q: Can I create a sticky header using this plugin?
+**A:** Yes, you can enable the **sticky header** feature to keep the header fixed at the top as users scroll down the page.
+
+### Q: Can I add animations to my header?
+**A:** Yes, the plugin supports **scroll animations** for headers, adding dynamic effects when users scroll down the page.
+
+### Q: How can I edit the display conditions of my header/footer?
+**A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 ## Changelog
 
