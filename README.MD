@@ -17,7 +17,7 @@ Turbo Header Footer Builder for Elementor is the ultimate free solution to desig
 
 Whether you’re building a business site, eCommerce store, or personal blog, this plugin gives you **complete control** over your header and footer designs — directly inside Elementor’s drag-and-drop editor.
 
-### Why Choose Turbo Header Footer Builder?
+### Why Choose Turbo Header Footer Builder For Elementor?
 - **User-Friendly**: Designed for beginners and advanced users alike
 - **No coding required** — design entirely in Elementor  
 - Works with both **Elementor Free and Elementor Pro**  
