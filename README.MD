@@ -12,8 +12,6 @@ License URI: https://opensource.org/licenses/GPL-3.0
 
 == Description ==
 
-## Description
-
 Looking for the easiest way to **create custom header and footer in Elementor**?  
 Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code.
 
@@ -57,8 +55,8 @@ Your header and footer templates are managed in a **simple modal-based interface
   - Entire Site
   - All Blog Posts
   - All Archive Pages
-  - All WooCommerce Products
-  - All WooCommerce Pages
+  - All WooCommerce Products (only appear when woocommerce installed)
+  - All WooCommerce Pages (only appear when woocommerce installed)
 - **Exclude Pages Selector** — Exclude specific pages where the design shouldn’t appear.
 - **Header Style Options**:
   - Make Header Sticky
@@ -66,8 +64,10 @@ Your header and footer templates are managed in a **simple modal-based interface
 - **Inline Editing** — Update conditions instantly from the “Edit Conditions” modal without rebuilding templates.
 
 This visual system ensures **fast setup** and **easy customization** for all WordPress users — even beginners.
-## Benefits of Using Turbo Header Footer Builder\
-- **Save Time**: Quickly create and manage headers/footers without coding
+
+## Benefits of Using Turbo Header Footer Builder
+
+- **Save Time**: Quickly create custom header and footer in Elementor without coding.
 - **Boost Performance**: Optimized for speed and minimal resource usage
 - **SEO Friendly**: Clean, semantic HTML output for better search rankings
 - **Responsive Design**: Looks great on all devices
@@ -75,62 +75,35 @@ This visual system ensures **fast setup** and **easy customization** for all Wor
 - **Active Support**: Get help from our dedicated support team
 - **Extensive Documentation**: Comprehensive guides and tutorials available
 
+### Installation Steps
+
+1. Log into your **WordPress admin dashboard**
+2. Navigate to **Plugins > Add New**
+3. In the search bar, type **"Header Footer Builder for Elementor"**
+4. Click **Install Now** next to the plugin
+5. After installation, click **Activate** to enable the plugin
 
 ## How to Create Custom Header and Footer in Elementor
 
-### Creating a Custom Header
+**Creating a Custom Header**
 1. Go to **TA Templates > Header Templates**  
 2. Click **Add New Header Template**  
 3. Design your header using Elementor’s drag-and-drop tools  
 4. Set **display conditions** for pages or post types  
 5. Save and activate your new header  
 
-### Creating a Custom Footer
-1. Go to **TA Templates > Footer Templates**  
-2. Click **Add New Footer Template**  
-3. Build your footer with Elementor widgets  
-4. Configure display rules for pages and devices  
-5. Save and publish your footer  
-
-### Prerequisites
-1. **WordPress** (version 3.0 or higher)
-2. **Elementor** (free or pro version)
-3. **PHP** (version Up to 7.4 or higher)
-
-### Installation Steps
-
-1. **Download the Plugin:**
-   - Download the `turbo-header-footer-builder-for-elementor'.zip` file
-
-2. **Upload and Install:**
-   - Log into your WordPress admin dashboard
-   - Navigate to **Plugins > Add New**
-   - Click **Upload Plugin** and select the zip file
-   - Click **Install Now**
-
-3. **Activate the Plugin:**
-   - After installation, click **Activate** to enable the plugin
-
-4. **Configure Settings:**
-   - Go to **Turbo Header Footer > Settings** to configure basic options
 
 ### Creating a Custom Header
 
-1. **Access Header Builder:**
-   - Go to **TA Templates > Header Templates**
-   - Click **Add New Header Template**
-
-2. **Design Your Header:**
-   - Use Elementor's drag-and-drop interface
-   - Add widgets, sections, and customize styling
-   - Preview your design in real-time
-
-3. **Set Display Conditions:**
-   - Configure when and where your header should appear
-   - Set rules for different page types etc.
-
-4. **Save and Activate:**
-   - Save your template and activate it for your website
+- Go to **TA Templates > Header Templates**  
+- Click **Add New Header Template**  
+- Enter a name for your header template.  
+- Select the page if the header is for a specific page, or leave it if it applies globally.  
+- Set **display conditions** for pages or post types.  
+- Select pages to **Exclude** the header from if needed, or leave it blank to apply globally.  
+- Mark the checkbox to **Set the Header Style**
+- Click the **Create** button; you will be redirected to the Elementor editor
+- Use Elementor's drag-and-drop interface to **create your header template**
 
 ### Creating a Custom Footer
 
