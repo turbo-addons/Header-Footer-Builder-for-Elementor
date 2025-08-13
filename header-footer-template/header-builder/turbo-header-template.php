@@ -184,7 +184,7 @@ add_action('wp_ajax_trad_create_header_template', function () {
     update_post_meta($post_id, '_trad_is_sticky', $is_sticky);
     update_post_meta($post_id, '_trad_has_animation', $has_animation);
 
-      // ✅ ✅ NEW: Save Display Targets
+      // NEW: Save Display Targets
     //   $display_targets = array_map('sanitize_text_field', $_POST['display_targets'] ?? []);
     $display_targets = [];
     if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
@@ -193,7 +193,7 @@ add_action('wp_ajax_trad_create_header_template', function () {
       update_post_meta($post_id, '_trad_display_targets', $display_targets);
 
 
-    // ✅ Redirect to Elementor editor
+    // Redirect to Elementor editor
     $edit_link = admin_url("post.php?post={$post_id}&action=elementor");
     wp_send_json_success(['edit_link' => $edit_link]);
 });
@@ -290,14 +290,14 @@ function trad_get_matching_header_template_id() {
         $exclude         = get_post_meta($header->ID, '_trad_exclude_pages', true) ?: [];
         $display_targets = get_post_meta($header->ID, '_trad_display_targets', true) ?: [];
 
-        // 🔁 Normalize page IDs as int
+        // Normalize page IDs as int
         $include = array_map('intval', $include);
         $exclude = array_map('intval', $exclude);
 
-        // ❌ Skip if excluded
+        // Skip if excluded
         if (in_array($current_page_id, $exclude)) continue;
 
-        // ✅ Match by Display Target
+        // Match by Display Target
         if (!empty($display_targets)) {
             if (in_array('entire_site', $display_targets)) return $header->ID;
             if (in_array('all_posts', $display_targets) && is_singular('post')) return $header->ID;
@@ -314,14 +314,14 @@ function trad_get_matching_header_template_id() {
             }
         }
 
-        // ✅ Match by include_pages (including Woo special pages)
+        // Match by include_pages (including Woo special pages)
         if ($current_page_id > 0 && !empty($include)) {
             // Match product single
             if (is_singular('product') && in_array(get_the_ID(), $include)) {
                 return $header->ID;
             }
 
-            // ✅ Match Shop archive safely if WooCommerce is active
+            // Match Shop archive safely if WooCommerce is active
             if ( function_exists('is_shop') && is_shop() && in_array($woo_pages['shop'], $include) ) {
                 return $header->ID;
             }
@@ -345,7 +345,7 @@ function trad_get_matching_header_template_id() {
             }
         }
 
-        // ✅ Save fallback if nothing matched
+        //  Save fallback if nothing matched
         if (empty($include) && empty($display_targets)) {
             $global_fallback = $header->ID;
         }
@@ -464,6 +464,7 @@ add_action('admin_footer-edit.php', function () {
 
 // -------------------Add "Edit Conditions"PHP: Add AJAX Handler
 add_action('wp_ajax_trad_get_header_conditions', function () {
+    check_ajax_referer('trad_save_conditions_nonce', '_ajax_nonce');
     $post_id = intval($_POST['post_id'] ?? 0);
 
     if (!$post_id || !current_user_can('edit_post', $post_id)) {
@@ -477,10 +478,11 @@ add_action('wp_ajax_trad_get_header_conditions', function () {
 
     wp_send_json_success([
         'include' => $include,
-        'exclude' => $exclude,
+         // @codingStandardsIgnoreLine: Ignoring the performance warning related to `post__not_in`
+        'exclude' => $exclude, 
         'is_sticky' => $is_sticky,
         'has_animation' => $has_animation,
-        'display_targets' => $display_targets, // ✅ ADD THIS
+        'display_targets' => $display_targets, 
     ]);
 });
 
@@ -503,13 +505,13 @@ add_action('wp_ajax_trad_save_header_conditions', function () {
         $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
     }
 
-    // ✅ Save all meta values
+    // Save all meta values
     update_post_meta($post_id, '_trad_include_pages', $include_pages);
     update_post_meta($post_id, '_trad_exclude_pages', $exclude_pages);
     update_post_meta($post_id, '_trad_is_sticky', $is_sticky);
     update_post_meta($post_id, '_trad_has_animation', $has_animation);
     update_post_meta($post_id, '_trad_display_targets', $display_targets);
 
-    // ✅ Return simple success (JS doesn’t need detailed response)
+    // Return simple success (JS doesn’t need detailed response)
     wp_send_json_success();
 });
