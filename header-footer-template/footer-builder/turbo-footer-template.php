@@ -241,6 +241,7 @@ add_action('wp_ajax_trad_get_footer_conditions_popup', function () {
 
     wp_send_json_success([
         'include' => array_map('strval', $include_pages),
+        // @codingStandardsIgnoreLine: Ignoring the performance warning related to `post__not_in`
         'exclude' => array_map('strval', $exclude_pages),
         'targets' => array_map('strval', $display_targets),
     ]);
