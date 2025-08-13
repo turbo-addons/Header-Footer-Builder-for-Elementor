@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-**Create custom header and footer in Elementor** easily with Turbo Header Footer Builder. Beginner-friendly, performance-optimized, and fully compatible with both Elementor Free and Pro.
+**Create custom header & footer in Elementor** easily with Header Footer Builder. Beginner-friendly, optimized & fully compatible with Elementor.
 
 == Description ==
 

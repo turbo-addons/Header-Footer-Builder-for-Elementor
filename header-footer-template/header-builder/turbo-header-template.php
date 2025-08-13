@@ -464,6 +464,7 @@ add_action('admin_footer-edit.php', function () {
 
 // -------------------Add "Edit Conditions"PHP: Add AJAX Handler
 add_action('wp_ajax_trad_get_header_conditions', function () {
+    check_ajax_referer('trad_save_conditions_nonce', '_ajax_nonce');
     $post_id = intval($_POST['post_id'] ?? 0);
 
     if (!$post_id || !current_user_can('edit_post', $post_id)) {
