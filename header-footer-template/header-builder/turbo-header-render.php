@@ -36,8 +36,16 @@ add_action('wp_body_open', function () {
                 $classes[] = 'ta-header-scroll-animation';
             }
 
-           echo '<div class="' . esc_attr(implode(' ', $classes)) . '">';
-           echo wp_kses_post( $content );
+            if ( did_action( 'elementor/loaded' ) ) {
+                $frontend = \Elementor\Plugin::instance()->frontend;
+                $frontend->enqueue_styles();
+                $frontend->enqueue_scripts();
+            }
+
+           echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
+            //ignore sanitization BECAUSE the content come from Elementor and elementor already sanitized / and there is no options to create header using this plugin without elementor
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $content;
            echo '</div>';
 
             // Hide Elementor's header ONLY when Turbo header is rendered

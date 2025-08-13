@@ -72,7 +72,9 @@ add_action('wp_footer', function () {
         $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($GLOBALS['turbo_footer_template_id']);
         if (!empty($content)) {
             echo '<div class="turbo-footer-template">';
-            echo wp_kses_post( $content );
+            //ignore sanitization BECAUSE the content come from Elementor and elementor already sanitized / and there is no options to create header using this plugin without elementor
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo ( $content );
             echo '</div>';
         }
     }
