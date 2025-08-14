@@ -1,7 +1,7 @@
 <?php
 /**
  * ============================
- * 1. TA Templates Admin Menu
+ * 1. Turbo H&F Builder Admin Menu
  * ============================
  */
 add_action('admin_menu', function () {
@@ -14,7 +14,7 @@ add_action('admin_menu', function () {
             // Render the templates page content
             echo '<div class="">';
                echo '<h1>' . esc_html__( 'Turbo H&F Builder', 'header-footer-builder-for-elementor' ) . '</h1>';
-                echo '<p>' . esc_html__( 'Welcome to Turbo H&F Builder. Here you can manage your header and footer templates.', 'header-footer-builder-for-elementor' ) . '</p>';
+               echo '<p>' . esc_html__( 'Welcome to Turbo H&F Builder. Here you can manage your header and footer templates.', 'header-footer-builder-for-elementor' ) . '</p>';
             echo '</div>';
         },
         TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turboFile.svg',
@@ -23,28 +23,17 @@ add_action('admin_menu', function () {
 });
 
 
-/**
- * ======================================================
- * 4. Inject Settings Form Above the Template Post List
- * ======================================================
- */
-add_action('all_admin_notices', function () {
-    global $pagenow, $post_type;
-    if ($pagenow === 'edit.php' && $post_type === 'trad_single_template') {
-        trad_render_template_settings_page();
-    }
-});
-
 
 /**
  * ==================================
- * 8. Elementor and WC Styling Support
+ * 2. Elementor and WC Styling Support
  * ==================================
  */
-
 add_action('elementor/init', function () {
     add_post_type_support('trad_single_template', 'elementor');
 });
+
+// Add support for Elementor in WooCommerce product templates
 if (class_exists('WooCommerce')) {
 add_action('wp_enqueue_scripts', function () {
 
@@ -59,6 +48,23 @@ add_action('wp_enqueue_scripts', function () {
     
 });
 }
+// Add support for Elementor in WooCommerce product templates
+if (class_exists('WooCommerce')) {
+add_action('wp_footer', function () {
+    if (is_product() && class_exists('\Elementor\Plugin')) {
+        \Elementor\Plugin::instance()->frontend->enqueue_scripts();
+    }
+});
+}
+// Add support for Elementor in WooCommerce product templates
+if (class_exists('WooCommerce')) {
+add_action('wp_footer', function () {
+    if (is_product() && class_exists('\Elementor\Plugin')) {
+        \Elementor\Plugin::instance()->frontend->enqueue_scripts();
+    }
+});
+}
+// Add support for Elementor in WooCommerce product templates
 if (class_exists('WooCommerce')) {
 add_action('wp_footer', function () {
     if (is_product() && class_exists('\Elementor\Plugin')) {
