@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name: Header Footer Builder for Elementor
- * Plugin URI: https://turbo-addons.com/header-footer-builder-for-elementor
+ * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Create and manage your website's header and footer sections with ease using Elementor and WooCommerce, ensuring a seamless design across your entire site.
  * Version: 1.0.0
  * Elementor tested up to: 3.27.4
  * Author: turbo addons 
- * Author URI: https://turbo-addons.com/pricing/
+ * Author URI: https://wp-turbo.com/
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: header-footer-builder-for-elementor
