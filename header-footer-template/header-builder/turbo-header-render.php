@@ -4,6 +4,10 @@ if (!defined('ABSPATH')) exit;
 add_action('wp_body_open', function () {
     if (is_admin() || wp_doing_ajax()) return;
 
+    // Avoid output while editing or previewing our CPTs in Elementor
+        if ( is_singular('trad_header_template') || is_singular('trad_footer_template') ) return;
+        if ( isset($_GET['elementor-preview']) ) return;
+
     require_once plugin_dir_path(__FILE__) . 'turbo-header-template.php';
 
     if (!function_exists('trad_get_matching_header_template_id')) return;

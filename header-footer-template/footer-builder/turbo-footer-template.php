@@ -195,6 +195,8 @@ add_action('wp_ajax_trad_create_footer_template', function () {
     } else {
         wp_send_json_error(['message' => 'Failed to create footer template.']);
     }
+
+    update_post_meta( $post_id, '_trad_is_enabled', '1' );
 });
 
 /**

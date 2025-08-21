@@ -10,6 +10,8 @@
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: header-footer-builder-for-elementor
+ * Elementor tested up to: 3.30.2
+ * Elementor Pro tested up to: 3.30.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -171,6 +173,29 @@ final class TA_Header_Footer_Builder_For_Elementor {
         
         // Load admin menu functionality
         require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-footer-menu/header-footer-menu.php';
+
+        // Ensure Elementor preview has the_content() for our CPTs on any theme
+        add_filter('template_include', function ($template) {
+            // Handle Elementor preview param explicitly
+            if ( isset($_GET['elementor-preview']) ) {
+                $pid = absint($_GET['elementor-preview']);
+                $pt  = $pid ? get_post_type($pid) : '';
+                if ( in_array($pt, ['trad_header_template','trad_footer_template'], true) ) {
+                    return ($pt === 'trad_header_template')
+                        ? TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php'
+                        : TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
+                }
+            }
+
+            // Also cover normal singular views
+            if ( is_singular('trad_header_template') ) {
+                return TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php';
+            }
+            if ( is_singular('trad_footer_template') ) {
+                return TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
+            }
+            return $template;
+        }, 99);
     }
 
     /**

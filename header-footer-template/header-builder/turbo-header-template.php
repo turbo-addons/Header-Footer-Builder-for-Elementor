@@ -170,6 +170,8 @@ add_action('wp_ajax_trad_create_header_template', function () {
         wp_send_json_error(['message' => 'Could not create template']);
     }
 
+    update_post_meta( $post_id, '_trad_is_enabled', '1' ); // default Active
+
     // --------exlude and include page Save include/exclude conditions
     $include_pages = array_map('intval', $_POST['include_pages'] ?? []);
     $exclude_pages = array_map('intval', $_POST['exclude_pages'] ?? []);
@@ -254,6 +256,7 @@ add_action('admin_post_trad_create_header_template', function () {
         'post_title' => $title,
         'post_status' => 'publish',
     ]);
+    update_post_meta( $post_id, '_trad_is_enabled', '1' ); // default Active
 
     if ($post_id && !is_wp_error($post_id)) {
         wp_redirect(admin_url("post.php?post={$post_id}&action=elementor"));
