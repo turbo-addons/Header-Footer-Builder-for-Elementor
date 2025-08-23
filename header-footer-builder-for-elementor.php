@@ -174,6 +174,19 @@ final class TA_Header_Footer_Builder_For_Elementor {
         // Load admin menu functionality
         require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-footer-menu/header-footer-menu.php';
 
+        add_action('wp_head', function () {
+            ?>
+            <style id="ta-header-visibility">
+            /* Optional: keep header invisible until JS marks it ready (no layout shift) */
+            #ta-header:not(.ta-ready) { visibility: hidden; }
+            </style>
+            <?php
+        }, 1);
+
+        // Ensure Elementor CSS for the matched Header is enqueued in <head> to avoid FOUC
+       
+        
+
         // Ensure Elementor preview has the_content() for our CPTs on any theme
         add_filter('template_include', function ($template) {
             // Handle Elementor preview param explicitly

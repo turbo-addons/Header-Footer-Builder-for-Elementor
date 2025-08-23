@@ -36,7 +36,7 @@ jQuery(function ($) {
     $wrap = $('.turbo-header-template').first();
     if (!$wrap.length) return;
   }
-
+$wrap.addClass('ta-ready');
   // Read sticky/animation flags
   var sticky = $wrap.data('sticky');
   var anim   = $wrap.data('animation');
