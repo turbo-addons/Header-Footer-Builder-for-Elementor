@@ -145,12 +145,12 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         }
 
         if ( ! version_compare( ELEMENTOR_VERSION, self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION, '>=' ) ) {
-            add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version' ] );
+            add_action( 'admin_notices', [ $this, 'tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version' ] );
             return;
         }
 
         if ( ! version_compare( PHP_VERSION, self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION, '>=' ) ) {
-            add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_minimum_php_version' ] );
+            add_action( 'admin_notices', [ $this, 'tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_php_version' ] );
             return;
         }
 
@@ -243,7 +243,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
      * Admin Notice for Minimum Elementor Version
      * @since 1.0.0
      */
-    public function ta_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version() {
+    public function tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version() {
         if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
             return; // Nonce verification failed
         }
@@ -268,7 +268,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
      * Admin Notice for Minimum PHP Version
      * @since 1.0.0
      */
-    public function ta_header_footer_builder_for_elementor_admin_notice_minimum_php_version() {
+    public function tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_php_version() {
         if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
             return; // Nonce verification failed
         }
