@@ -177,18 +177,17 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         //helper allow wp_kses-post
         require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'helper/helper.php';
 
+
+        // Ensure Elementor CSS for the matched Header is enqueued in <head> to avoid FOUC
         add_action('wp_head', function () {
             ?>
-            <style id="ta-header-visibility">
+            <style id="tahefobu-header-visibility">
             /* Optional: keep header invisible until JS marks it ready (no layout shift) */
-            #ta-header:not(.ta-ready) { visibility: hidden; }
+             #tahefobu-header:not(.tahefobu-ready) { visibility: hidden; }
             </style>
             <?php
         }, 1);
 
-        // Ensure Elementor CSS for the matched Header is enqueued in <head> to avoid FOUC
-       
-        
 
         // Ensure Elementor preview has the_content() for our CPTs on any theme
         add_filter('template_include', function ($template) {

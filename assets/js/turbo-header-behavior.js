@@ -6,12 +6,12 @@ jQuery(function ($) {
   ) return;
 
   // Prefer the new wrapper if present, else fall back to your existing class
-  var $wrap = $('#ta-header');
+  var $wrap = $('#tahefobu-header');
   if (!$wrap.length) {
     $wrap = $('.turbo-header-template').first();
     if (!$wrap.length) return;
   }
-$wrap.addClass('ta-ready');
+$wrap.addClass('tahefobu-ready');
   // Read sticky/animation flags
   var sticky = $wrap.data('sticky');
   var anim   = $wrap.data('animation');

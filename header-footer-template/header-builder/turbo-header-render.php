@@ -50,7 +50,7 @@ add_action('wp_body_open', function () {
             $sticky_attr = ! empty( $is_sticky ) ? '1' : '0';
             $anim_attr   = ! empty( $has_animation ) ? '1' : '0';
 
-            echo '<div id="ta-header" class="' . esc_attr( implode( ' ', $classes ) ) . '" data-sticky="' . esc_attr( $sticky_attr ) . '" data-animation="' . esc_attr( $anim_attr ) . '">';
+            echo '<div id="tahefobu-header" class="' . esc_attr( implode( ' ', $classes ) ) . '" data-sticky="' . esc_attr( $sticky_attr ) . '" data-animation="' . esc_attr( $anim_attr ) . '">';
                 echo wp_kses( $content, tahefobu_hf_allowed_html() );
             echo '</div>';
 
