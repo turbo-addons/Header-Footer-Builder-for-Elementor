@@ -49,7 +49,7 @@ function trad_render_footer_template_popup() {
         <div class="trad-header-popup-modal">
             <div class="modal-header-style">
                 <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Create New Footer', 'header-footer-builder-for-elementor'); ?></h2>
-                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
+                 <img src="<?php echo esc_url( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
             <!-- Footer Title Input -->
@@ -110,7 +110,7 @@ function trad_render_footer_template_popup() {
         <div class="trad-header-popup-modal">
             <div class="modal-header-style">
                 <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Edit Footer Conditions', 'header-footer-builder-for-elementor'); ?></h2>
-                 <img src="<?php echo esc_url( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
+                 <img src="<?php echo esc_url( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
             <div class="modal-display-conditions-field-style">
@@ -195,6 +195,8 @@ add_action('wp_ajax_trad_create_footer_template', function () {
     } else {
         wp_send_json_error(['message' => 'Failed to create footer template.']);
     }
+
+    update_post_meta( $post_id, '_trad_is_enabled', '1' );
 });
 
 /**
@@ -373,12 +375,12 @@ add_action('admin_enqueue_scripts', function ($hook) {
         $_GET['post_type'] === 'trad_footer_template' // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     ) {
         // Enqueue Select2
-        wp_enqueue_style('select2', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.css',[],'4.1.0');
-        wp_enqueue_script('select2', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.js', ['jquery'], '4.1.0', true );
+        wp_enqueue_style('select2', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.css',[],'4.1.0');
+        wp_enqueue_script('select2', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.js', ['jquery'], '4.1.0', true );
         
         // Enqueue custom CSS and JS
-        wp_enqueue_style('trad-popup-css', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css', [], TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION);
-        wp_enqueue_script('trad-footer-popup', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-footer-template-popup.js', ['jquery', 'select2'], TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, true);
+        wp_enqueue_style('trad-popup-css', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css', [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION);
+        wp_enqueue_script('trad-footer-popup', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-footer-template-popup.js', ['jquery', 'select2'], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, true);
         wp_localize_script('trad-footer-popup', 'trad_footer_condition_nonce', [
             'nonce' => wp_create_nonce('trad_save_conditions_nonce')
         ]);

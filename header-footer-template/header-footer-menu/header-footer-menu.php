@@ -1,4 +1,7 @@
 <?php
+
+if (!defined('ABSPATH')) exit;
+
 /**
  * ============================
  * 1. Turbo H&F Builder Admin Menu
@@ -17,7 +20,7 @@ add_action('admin_menu', function () {
                echo '<p>' . esc_html__( 'Welcome to Turbo H&F Builder. Here you can manage your header and footer templates.', 'header-footer-builder-for-elementor' ) . '</p>';
             echo '</div>';
         },
-        TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turboFile.svg',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turboFile.svg',
         21
     );
 });
