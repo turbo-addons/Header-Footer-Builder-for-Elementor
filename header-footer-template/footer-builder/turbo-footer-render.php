@@ -78,9 +78,7 @@ add_action('wp_footer', function () {
         $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($GLOBALS['turbo_footer_template_id']);
         if (!empty($content)) {
             echo '<div class="turbo-footer-template">';
-            //ignore sanitization BECAUSE the content come from Elementor and elementor already sanitized / and there is no options to create header using this plugin without elementor
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo ( $content );
+                echo wp_kses( $content, tahefobu_hf_allowed_html() );
             echo '</div>';
         }
     }
@@ -89,15 +87,54 @@ add_action('wp_footer', function () {
 /**
  * 3. CSS Fallback to hide default footer markup if needed
  */
-add_action('wp_head', function () {
-    if (!empty($GLOBALS['turbo_footer_rendered'])) {
-        echo '<style>
-            footer, .site-footer, #colophon, .footer, .footer-bottom, .footer-wrap,
-            .elementor-location-footer, .ast-footer-copyright,
-            .ast-footer-overlay, .generatepress-footer, .storefront-footer,
-            .footer-widgets, .main-footer, #footer, .theme-footer {
-                display: none !important;
-            }
-        </style>';
+/**
+ * Hide theme footer when our footer is rendered.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+    if ( empty( $GLOBALS['turbo_footer_rendered'] ) ) {
+        return;
     }
-});
+
+    // Ensure a handle exists to attach inline CSS to.
+    $handle = 'tahefobu-header-style';
+
+    // Register a 'virtual' stylesheet (no file), then enqueue it.
+    if ( ! wp_style_is( $handle, 'registered' ) ) {
+        wp_register_style( $handle, false, [], null );
+    }
+    if ( ! wp_style_is( $handle, 'enqueued' ) ) {
+        wp_enqueue_style( $handle );
+    }
+
+    $css = '
+    body.turbo-hide-theme-footer
+    footer, 
+    body.turbo-hide-theme-footer .site-footer, 
+    body.turbo-hide-theme-footer #colophon, 
+    body.turbo-hide-theme-footer .footer, 
+    body.turbo-hide-theme-footer .footer-bottom, 
+    body.turbo-hide-theme-footer .footer-wrap,
+    body.turbo-hide-theme-footer .elementor-location-footer, 
+    body.turbo-hide-theme-footer .ast-footer-copyright,
+    body.turbo-hide-theme-footer .ast-footer-overlay, 
+    body.turbo-hide-theme-footer .generatepress-footer, 
+    body.turbo-hide-theme-footer .storefront-footer,
+    body.turbo-hide-theme-footer .footer-widgets, 
+    body.turbo-hide-theme-footer .main-footer, 
+    body.turbo-hide-theme-footer #footer, 
+    body.turbo-hide-theme-footer .theme-footer {
+        display: none !important;
+    }';
+
+    wp_add_inline_style( $handle, $css );
+}, 20 );
+
+/**
+ * Add a body class only when our footer is rendered (helps limit CSS impact).
+ */
+add_filter( 'body_class', function ( $classes ) {
+    if ( ! empty( $GLOBALS['turbo_footer_rendered'] ) ) {
+        $classes[] = 'turbo-hide-theme-footer';
+    }
+    return $classes;
+} );

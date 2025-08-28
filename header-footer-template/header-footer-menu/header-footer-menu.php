@@ -1,4 +1,7 @@
 <?php
+
+if (!defined('ABSPATH')) exit;
+
 /**
  * ============================
  * 1. Turbo H&F Builder Admin Menu

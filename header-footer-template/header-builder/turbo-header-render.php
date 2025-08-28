@@ -46,29 +46,26 @@ add_action('wp_body_open', function () {
                 $frontend->enqueue_scripts();
             }
 
-        //    echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
-            //ignore sanitization BECAUSE the content come from Elementor and elementor already sanitized / and there is no options to create header using this plugin without elementor
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                // echo $content;
-            echo '</div>';
+     
             $sticky_attr = ! empty( $is_sticky ) ? '1' : '0';
             $anim_attr   = ! empty( $has_animation ) ? '1' : '0';
 
             echo '<div id="ta-header" class="' . esc_attr( implode( ' ', $classes ) ) . '" data-sticky="' . esc_attr( $sticky_attr ) . '" data-animation="' . esc_attr( $anim_attr ) . '">';
-            //ignore sanitization BECAUSE the content come from Elementor and elementor already sanitized / and there is no options to create header using this plugin without elementor
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo $content;
+               echo wp_kses( $content, tahefobu_hf_allowed_html() );
             echo '</div>';
 
             // Hide Elementor's header ONLY when Turbo header is rendered
-            echo '<style>
-                body .elementor-location-header {
-                    display: none !important;
+            $css = '
+            body .elementor-location-header {
+                    display: block !important;
                 }
                 header, .site-header, .main-header, .woocommerce-header, .ast-site-header {
-                    display: none !important;
+                    display: block !important;
                 }
-            </style>';
+            ';
+            wp_enqueue_style( 'tahefobu-header-render-style' ); // make sure the handle is enqueued
+            wp_add_inline_style( 'tahefobu-header-render-style', $css );
+
         }
     }
 });

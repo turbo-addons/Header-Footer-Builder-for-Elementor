@@ -120,26 +120,7 @@ function trad_render_header_template_popup() {
 
         </div>
     </div>
-    <script>
-        // Select All Include
-            $(document).on('change', '#select_all_include', function () {
-                if ($(this).is(':checked')) {
-                    $('#trad_include_pages > option').prop('selected', true);
-                } else {
-                    $('#trad_include_pages > option').prop('selected', false);
-                }
-                $('#trad_include_pages').trigger('change');
-            });
-        // Select All Exclude
-            $(document).on('change', '#select_all_exclude', function () {
-                if ($(this).is(':checked')) {
-                    $('#trad_exclude_pages > option').prop('selected', true);
-                } else {
-                    $('#trad_exclude_pages > option').prop('selected', false);
-                }
-                $('#trad_exclude_pages').trigger('change');
-            });
-    </script>
+   
     <?php
     
 }
@@ -366,11 +347,13 @@ add_action('wp_enqueue_scripts', function () {
         class_exists('\Elementor\Plugin') &&
         get_post_type($header_template_id) === 'trad_header_template'
     ) {
-        echo '<style>
-            header, .site-header, .main-header, .ast-header-break-point, .storefront-header {
-                display: none !important;
-            }
-        </style>';
+
+        $css = ' header, .site-header, .main-header, .ast-header-break-point, .storefront-header {
+                display: none !important;}';
+
+        wp_enqueue_style( 'tahefobu-header-template-style' ); 
+        wp_add_inline_style( 'tahefobu-header-template-style', $css );
+
     }
 }, 20);
 

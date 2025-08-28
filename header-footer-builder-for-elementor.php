@@ -4,7 +4,7 @@
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Create and manage your website's header and footer sections with ease using Elementor and WooCommerce, ensuring a seamless design across your entire site.
  * Version: 1.0.0
- * Elementor tested up to: 3.27.4
+ * Requires Plugins: elementor, turbo-addons-elementor
  * Author: turbo addons 
  * Author URI: https://wp-turbo.com/
  * License: GPLv3
@@ -173,6 +173,9 @@ final class TA_Header_Footer_Builder_For_Elementor {
         
         // Load admin menu functionality
         require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-footer-menu/header-footer-menu.php';
+
+        //helper allow wp_kses-post
+        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'helper/helper.php';
 
         add_action('wp_head', function () {
             ?>
