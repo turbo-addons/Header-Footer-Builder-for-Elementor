@@ -157,13 +157,6 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         // Load header and footer template functionality
         $this->load_header_footer_templates();
 
-        // main plugin file (header-footer-builder-for-elementor.php) er moddhe
-add_action('admin_menu', function() {
-    global $submenu;
-    error_log('---- Submenu Debug ----');
-    error_log(print_r($submenu, true));
-}, 999);
-
     }
 
     /**
@@ -221,7 +214,6 @@ add_action('admin_menu', function() {
         }, 99);
     }
     
-
     /**
      * Admin Notice for Missing Elementor
      * @since 1.0.0

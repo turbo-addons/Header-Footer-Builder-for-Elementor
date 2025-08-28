@@ -6,7 +6,12 @@ add_action('wp_body_open', function () {
 
     // Avoid output while editing or previewing our CPTs in Elementor
         if ( is_singular('tahefobu_header') || is_singular('tahefobu_footer') ) return;
-        if ( isset($_GET['elementor-preview']) ) return;
+        if ( isset( $_GET['elementor-preview'] ) ) {
+            $preview_id = absint( wp_unslash( $_GET['elementor-preview'] ) );
+            if ( $preview_id ) {
+                return;
+            }
+        }
 
     require_once plugin_dir_path(__FILE__) . 'turbo-header-template.php';
 

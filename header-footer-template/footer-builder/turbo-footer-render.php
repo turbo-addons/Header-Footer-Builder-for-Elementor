@@ -101,7 +101,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
     // Register a 'virtual' stylesheet (no file), then enqueue it.
     if ( ! wp_style_is( $handle, 'registered' ) ) {
-        wp_register_style( $handle, false, [], null );
+        wp_register_style( $handle, false, [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION );
     }
     if ( ! wp_style_is( $handle, 'enqueued' ) ) {
         wp_enqueue_style( $handle );
