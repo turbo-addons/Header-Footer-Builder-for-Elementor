@@ -65,9 +65,9 @@ if ( ! is_plugin_active( 'turbo-addons-elementor/turbo-addons-elementor.php' ) )
  * Main Plugin Class
  * @since 1.0.0
  */
-final class TA_Header_Footer_Builder_For_Elementor {
-    const TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION = '3.0.0';
-    const TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION = '7.4';
+final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
+    const TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION = '3.0.0';
+    const TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION = '7.4';
     
     private static $_instance = null;
 
@@ -88,10 +88,10 @@ final class TA_Header_Footer_Builder_For_Elementor {
      */
     public function __construct() {
         $this->define_constants();
-        add_action( 'wp_enqueue_scripts', [ $this, 'ta_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
-        add_action( 'init', [ $this, 'ta_header_footer_builder_for_elementor_load_textdomain' ] );
+        add_action( 'wp_enqueue_scripts', [ $this, 'tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
+        add_action( 'init', [ $this, 'tahefobu_header_footer_builder_for_elementor_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
-        add_action( 'elementor/editor/wp_head', [ $this, 'ta_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
+        add_action( 'elementor/editor/wp_head', [ $this, 'tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
 
          // Check if the Free version is active 
     }
@@ -101,36 +101,36 @@ final class TA_Header_Footer_Builder_For_Elementor {
      * @since 1.0.0
      */
     private function define_constants() {
-        define( 'TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
-        define( 'TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.0.0' );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.0.0' );
     }
 
     /**
      * Enqueue Scripts & Styles
      * @since 1.0.0
      */
-    public function ta_header_footer_builder_for_elementor_enqueue_scripts_styles() {   
+    public function tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles() {   
         // turbo header footer css //
-        wp_enqueue_style( 'thfb-header-style', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-style.css', [], filemtime( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/turbo-header-style.css' ), 'all' );
+        wp_enqueue_style( 'tahefobu-header-style', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-style.css', [], filemtime( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/turbo-header-style.css' ), 'all' );
         
         // turbo header footer js //
-        wp_enqueue_script( 'thfb-header-behavior', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-behavior.js', ['jquery'], filemtime( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/js/turbo-header-behavior.js' ), true );
+        wp_enqueue_script( 'tahefobu-header-behavior', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-behavior.js', ['jquery'], filemtime( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/js/turbo-header-behavior.js' ), true );
     }
 
     /**
      * Enqueue Styles For Widget Icon
      * @since 1.0.0
     */
-    public function ta_header_footer_builder_for_elementor_editor_icon_enqueue_scripts() {
-        wp_enqueue_style( 'thfb-editor-icon', TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/editor-warning.css', [], filemtime( TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/editor-warning.css' ), 'all' );
+    public function tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts() {
+        wp_enqueue_style( 'tahefobu-editor-icon', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/editor-warning.css', [], filemtime( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/editor-warning.css' ), 'all' );
     }
 
     /**
      * Load Text Domain for Translations
      * @since 1.0.0
      */
-    public function ta_header_footer_builder_for_elementor_load_textdomain() {
+    public function tahefobu_header_footer_builder_for_elementor_load_textdomain() {
         load_plugin_textdomain( 'header-footer-builder-for-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
     }
 
@@ -140,16 +140,16 @@ final class TA_Header_Footer_Builder_For_Elementor {
      */
     public function init() {
         if ( ! did_action( 'elementor/loaded' ) ) {
-            add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_missing_main_plugin' ] );
+            add_action( 'admin_notices', [ $this, 'tahefobu_header_footer_builder_for_elementor_admin_notice_missing_main_plugin' ] );
             return;
         }
 
-        if ( ! version_compare( ELEMENTOR_VERSION, self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION, '>=' ) ) {
+        if ( ! version_compare( ELEMENTOR_VERSION, self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION, '>=' ) ) {
             add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version' ] );
             return;
         }
 
-        if ( ! version_compare( PHP_VERSION, self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION, '>=' ) ) {
+        if ( ! version_compare( PHP_VERSION, self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION, '>=' ) ) {
             add_action( 'admin_notices', [ $this, 'ta_header_footer_builder_for_elementor_admin_notice_minimum_php_version' ] );
             return;
         }
@@ -164,18 +164,18 @@ final class TA_Header_Footer_Builder_For_Elementor {
      */
     private function load_header_footer_templates() {
         // Load header template functionality
-        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-builder/turbo-header-template.php';
-        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-builder/turbo-header-render.php';
+        require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-builder/turbo-header-template.php';
+        require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-builder/turbo-header-render.php';
         
         // Load footer template functionality
-        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/footer-builder/turbo-footer-template.php';
-        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/footer-builder/turbo-footer-render.php';
+        require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/footer-builder/turbo-footer-template.php';
+        require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/footer-builder/turbo-footer-render.php';
         
         // Load admin menu functionality
-        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-footer-menu/header-footer-menu.php';
+        require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'header-footer-template/header-footer-menu/header-footer-menu.php';
 
         //helper allow wp_kses-post
-        require_once TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'helper/helper.php';
+        require_once TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'helper/helper.php';
 
         add_action('wp_head', function () {
             ?>
@@ -198,27 +198,28 @@ final class TA_Header_Footer_Builder_For_Elementor {
                 $pt  = $pid ? get_post_type($pid) : '';
                 if ( in_array($pt, ['trad_header_template','trad_footer_template'], true) ) {
                     return ($pt === 'trad_header_template')
-                        ? TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php'
-                        : TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
+                        ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php'
+                        : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
                 }
             }
 
             // Also cover normal singular views
             if ( is_singular('trad_header_template') ) {
-                return TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php';
+                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php';
             }
             if ( is_singular('trad_footer_template') ) {
-                return TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
+                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
             }
             return $template;
         }, 99);
     }
+    
 
     /**
      * Admin Notice for Missing Elementor
      * @since 1.0.0
      */
-    public function ta_header_footer_builder_for_elementor_admin_notice_missing_main_plugin() {
+    public function tahefobu_header_footer_builder_for_elementor_admin_notice_missing_main_plugin() {
         if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
             return; // Nonce verification failed
         }
@@ -258,7 +259,7 @@ final class TA_Header_Footer_Builder_For_Elementor {
                 esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'header-footer-builder-for-elementor' ),
                 '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
                 '<strong>' . esc_html__( 'Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
-                esc_html( self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION )
+                esc_html( self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_ELEMENTOR_VERSION )
             ) )
         );
     }
@@ -283,7 +284,7 @@ final class TA_Header_Footer_Builder_For_Elementor {
                 esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'header-footer-builder-for-elementor' ),
                 '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
                 '<strong>' . esc_html__( 'PHP', 'header-footer-builder-for-elementor' ) . '</strong>',
-                esc_html( self::TA_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION )
+                esc_html( self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION )
             ) )
         );
     }
@@ -296,10 +297,10 @@ final class TA_Header_Footer_Builder_For_Elementor {
 /**
  * Initializes the Plugin only if Turbo Addons Pro is NOT active
  */
-function ta_header_footer_builder_for_elementor() {
+function tahefobu_header_footer_builder_for_elementor() {
 
-    return TA_Header_Footer_Builder_For_Elementor::instance();
+    return TAHEFOBU_Header_Footer_Builder_For_Elementor::instance();
 }
 
-ta_header_footer_builder_for_elementor();
+tahefobu_header_footer_builder_for_elementor();
 

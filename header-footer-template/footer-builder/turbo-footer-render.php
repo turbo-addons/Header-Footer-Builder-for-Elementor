@@ -78,6 +78,7 @@ add_action('wp_footer', function () {
         $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($GLOBALS['turbo_footer_template_id']);
         if (!empty($content)) {
             echo '<div class="turbo-footer-template">';
+                // echo wp_kses_post( $content, tahefobu_hf_allowed_html() );
                 echo wp_kses( $content, tahefobu_hf_allowed_html() );
             echo '</div>';
         }
