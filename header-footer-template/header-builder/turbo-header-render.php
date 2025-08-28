@@ -5,27 +5,27 @@ add_action('wp_body_open', function () {
     if (is_admin() || wp_doing_ajax()) return;
 
     // Avoid output while editing or previewing our CPTs in Elementor
-        if ( is_singular('trad_header_template') || is_singular('trad_footer_template') ) return;
+        if ( is_singular('tahefobu_header') || is_singular('tahefobu_footer') ) return;
         if ( isset($_GET['elementor-preview']) ) return;
 
     require_once plugin_dir_path(__FILE__) . 'turbo-header-template.php';
 
-    if (!function_exists('trad_get_matching_header_template_id')) return;
+    if (!function_exists('tahefobu_get_matching_header_template_id')) return;
 
-    $header_template_id = trad_get_matching_header_template_id();
+    $header_template_id = tahefobu_get_matching_header_template_id();
 
     if (
         $header_template_id &&
         class_exists('\Elementor\Plugin') &&
-        get_post_type($header_template_id) === 'trad_header_template'
+        get_post_type($header_template_id) === 'tahefobu_header'
     ) {
         $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($header_template_id);
 
         if (!empty($content)) {
              $classes = ['turbo-header-template'];
 
-            $is_sticky = get_post_meta($header_template_id, '_trad_is_sticky', true);
-            $has_animation = get_post_meta($header_template_id, '_trad_has_animation', true);
+            $is_sticky = get_post_meta($header_template_id, '_tahefobu_is_sticky', true);
+            $has_animation = get_post_meta($header_template_id, '_tahefobu_has_animation', true);
 
             // Debug output
             if (current_user_can('administrator')) {

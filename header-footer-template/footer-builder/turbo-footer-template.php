@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) exit;
  * 1. Register Footer Template CPT
  */
 add_action('init', function () {
-    register_post_type('trad_footer_template', [
+    register_post_type('tahefobu_footer', [
         'labels' => [
             'name' => __('Footer Templates', 'header-footer-builder-for-elementor'),
             'singular_name' => __('Footer Template', 'header-footer-builder-for-elementor'),
@@ -19,7 +19,7 @@ add_action('init', function () {
         ],
         'public' => true,
         'show_ui' => true,
-        'show_in_menu' => 'ta_templates',
+        'show_in_menu' => 'tahefobu_templates',
         'supports' => ['title', 'editor', 'elementor'],
         'exclude_from_search' => true,
         'show_in_rest' => true,
@@ -32,29 +32,29 @@ add_action('init', function () {
  * 2. Enable Elementor support
  */
 add_action('elementor/init', function () {
-    add_post_type_support('trad_footer_template', 'elementor');
+    add_post_type_support('tahefobu_footer', 'elementor');
 });
 
 /**
  * 3. Inject Footer Template Popup Modal
  */
-add_action('admin_footer-edit.php', 'trad_render_footer_template_popup');
-function trad_render_footer_template_popup() {
+add_action('admin_footer-edit.php', 'tahefobu_render_footer_template_popup');
+function tahefobu_render_footer_template_popup() {
     $screen = get_current_screen();
-    if ($screen->post_type !== 'trad_footer_template') return;
+    if ($screen->post_type !== 'tahefobu_footer') return;
 
     $pages = get_pages();
     ?>
-    <div id="trad-footer-template-popup" class="trad-header-popup-overlay" style="display:none;">
-        <div class="trad-header-popup-modal">
+    <div id="tahefobu-footer-template-popup" class="tahefobu-header-popup-overlay" style="display:none;">
+        <div class="tahefobu-header-popup-modal">
             <div class="modal-header-style">
-                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Create New Footer', 'header-footer-builder-for-elementor'); ?></h2>
+                <h2 class="tahefobu-create-header-popup-headline"><?php esc_html_e('Create New Footer', 'header-footer-builder-for-elementor'); ?></h2>
                  <img src="<?php echo esc_url( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
             <!-- Footer Title Input -->
             <p class="header-title-modal">Footer Name</p>
-            <input type="text" id="trad-footer-template-title" placeholder="Type footer name" />
+            <input type="text" id="tahefobu-footer-template-title" placeholder="Type footer name" />
 
             <!-- Include Pages Selector -->
            <div class="modal-include-exclude-style">
@@ -63,7 +63,7 @@ function trad_render_footer_template_popup() {
             <label><input type="checkbox" id="select_all_include_footer"> Select All</label><br>
            </div>
 
-            <select class="trad-footer-template-title" id="trad_footer_include_pages" multiple>
+            <select class="tahefobu-footer-template-title" id="tahefobu_footer_include_pages" multiple>
                 <?php foreach ($pages as $page): ?>
                     <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
                 <?php endforeach; ?>
@@ -74,7 +74,7 @@ function trad_render_footer_template_popup() {
                 <label><?php esc_html_e('Set Display Condition:', 'header-footer-builder-for-elementor'); ?></label>
             </div>
 
-            <select id="trad_footer_display_targets" multiple>
+            <select id="tahefobu_footer_display_targets" multiple>
                 <option value="entire_site"><?php esc_html_e('Entire Site', 'header-footer-builder-for-elementor'); ?></option>
                 <option value="all_posts"><?php esc_html_e('All Blog Posts', 'header-footer-builder-for-elementor'); ?></option>
                 <option value="all_archives"><?php esc_html_e('All Archive Pages', 'header-footer-builder-for-elementor'); ?></option>
@@ -91,33 +91,33 @@ function trad_render_footer_template_popup() {
                 <label><input type="checkbox" id="select_all_exclude_footer"> Select All</label><br>
              </div>
            
-            <select id="trad_footer_exclude_pages" multiple style="width:100%; min-height:100px;">
+            <select id="tahefobu_footer_exclude_pages" multiple style="width:100%; min-height:100px;">
                 <?php foreach ($pages as $page): ?>
                     <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
                 <?php endforeach; ?>
             </select>
 
             <!-- Buttons --submit and cancel -->
-            <div class="trad-header-popup-actions" style="margin-top: 15px;">
-                <button class="button trad-header-creat-edit-button" id="trad-create-footer-template"><?php esc_html_e('Create', 'header-footer-builder-for-elementor'); ?></button>
-                <button class="button trad-header-cancel-button" id="trad-cancel-footer-template"><?php esc_html_e('Cancel', 'header-footer-builder-for-elementor'); ?></button>
+            <div class="tahefobu-header-popup-actions" style="margin-top: 15px;">
+                <button class="button tahefobu-header-creat-edit-button" id="tahefobu-create-footer-template"><?php esc_html_e('Create', 'header-footer-builder-for-elementor'); ?></button>
+                <button class="button tahefobu-header-cancel-button" id="tahefobu-cancel-footer-template"><?php esc_html_e('Cancel', 'header-footer-builder-for-elementor'); ?></button>
             </div>
         </div>
     </div>
 
     <!-- Edit Conditions Modal -->
-    <div id="trad-footer-conditions-modal" class="trad-header-popup-overlay" style="display:none;">
-        <div class="trad-header-popup-modal">
+    <div id="tahefobu-footer-conditions-modal" class="tahefobu-header-popup-overlay" style="display:none;">
+        <div class="tahefobu-header-popup-modal">
             <div class="modal-header-style">
-                <h2 class="trad-create-header-popup-headline"><?php esc_html_e('Edit Footer Conditions', 'header-footer-builder-for-elementor'); ?></h2>
+                <h2 class="tahefobu-create-header-popup-headline"><?php esc_html_e('Edit Footer Conditions', 'header-footer-builder-for-elementor'); ?></h2>
                  <img src="<?php echo esc_url( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
             <div class="modal-display-conditions-field-style">
-                <input type="hidden" id="trad_footer_conditions_post_id" value="">
+                <input type="hidden" id="tahefobu_footer_conditions_post_id" value="">
 
                 <label><strong>Include Pages:</strong></label>
-                <select id="trad_footer_edit_include_pages" multiple style="width:100%; min-height:100px;">
+                <select id="tahefobu_footer_edit_include_pages" multiple style="width:100%; min-height:100px;">
                     <?php foreach ($pages as $page): ?>
                         <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
                     <?php endforeach; ?>
@@ -127,7 +127,7 @@ function trad_render_footer_template_popup() {
                     <label><?php esc_html_e('Set Display Condition:', 'header-footer-builder-for-elementor'); ?></label>
                 </div>
 
-                <select id="trad_footer_edit_display_targets" multiple>
+                <select id="tahefobu_footer_edit_display_targets" multiple>
                     <option value="entire_site"><?php esc_html_e('Entire Site', 'header-footer-builder-for-elementor'); ?></option>
                     <option value="all_posts"><?php esc_html_e('All Blog Posts', 'header-footer-builder-for-elementor'); ?></option>
                     <option value="all_archives"><?php esc_html_e('All Archive Pages', 'header-footer-builder-for-elementor'); ?></option>
@@ -141,18 +141,18 @@ function trad_render_footer_template_popup() {
 
             <div class="modal-display-conditions-field-style">
             <label><strong>Exclude Pages:</strong></label>
-                <select id="trad_footer_edit_exclude_pages" multiple style="width:100%; min-height:100px;">
+                <select id="tahefobu_footer_edit_exclude_pages" multiple style="width:100%; min-height:100px;">
                     <?php foreach ($pages as $page): ?>
                         <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
                     <?php endforeach; ?>
                 </select>   
             </div>
 
-            <div class="trad-header-popup-actions">
+            <div class="tahefobu-header-popup-actions">
                 <div>
-                    <button class="button trad-header-creat-edit-button" id="trad-save-footer-condition-edit"><?php esc_html_e('Update', 'header-footer-builder-for-elementor'); ?></button>
+                    <button class="button tahefobu-header-creat-edit-button" id="tahefobu-save-footer-condition-edit"><?php esc_html_e('Update', 'header-footer-builder-for-elementor'); ?></button>
                 </div>
-                <button class="button trad-header-cancel-button" id="trad-cancel-footer-condition-edit"><?php esc_html_e('Cancel', 'header-footer-builder-for-elementor'); ?></button>
+                <button class="button tahefobu-header-cancel-button" id="tahefobu-cancel-footer-condition-edit"><?php esc_html_e('Cancel', 'header-footer-builder-for-elementor'); ?></button>
             </div>
         </div>
     </div>
@@ -162,8 +162,8 @@ function trad_render_footer_template_popup() {
 /**
  * 5. AJAX Create Footer Template
  */
-add_action('wp_ajax_trad_create_footer_template', function () {
-    check_ajax_referer('trad_save_conditions_nonce', '_ajax_nonce');
+add_action('wp_ajax_tahefobu_create_footer_template', function () {
+    check_ajax_referer('tahefobu_save_conditions_nonce', '_ajax_nonce');
 
     $title = '';
 
@@ -171,7 +171,7 @@ add_action('wp_ajax_trad_create_footer_template', function () {
         $title = sanitize_text_field( wp_unslash( $_POST['title'] ) );
     }
     $post_id = wp_insert_post([
-        'post_type' => 'trad_footer_template',
+        'post_type' => 'tahefobu_footer',
         'post_title' => $title,
         'post_status' => 'publish',
     ]);
@@ -185,9 +185,9 @@ add_action('wp_ajax_trad_create_footer_template', function () {
         if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
             $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
         }
-        update_post_meta($post_id, '_trad_include_pages', $include_pages);
-        update_post_meta($post_id, '_trad_exclude_pages', $exclude_pages);
-        update_post_meta($post_id, '_trad_display_targets', $display_targets);
+        update_post_meta($post_id, '_tahefobu_include_pages', $include_pages);
+        update_post_meta($post_id, '_tahefobu_exclude_pages', $exclude_pages);
+        update_post_meta($post_id, '_tahefobu_display_targets', $display_targets);
 
         wp_send_json_success([
             'edit_url' => admin_url("post.php?post={$post_id}&action=elementor")
@@ -196,14 +196,14 @@ add_action('wp_ajax_trad_create_footer_template', function () {
         wp_send_json_error(['message' => 'Failed to create footer template.']);
     }
 
-    update_post_meta( $post_id, '_trad_is_enabled', '1' );
+    update_post_meta( $post_id, '_tahefobu_is_enabled', '1' );
 });
 
 /**
  * 6. AJAX Save Footer Conditions
  */
-add_action('wp_ajax_trad_save_footer_conditions', function () {
-    check_ajax_referer('trad_save_conditions_nonce');
+add_action('wp_ajax_tahefobu_save_footer_conditions', function () {
+    check_ajax_referer('tahefobu_save_conditions_nonce');
 
     $post_id = 0;
     if ( isset( $_POST['post_id'] ) ) {
@@ -217,9 +217,9 @@ add_action('wp_ajax_trad_save_footer_conditions', function () {
         $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
     }
     
-    update_post_meta($post_id, '_trad_display_targets', $display_targets);
-    update_post_meta($post_id, '_trad_include_pages', $include_pages);
-    update_post_meta($post_id, '_trad_exclude_pages', $exclude_pages);
+    update_post_meta($post_id, '_tahefobu_display_targets', $display_targets);
+    update_post_meta($post_id, '_tahefobu_include_pages', $include_pages);
+    update_post_meta($post_id, '_tahefobu_exclude_pages', $exclude_pages);
 
     wp_send_json_success(['message' => 'Conditions saved']);
 });
@@ -230,16 +230,16 @@ add_action('wp_ajax_trad_save_footer_conditions', function () {
 /**
  * 7. AJAX Load Footer Conditions Modal
  */
-add_action('wp_ajax_trad_get_footer_conditions_popup', function () {
-    check_ajax_referer('trad_save_conditions_nonce');
+add_action('wp_ajax_tahefobu_get_footer_conditions_popup', function () {
+    check_ajax_referer('tahefobu_save_conditions_nonce');
     // $post_id = intval($_POST['post_id']);
     $post_id = 0;
     if ( isset( $_POST['post_id'] ) ) {
         $post_id = intval( wp_unslash( $_POST['post_id'] ) );
     }
-    $include_pages = get_post_meta($post_id, '_trad_include_pages', true) ?: [];
-    $exclude_pages = get_post_meta($post_id, '_trad_exclude_pages', true) ?: [];
-    $display_targets = get_post_meta($post_id, '_trad_display_targets', true) ?: [];
+    $include_pages = get_post_meta($post_id, '_tahefobu_include_pages', true) ?: [];
+    $exclude_pages = get_post_meta($post_id, '_tahefobu_exclude_pages', true) ?: [];
+    $display_targets = get_post_meta($post_id, '_tahefobu_display_targets', true) ?: [];
 
     wp_send_json_success([
         'include' => array_map('strval', $include_pages),
@@ -253,26 +253,27 @@ add_action('wp_ajax_trad_get_footer_conditions_popup', function () {
 /**
  * 9. Add column in admin table for Edit Conditions
  */
-add_filter('manage_trad_footer_template_posts_columns', function ($columns) {
-    $columns['trad_footer_display_conditions'] = __('Display Conditions', 'header-footer-builder-for-elementor');
+//--------------------------Add "Edit Conditions" column with button
+add_filter('manage_tahefobu_footer_posts_columns', function ($columns) {
+    $columns['tahefobu_footer_display_conditions'] = __('Display Conditions', 'header-footer-builder-for-elementor');
     return $columns;
 });
 
-add_action('manage_trad_footer_template_posts_custom_column', function ($column, $post_id) {
-    if ($column === 'trad_footer_display_conditions') {
-        echo '<button type="button" class="button trad-footer-edit-conditions-button" data-post-id="' . esc_attr($post_id) . '">Edit Conditions</button>';
+add_action('manage_tahefobu_footer_posts_custom_column', function ($column, $post_id) {
+    if ($column === 'tahefobu_footer_display_conditions') {
+        echo '<button type="button" class="button tahefobu-footer-edit-conditions-button" data-post-id="' . esc_attr($post_id) . '">Edit Conditions</button>';
     }
 }, 10, 2);
 
 /**
  * 10. Footer Template Matching Function
  */
-function trad_get_matching_footer_template_id() {
+function tahefobu_get_matching_footer_template_id() {
     if (is_admin() || wp_doing_ajax()) return null;
 
     $current_page_id = get_queried_object_id();
     $candidates = get_posts([
-        'post_type'      => 'trad_footer_template',
+        'post_type'      => 'tahefobu_footer',
         'posts_per_page' => -1,
         'post_status'    => 'publish',
         // 'suppress_filters' => true,
@@ -288,9 +289,9 @@ function trad_get_matching_footer_template_id() {
     $global_fallback = null;
 
     foreach ($candidates as $footer) {
-        $include         = get_post_meta($footer->ID, '_trad_include_pages', true) ?: [];
-        $exclude         = get_post_meta($footer->ID, '_trad_exclude_pages', true) ?: [];
-        $display_targets = get_post_meta($footer->ID, '_trad_display_targets', true) ?: [];
+        $include         = get_post_meta($footer->ID, '_tahefobu_include_pages', true) ?: [];
+        $exclude         = get_post_meta($footer->ID, '_tahefobu_exclude_pages', true) ?: [];
+        $display_targets = get_post_meta($footer->ID, '_tahefobu_display_targets', true) ?: [];
 
         // Normalize page IDs as int
         $include = array_map('intval', $include);
@@ -355,8 +356,8 @@ function trad_get_matching_footer_template_id() {
  * 11. Add body class when footer template is active
  */
 add_filter('body_class', function ($classes) {
-    if (!is_admin() && !wp_doing_ajax() && function_exists('trad_get_matching_footer_template_id')) {
-        $footer_template_id = trad_get_matching_footer_template_id();
+    if (!is_admin() && !wp_doing_ajax() && function_exists('tahefobu_get_matching_footer_template_id')) {
+        $footer_template_id = tahefobu_get_matching_footer_template_id();
         if ($footer_template_id) {
             $classes[] = 'ta-custom-footer-enabled';
         }
@@ -372,17 +373,17 @@ add_action('admin_enqueue_scripts', function ($hook) {
     if (
         $hook === 'edit.php' &&
         isset($_GET['post_type']) && // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $_GET['post_type'] === 'trad_footer_template' // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $_GET['post_type'] === 'tahefobu_footer' // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     ) {
         // Enqueue Select2
         wp_enqueue_style('select2', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.css',[],'4.1.0');
         wp_enqueue_script('select2', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.js', ['jquery'], '4.1.0', true );
         
         // Enqueue custom CSS and JS
-        wp_enqueue_style('trad-popup-css', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css', [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION);
-        wp_enqueue_script('trad-footer-popup', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-footer-template-popup.js', ['jquery', 'select2'], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, true);
-        wp_localize_script('trad-footer-popup', 'trad_footer_condition_nonce', [
-            'nonce' => wp_create_nonce('trad_save_conditions_nonce')
+        wp_enqueue_style('tahefobu-popup-css', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css', [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION);
+        wp_enqueue_script('tahefobu-footer-popup', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-footer-template-popup.js', ['jquery', 'select2'], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, true);
+        wp_localize_script('tahefobu-footer-popup', 'tahefobu_footer_condition_nonce', [
+            'nonce' => wp_create_nonce('tahefobu_save_conditions_nonce')
         ]);
     }
 });

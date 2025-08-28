@@ -1,7 +1,7 @@
 jQuery(function ($) {
   // Skip behavior inside Elementor preview / our CPT editors
   if (
-    $('body').is('.trad-header-template-editor, .trad-footer-template-editor') ||
+    $('body').is('.tahefobu-header-template-editor, .tahefobu-footer-template-editor') ||
     window.location.search.indexOf('elementor-preview') !== -1
   ) return;
 

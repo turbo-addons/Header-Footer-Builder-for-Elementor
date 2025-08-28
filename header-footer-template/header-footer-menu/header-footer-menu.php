@@ -12,7 +12,7 @@ add_action('admin_menu', function () {
         __('Turbo H&F Builder', 'header-footer-builder-for-elementor'),
         __('Turbo H&F Builder', 'header-footer-builder-for-elementor'),
         'manage_options',
-        'ta_templates',
+        'tahefobu_templates',
         function() {
             // Render the templates page content
             echo '<div class="">';
@@ -33,7 +33,7 @@ add_action('admin_menu', function () {
  * ==================================
  */
 add_action('elementor/init', function () {
-    add_post_type_support('trad_single_template', 'elementor');
+    add_post_type_support('tahefobu_single_template', 'elementor');
 });
 
 // Add support for Elementor in WooCommerce product templates

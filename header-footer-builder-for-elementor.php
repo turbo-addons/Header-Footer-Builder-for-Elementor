@@ -156,6 +156,14 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
 
         // Load header and footer template functionality
         $this->load_header_footer_templates();
+
+        // main plugin file (header-footer-builder-for-elementor.php) er moddhe
+add_action('admin_menu', function() {
+    global $submenu;
+    error_log('---- Submenu Debug ----');
+    error_log(print_r($submenu, true));
+}, 999);
+
     }
 
     /**
@@ -195,19 +203,19 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             if ( isset($_GET['elementor-preview']) ) {
                 $pid = absint($_GET['elementor-preview']);
                 $pt  = $pid ? get_post_type($pid) : '';
-                if ( in_array($pt, ['trad_header_template','trad_footer_template'], true) ) {
-                    return ($pt === 'trad_header_template')
-                        ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php'
-                        : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
+                if ( in_array($pt, ['tahefobu_header','tahefobu_footer'], true) ) {
+                    return ($pt === 'tahefobu_header')
+                        ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php'
+                        : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
                 }
             }
 
             // Also cover normal singular views
-            if ( is_singular('trad_header_template') ) {
-                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_header_template.php';
+            if ( is_singular('tahefobu_header') ) {
+                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php';
             }
-            if ( is_singular('trad_footer_template') ) {
-                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-trad_footer_template.php';
+            if ( is_singular('tahefobu_footer') ) {
+                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
             }
             return $template;
         }, 99);

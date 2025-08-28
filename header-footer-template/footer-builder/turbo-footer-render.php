@@ -8,11 +8,11 @@ add_action('template_redirect', function () {
 
     if ( is_admin() || wp_doing_ajax() ) return;
     // Avoid output while editing or previewing our CPTs in Elementor
-    if ( is_singular('trad_header_template') || is_singular('trad_footer_template') ) return;
+    if ( is_singular('tahefobu_header') || is_singular('tahefobu_footer') ) return;
     if ( isset($_GET['elementor-preview']) ) return;
 
     $footers = get_posts([
-        'post_type' => 'trad_footer_template',
+        'post_type' => 'tahefobu_footer',
         'post_status' => 'publish',
         'numberposts' => -1,
     ]);
@@ -23,9 +23,9 @@ add_action('template_redirect', function () {
     $matched_footer = null;
 
     foreach ($footers as $footer) {
-        $include = get_post_meta($footer->ID, '_trad_include_pages', true) ?: [];
-        $exclude = get_post_meta($footer->ID, '_trad_exclude_pages', true) ?: [];
-        $targets = get_post_meta($footer->ID, '_trad_display_targets', true) ?: [];
+        $include = get_post_meta($footer->ID, '_tahefobu_include_pages', true) ?: [];
+        $exclude = get_post_meta($footer->ID, '_tahefobu_exclude_pages', true) ?: [];
+        $targets = get_post_meta($footer->ID, '_tahefobu_display_targets', true) ?: [];
 
         // Skip if this footer is excluded
         if (in_array($current_page_id, $exclude)) {
