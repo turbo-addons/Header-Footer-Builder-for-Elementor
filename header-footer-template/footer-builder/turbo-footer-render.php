@@ -7,57 +7,63 @@ if (!defined('ABSPATH')) exit;
 add_action('template_redirect', function () {
 
     if ( is_admin() || wp_doing_ajax() ) return;
+
     // Avoid output while editing or previewing our CPTs in Elementor
     if ( is_singular('tahefobu_header') || is_singular('tahefobu_footer') ) return;
-    if ( isset($_GET['elementor-preview']) ) return;
+
+    // Read-only check for Elementor preview. We sanitize and gate by capability.
+    $preview_raw = filter_input(INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT);
+    if ( $preview_raw ) {
+        $pid = absint($preview_raw);
+        if ( $pid && is_user_logged_in() && current_user_can('edit_post', $pid) ) {
+            return; // In Elementor preview for an editable post: skip our footer logic
+        }
+    }
 
     $footers = get_posts([
-        'post_type' => 'tahefobu_footer',
+        'post_type'   => 'tahefobu_footer',
         'post_status' => 'publish',
         'numberposts' => -1,
     ]);
 
-    if (empty($footers)) return;
+    if ( empty($footers) ) return;
 
     $current_page_id = get_queried_object_id();
-    $matched_footer = null;
+    $matched_footer  = null;
 
-    foreach ($footers as $footer) {
+    foreach ( $footers as $footer ) {
         $include = get_post_meta($footer->ID, '_tahefobu_include_pages', true) ?: [];
         $exclude = get_post_meta($footer->ID, '_tahefobu_exclude_pages', true) ?: [];
         $targets = get_post_meta($footer->ID, '_tahefobu_display_targets', true) ?: [];
 
-        // Skip if this footer is excluded
-        if (in_array($current_page_id, $exclude)) {
+        if ( in_array($current_page_id, $exclude, true) ) {
             continue;
         }
 
-        // 1. Group matching logic
-        if (in_array('all_pages', $targets) && is_page()) {
+        if ( in_array('all_pages', $targets, true) && is_page() ) {
             $matched_footer = $footer->ID;
             break;
         }
 
-        if (in_array('all_posts', $targets) && is_singular('post')) {
+        if ( in_array('all_posts', $targets, true) && is_singular('post') ) {
             $matched_footer = $footer->ID;
             break;
         }
 
-        if (in_array('entire_site', $targets)) {
+        if ( in_array('entire_site', $targets, true) ) {
             $matched_footer = $footer->ID;
             break;
         }
 
-        // 2. Specific include pages
-        if (!empty($include) && in_array($current_page_id, $include)) {
+        if ( ! empty($include) && in_array($current_page_id, $include, true) ) {
             $matched_footer = $footer->ID;
             break;
         }
     }
 
-    if ($matched_footer) {
+    if ( $matched_footer ) {
         $GLOBALS['turbo_footer_template_id'] = $matched_footer;
-        $GLOBALS['turbo_footer_rendered'] = true;
+        $GLOBALS['turbo_footer_rendered']    = true;
 
         // Remove theme footers
         remove_all_actions('astra_footer');

@@ -191,27 +191,32 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
 
 
         // Ensure Elementor preview has the_content() for our CPTs on any theme
-        add_filter('template_include', function ($template) {
-            // Handle Elementor preview param explicitly
-            if ( isset($_GET['elementor-preview']) ) {
-                $pid = absint($_GET['elementor-preview']);
-                $pt  = $pid ? get_post_type($pid) : '';
-                if ( in_array($pt, ['tahefobu_header','tahefobu_footer'], true) ) {
-                    return ($pt === 'tahefobu_header')
-                        ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php'
-                        : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
-                }
-            }
+            add_filter('template_include', function ($template) {
 
-            // Also cover normal singular views
-            if ( is_singular('tahefobu_header') ) {
-                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php';
-            }
-            if ( is_singular('tahefobu_footer') ) {
-                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
-            }
-            return $template;
-        }, 99);
+                // Handle Elementor preview param explicitly (read-only: safe to inspect request)
+                $preview_id = filter_input(INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT);
+                if ( $preview_id ) {
+                    $pid = absint($preview_id);
+                    $pt  = $pid ? get_post_type($pid) : '';
+
+                    // Extra safety: only honor this when the current user can edit the post being previewed
+                    if ( $pid && is_user_logged_in() && current_user_can('edit_post', $pid) && in_array($pt, ['tahefobu_header','tahefobu_footer'], true) ) {
+                        return ($pt === 'tahefobu_header')
+                            ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php'
+                            : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
+                    }
+                }
+
+                // Also cover normal singular views
+                if ( is_singular('tahefobu_header') ) {
+                    return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php';
+                }
+                if ( is_singular('tahefobu_footer') ) {
+                    return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
+                }
+
+                return $template;
+            }, 99);
     }
     
     /**
