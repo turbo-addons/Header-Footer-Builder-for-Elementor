@@ -181,25 +181,58 @@ add_action('wp_ajax_tahefobu_create_header_template', function () {
     wp_send_json_success(['edit_link' => $edit_link]);
 });
 
-
-//Add Nonce for Security
+// Add Nonce for Security (enqueue only on the tahefobu_header list screen)
 add_action('admin_enqueue_scripts', function ($hook) {
-    if (
-        $hook === 'edit.php' &&
-        isset( $_GET['post_type'] ) && // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $_GET['post_type'] === 'tahefobu_header' // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        ) {
-        // Enqueue Select2
-        wp_enqueue_style('select2', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.css', [], '4.1.0' );
-        wp_enqueue_script('select2',TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.js', ['jquery'],'4.1.0', true );
-        
-        // Enqueue custom CSS and JS
-        wp_enqueue_style('tahefobu-popup-css', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css', [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION);
-        wp_enqueue_script('tahefobu-popup', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-template-popup.js', ['jquery', 'select2'], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, true);
-        wp_localize_script('tahefobu-popup', 'tahefobu_header_condition_nonce', [
-            'nonce' => wp_create_nonce('tahefobu_save_conditions_nonce')
-        ]);
+    if ( ! function_exists('get_current_screen') ) {
+        return;
     }
+    $screen = get_current_screen();
+    if ( ! $screen ) {
+        return;
+    }
+
+    // Option A: only the list table (was: $hook === 'edit.php' + post_type)
+    if ( $screen->base !== 'edit' || $screen->post_type !== 'tahefobu_header' ) {
+        return;
+    }
+
+    // If you also want the single editor, use Option B instead:
+    // if ( ! in_array( $screen->id, ['edit-tahefobu_header','tahefobu_header'], true ) ) return;
+
+    // Enqueue Select2
+    wp_enqueue_style(
+        'select2',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.css',
+        [],
+        '4.1.0'
+    );
+    wp_enqueue_script(
+        'select2',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/select2/select2.min.js',
+        ['jquery'],
+        '4.1.0',
+        true
+    );
+
+    // Enqueue custom CSS and JS
+    wp_enqueue_style(
+        'tahefobu-popup-css',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-template-popup.css',
+        [],
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION
+    );
+    wp_enqueue_script(
+        'tahefobu-popup',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-template-popup.js',
+        ['jquery', 'select2'],
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION,
+        true
+    );
+    wp_localize_script(
+        'tahefobu-popup',
+        'tahefobu_header_condition_nonce',
+        [ 'nonce' => wp_create_nonce( 'tahefobu_save_conditions_nonce' ) ]
+    );
 });
 
 
