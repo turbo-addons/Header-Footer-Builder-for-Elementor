@@ -4,58 +4,77 @@ if (!defined('ABSPATH')) exit;
 /**
  * 1. Detect matching Turbo Footer early and remove theme footers
  */
-add_action('template_redirect', function () {
+add_action( 'template_redirect', function () {
 
-    if ( is_admin() || wp_doing_ajax() ) return;
-
-    // Avoid output while editing or previewing our CPTs in Elementor
-    if ( is_singular('tahefobu_header') || is_singular('tahefobu_footer') ) return;
-
-    // Read-only check for Elementor preview. We sanitize and gate by capability.
-    $preview_raw = filter_input(INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT);
-    if ( $preview_raw ) {
-        $pid = absint($preview_raw);
-        if ( $pid && is_user_logged_in() && current_user_can('edit_post', $pid) ) {
-            return; // In Elementor preview for an editable post: skip our footer logic
-        }
+    if ( is_admin() || wp_doing_ajax() ) {
+        return;
     }
 
-    $footers = get_posts([
+    // Avoid output while editing or previewing our CPTs in Elementor
+    if ( is_singular( 'tahefobu_header' ) || is_singular( 'tahefobu_footer' ) ) {
+        return;
+    }
+
+    // Read-only check for Elementor preview, but REQUIRE nonce to trust the input
+    $preview_raw = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+    if ( $preview_raw ) {
+        $pid   = absint( $preview_raw );
+        $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+
+        // Fail early if nonce missing/invalid (prevents bypass when param omitted)
+        if ( $pid && $nonce && wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+            // Nonce is valid; now also enforce authorization (nonces aren't auth)
+            if ( is_user_logged_in() && current_user_can( 'edit_post', $pid ) ) {
+                // In Elementor preview for an editable post: skip our footer logic
+                return;
+            }
+        }
+        // If nonce is bad/missing or user lacks caps, we do NOT trust the GET; continue as normal.
+    }
+
+    $footers = get_posts( [
         'post_type'   => 'tahefobu_footer',
         'post_status' => 'publish',
         'numberposts' => -1,
-    ]);
+    ] );
 
-    if ( empty($footers) ) return;
+    if ( empty( $footers ) ) {
+        return;
+    }
 
     $current_page_id = get_queried_object_id();
     $matched_footer  = null;
 
     foreach ( $footers as $footer ) {
-        $include = get_post_meta($footer->ID, '_tahefobu_include_pages', true) ?: [];
-        $exclude = get_post_meta($footer->ID, '_tahefobu_exclude_pages', true) ?: [];
-        $targets = get_post_meta($footer->ID, '_tahefobu_display_targets', true) ?: [];
+        // Ensure arrays; normalize to ints for strict comparisons
+        $include = get_post_meta( $footer->ID, '_tahefobu_include_pages', true );
+        $exclude = get_post_meta( $footer->ID, '_tahefobu_exclude_pages', true );
+        $targets = get_post_meta( $footer->ID, '_tahefobu_display_targets', true );
 
-        if ( in_array($current_page_id, $exclude, true) ) {
+        $include = is_array( $include ) ? array_map( 'absint', $include ) : [];
+        $exclude = is_array( $exclude ) ? array_map( 'absint', $exclude ) : [];
+        $targets = is_array( $targets ) ? array_map( 'sanitize_key', $targets ) : [];
+
+        if ( in_array( $current_page_id, $exclude, true ) ) {
             continue;
         }
 
-        if ( in_array('all_pages', $targets, true) && is_page() ) {
+        if ( in_array( 'all_pages', $targets, true ) && is_page() ) {
             $matched_footer = $footer->ID;
             break;
         }
 
-        if ( in_array('all_posts', $targets, true) && is_singular('post') ) {
+        if ( in_array( 'all_posts', $targets, true ) && is_singular( 'post' ) ) {
             $matched_footer = $footer->ID;
             break;
         }
 
-        if ( in_array('entire_site', $targets, true) ) {
+        if ( in_array( 'entire_site', $targets, true ) ) {
             $matched_footer = $footer->ID;
             break;
         }
 
-        if ( ! empty($include) && in_array($current_page_id, $include, true) ) {
+        if ( ! empty( $include ) && in_array( $current_page_id, $include, true ) ) {
             $matched_footer = $footer->ID;
             break;
         }
@@ -66,14 +85,14 @@ add_action('template_redirect', function () {
         $GLOBALS['turbo_footer_rendered']    = true;
 
         // Remove theme footers
-        remove_all_actions('astra_footer');
-        remove_action('generate_footer', 'generate_construct_footer');
-        remove_action('storefront_footer', 'storefront_credit', 20);
-        remove_all_actions('ocean_footer');
-        remove_all_actions('hello_elementor_footer');
-        remove_all_actions('neve_footer');
+        remove_all_actions( 'astra_footer' );
+        remove_action( 'generate_footer', 'generate_construct_footer' );
+        remove_action( 'storefront_footer', 'storefront_credit', 20 );
+        remove_all_actions( 'ocean_footer' );
+        remove_all_actions( 'hello_elementor_footer' );
+        remove_all_actions( 'neve_footer' );
     }
-});
+} );
 
 
 /**

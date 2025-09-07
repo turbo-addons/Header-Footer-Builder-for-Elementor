@@ -11,9 +11,18 @@ add_action( 'wp_body_open', function () {
     $preview_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
     if ( $preview_id ) {
         $preview_id = absint( $preview_id );
-        if ( $preview_id && is_user_logged_in() && current_user_can( 'edit_post', $preview_id ) ) {
-            return; // In Elementor preview by someone who can edit the post ⇒ skip rendering our header
+
+        // ✅ Require nonce to avoid bypass when the param is omitted or forged
+        $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+
+       if ( $preview_id && $nonce && wp_verify_nonce( $nonce, 'tahefobu_preview_' . $preview_id ) ) {
+            // ✅ Nonce is valid; still enforce authorization (nonces aren't auth)
+            if ( is_user_logged_in() && current_user_can( 'edit_post', $preview_id ) ) {
+                // In Elementor preview by someone who can edit the post ⇒ skip rendering our header
+                return;
+            }
         }
+         // If nonce missing/invalid or user lacks caps, do NOT trust GET; continue as normal.
     }
 
     require_once plugin_dir_path( __FILE__ ) . 'turbo-header-template.php';

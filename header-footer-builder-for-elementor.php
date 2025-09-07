@@ -91,9 +91,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         add_action( 'wp_enqueue_scripts', [ $this, 'tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
         add_action( 'init', [ $this, 'tahefobu_header_footer_builder_for_elementor_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
-        add_action( 'elementor/editor/wp_head', [ $this, 'tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
-
-         // Check if the Free version is active 
+        add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
     }
     
     /**
@@ -123,8 +121,14 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
      * @since 1.0.0
     */
     public function tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts() {
-        wp_enqueue_style( 'tahefobu-editor-icon', TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/editor-warning.css', [], filemtime( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/editor-warning.css' ), 'all' );
-    }
+    wp_enqueue_style(
+        'tahefobu-editor-icon',
+        TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/editor-warning.css',
+        [],
+        filemtime( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/editor-warning.css' ),
+        'all'
+    );
+}
 
     /**
      * Load Text Domain for Translations
@@ -153,6 +157,29 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             add_action( 'admin_notices', [ $this, 'tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_php_version' ] );
             return;
         }
+        // Auto-append the preview nonce for your CPTs (prevents broken preview)
+        add_filter( 'elementor/document/urls/preview', function( $url, $document ) {
+            $post_id = 0;
+            if ( method_exists( $document, 'get_main_id' ) ) {
+                $post_id = (int) $document->get_main_id();
+            }
+            if ( ! $post_id && method_exists( $document, 'get_id' ) ) {
+                $post_id = (int) $document->get_id();
+            }
+            if ( ! $post_id ) {
+                return $url;
+            }
+
+            $pt = get_post_type( $post_id );
+            if ( in_array( $pt, [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
+                $url = add_query_arg(
+                    'tahefobu_nonce',
+                    wp_create_nonce( 'tahefobu_preview_' . $post_id ),
+                    $url
+                );
+            }
+            return $url;
+        }, 10, 2 );
 
         // Load header and footer template functionality
         $this->load_header_footer_templates();
@@ -180,55 +207,80 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
 
 
         // Ensure Elementor CSS for the matched Header is enqueued in <head> to avoid FOUC
-        add_action('wp_head', function () {
-            ?>
-            <style id="tahefobu-header-visibility">
-            /* Optional: keep header invisible until JS marks it ready (no layout shift) */
-             #tahefobu-header:not(.tahefobu-ready) { visibility: hidden; }
-            </style>
-            <?php
-        }, 1);
+       add_action( 'wp_enqueue_scripts', function () {
+            // Register a base stylesheet (can be empty if you don’t have a file)
+            wp_register_style(
+                'tahefobu-frontend',
+                false, // no file, just for inline use
+                [],
+                '1.0.0'
+            );
+            wp_enqueue_style( 'tahefobu-frontend' );
+
+            // Add your dynamic CSS inline
+            $dynamic_css = '#tahefobu-header:not(.tahefobu-ready) { visibility: hidden; }';
+            wp_add_inline_style( 'tahefobu-frontend', $dynamic_css );
+        }, 1 );
 
 
         // Ensure Elementor preview has the_content() for our CPTs on any theme
-            add_filter('template_include', function ($template) {
+        add_filter( 'template_include', function ( $template ) {
 
-                // Handle Elementor preview param explicitly (read-only: safe to inspect request)
-                $preview_id = filter_input(INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT);
-                if ( $preview_id ) {
-                    $pid = absint($preview_id);
-                    $pt  = $pid ? get_post_type($pid) : '';
+            // Handle Elementor preview param explicitly (read-only, but gated with nonce + caps)
+            $preview_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+            if ( $preview_id ) {
+                $pid = absint( $preview_id );
+                $pt  = $pid ? get_post_type( $pid ) : '';
 
-                    // Extra safety: only honor this when the current user can edit the post being previewed
-                    if ( $pid && is_user_logged_in() && current_user_can('edit_post', $pid) && in_array($pt, ['tahefobu_header','tahefobu_footer'], true) ) {
-                        return ($pt === 'tahefobu_header')
-                            ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php'
-                            : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
-                    }
+                // Fail early if nonce is missing/invalid (prevents bypass when param is omitted)
+                $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+                if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+                    return $template; // nonce required for any special handling
                 }
 
-                // Also cover normal singular views
-                if ( is_singular('tahefobu_header') ) {
-                    return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php';
+                // Capability check (nonces aren’t authorization)
+                if (
+                    $pid
+                    && is_user_logged_in()
+                    && current_user_can( 'edit_post', $pid )
+                    && in_array( $pt, [ 'tahefobu_header', 'tahefobu_footer' ], true )
+                ) {
+                    return ( 'tahefobu_header' === $pt )
+                        ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php'
+                        : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
                 }
-                if ( is_singular('tahefobu_footer') ) {
-                    return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
-                }
+            }
 
-                return $template;
-            }, 99);
+            // Normal singular views (no input; safe)
+            if ( is_singular( 'tahefobu_header' ) ) {
+                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php';
+            }
+            if ( is_singular( 'tahefobu_footer' ) ) {
+                return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
+            }
+
+            return $template;
+        }, 99 );
     }
     
     /**
-     * Admin Notice for Missing Elementor
-     * @since 1.0.0
-     */
+ * Admin Notice for Missing Elementor
+ * @since 1.0.0
+ */
     public function tahefobu_header_footer_builder_for_elementor_admin_notice_missing_main_plugin() {
-        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
-            return; // Nonce verification failed
+
+        // Only show to users who can activate plugins
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            return;
         }
 
+        // If coming from an activation redirect, require a valid activation nonce (fail early)
         if ( isset( $_GET['activate'] ) ) {
+            $nonce  = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $action = 'activate-plugin_' . plugin_basename( __FILE__ );
+            if ( ! $nonce || ! wp_verify_nonce( $nonce, $action ) ) {
+                return;
+            }
             unset( $_GET['activate'] );
         }
 
@@ -241,18 +293,24 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
                 '<strong>' . esc_html__( 'Elementor', 'header-footer-builder-for-elementor' ) . '</strong>'
             ) )
         );
-     }
+    }
 
     /**
      * Admin Notice for Minimum Elementor Version
      * @since 1.0.0
      */
     public function tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_elementor_version() {
-        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
-            return; // Nonce verification failed
+
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            return;
         }
 
         if ( isset( $_GET['activate'] ) ) {
+            $nonce  = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $action = 'activate-plugin_' . plugin_basename( __FILE__ );
+            if ( ! $nonce || ! wp_verify_nonce( $nonce, $action ) ) {
+                return;
+            }
             unset( $_GET['activate'] );
         }
 
@@ -268,16 +326,22 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         );
     }
 
-    /**
+   /**
      * Admin Notice for Minimum PHP Version
      * @since 1.0.0
      */
     public function tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_php_version() {
-        if ( isset( $_GET['activate'] ) && isset( $_GET['_wpnonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'activate_plugin' ) ) {
-            return; // Nonce verification failed
+
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            return;
         }
 
         if ( isset( $_GET['activate'] ) ) {
+            $nonce  = filter_input( INPUT_GET, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+            $action = 'activate-plugin_' . plugin_basename( __FILE__ );
+            if ( ! $nonce || ! wp_verify_nonce( $nonce, $action ) ) {
+                return;
+            }
             unset( $_GET['activate'] );
         }
 
@@ -293,6 +357,8 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         );
     }
 }
+
+
 
 /**
  * Initializes the Plugin
