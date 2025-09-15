@@ -226,32 +226,31 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         // Ensure Elementor preview has the_content() for our CPTs on any theme
         add_filter( 'template_include', function ( $template ) {
 
-            // Handle Elementor preview param explicitly (read-only, but gated with nonce + caps)
-            $preview_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-            if ( $preview_id ) {
-                $pid = absint( $preview_id );
-                $pt  = $pid ? get_post_type( $pid ) : '';
+            // Elementor preview handling — must be nonce + caps gated
+            if ( isset( $_GET['elementor-preview'] ) ) {
+                $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+                $pid    = absint( $raw_id );
+                $nonce  = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
-                // Fail early if nonce is missing/invalid (prevents bypass when param is omitted)
-                $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-                if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
-                    return $template; // nonce required for any special handling
+                // Fail early if nonce missing/invalid
+                if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+                    return $template;
                 }
 
-                // Capability check (nonces aren’t authorization)
-                if (
-                    $pid
-                    && is_user_logged_in()
-                    && current_user_can( 'edit_post', $pid )
-                    && in_array( $pt, [ 'tahefobu_header', 'tahefobu_footer' ], true )
-                ) {
+                // Capability check (nonces aren’t auth)
+                if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
+                    return $template;
+                }
+
+                $pt = get_post_type( $pid );
+                if ( in_array( $pt, [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
                     return ( 'tahefobu_header' === $pt )
                         ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php'
                         : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_footer_template.php';
                 }
             }
 
-            // Normal singular views (no input; safe)
+            // Normal singular views (safe)
             if ( is_singular( 'tahefobu_header' ) ) {
                 return TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'templates/single-tahefobu_header_template.php';
             }

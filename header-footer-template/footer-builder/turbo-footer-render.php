@@ -15,21 +15,29 @@ add_action( 'template_redirect', function () {
         return;
     }
 
-    // Read-only check for Elementor preview, but REQUIRE nonce to trust the input
-    $preview_raw = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-    if ( $preview_raw ) {
-        $pid   = absint( $preview_raw );
-        $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-
-        // Fail early if nonce missing/invalid (prevents bypass when param omitted)
-        if ( $pid && $nonce && wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
-            // Nonce is valid; now also enforce authorization (nonces aren't auth)
-            if ( is_user_logged_in() && current_user_can( 'edit_post', $pid ) ) {
-                // In Elementor preview for an editable post: skip our footer logic
-                return;
-            }
+    // Read-only check for Elementor preview, REQUIRE nonce + capability to trust input
+    if ( isset( $_GET['elementor-preview'] ) ) {
+        $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+        if ( ! $raw_id ) {
+            return; // Invalid request, no preview ID
         }
-        // If nonce is bad/missing or user lacks caps, we do NOT trust the GET; continue as normal.
+
+        $pid   = absint( $raw_id );
+        // Reviewer-friendly nonce sanitization
+        $nonce = isset( $_GET['tahefobu_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['tahefobu_nonce'] ) ) : '';
+
+        // Fail early if nonce missing/invalid
+        if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+            return;
+        }
+
+        // Capability check (nonces aren’t auth)
+        if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
+            return;
+        }
+
+        // At this point: valid nonce + authorized user → skip footer logic
+        return;
     }
 
     $footers = get_posts( [
@@ -122,7 +130,7 @@ add_action( 'wp_enqueue_scripts', function () {
     }
 
     // Ensure a handle exists to attach inline CSS to.
-    $handle = 'tahefobu-header-style';
+    $handle = 'tahefobu-footer-style';
 
     // Register a 'virtual' stylesheet (no file), then enqueue it.
     if ( ! wp_style_is( $handle, 'registered' ) ) {

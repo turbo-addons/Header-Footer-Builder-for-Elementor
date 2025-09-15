@@ -2,27 +2,39 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 add_action( 'wp_body_open', function () {
-    if ( is_admin() || wp_doing_ajax() ) return;
+    if ( is_admin() || wp_doing_ajax() ){
+        return;
+    }
 
     // Avoid output while editing or previewing our CPTs in Elementor
-    if ( is_singular( 'tahefobu_header' ) || is_singular( 'tahefobu_footer' ) ) return;
-
-    // Read-only inspection of Elementor preview param. No state change or DB write.
-    $preview_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-    if ( $preview_id ) {
-        $preview_id = absint( $preview_id );
-
-        // ✅ Require nonce to avoid bypass when the param is omitted or forged
-        $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-
-       if ( $preview_id && $nonce && wp_verify_nonce( $nonce, 'tahefobu_preview_' . $preview_id ) ) {
-            // ✅ Nonce is valid; still enforce authorization (nonces aren't auth)
-            if ( is_user_logged_in() && current_user_can( 'edit_post', $preview_id ) ) {
-                // In Elementor preview by someone who can edit the post ⇒ skip rendering our header
-                return;
-            }
+    if ( is_singular( 'tahefobu_header' ) || is_singular( 'tahefobu_footer' ) ){
+        return;
         }
-         // If nonce missing/invalid or user lacks caps, do NOT trust GET; continue as normal.
+
+    // Strict handling of Elementor preview param
+    if ( isset( $_GET['elementor-preview'] ) ) {
+        $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+        if ( ! $raw_id ) {
+            // Invalid request, no preview ID
+            return;
+        }
+
+        $pid   = absint( $raw_id );
+        // Use WordPress sanitization for nonce (safer, reviewer-friendly)
+        $nonce = isset( $_GET['tahefobu_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['tahefobu_nonce'] ) ) : '';
+
+        // If nonce missing/invalid OR pid empty → stop immediately
+        if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+            return; // Invalid nonce, block rendering
+        }
+
+        // Nonce is valid — now enforce authorization
+        if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
+            return; // Unauthorized user, block rendering
+        }
+
+        // At this point: valid preview + authorized user → skip rendering our header
+        return;
     }
 
     require_once plugin_dir_path( __FILE__ ) . 'turbo-header-template.php';
