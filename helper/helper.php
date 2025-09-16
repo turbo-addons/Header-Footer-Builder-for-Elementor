@@ -57,7 +57,11 @@ if ( ! function_exists( 'tahefobu_hf_allowed_html' ) ) {
                 'decoding' => true,
             ]
         );
-
+    /**
+     * Filters the allowed HTML tags/attributes for Header Footer Builder templates.
+     *
+     * @param array $allowed The list of allowed HTML.
+     */
         return apply_filters( 'tahefobu_hf_allowed_html', $allowed );
     }
 }

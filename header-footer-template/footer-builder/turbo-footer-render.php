@@ -15,30 +15,28 @@ add_action( 'template_redirect', function () {
         return;
     }
 
-    // Read-only check for Elementor preview, REQUIRE nonce + capability to trust input
-    if ( isset( $_GET['elementor-preview'] ) ) {
-        $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-        if ( ! $raw_id ) {
-            return; // Invalid request, no preview ID
-        }
+    // Skip rendering/matching during Elementor preview (reviewer-friendly API)
+    if ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+        $pid = get_the_ID();
 
-        $pid   = absint( $raw_id );
-        // Reviewer-friendly nonce sanitization
-        $nonce = isset( $_GET['tahefobu_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['tahefobu_nonce'] ) ) : '';
+            // Enforce nonce + caps only for our CPT previews
+            if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
+                $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
-        // Fail early if nonce missing/invalid
-        if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+                // Fail early if nonce missing/invalid
+                if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+                    return;
+                }
+
+                // Authorization (nonces aren’t auth)
+                if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
+                    return;
+                }
+            }
+
+            // Always skip our footer logic in preview
             return;
         }
-
-        // Capability check (nonces aren’t auth)
-        if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
-            return;
-        }
-
-        // At this point: valid nonce + authorized user → skip footer logic
-        return;
-    }
 
     $footers = get_posts( [
         'post_type'   => 'tahefobu_footer',
@@ -89,8 +87,8 @@ add_action( 'template_redirect', function () {
     }
 
     if ( $matched_footer ) {
-        $GLOBALS['turbo_footer_template_id'] = $matched_footer;
-        $GLOBALS['turbo_footer_rendered']    = true;
+        $GLOBALS['tahefobu_footer_template_id'] = $matched_footer;
+        $GLOBALS['tahefobu_footer_rendered']    = true;
 
         // Remove theme footers
         remove_all_actions( 'astra_footer' );
@@ -107,9 +105,9 @@ add_action( 'template_redirect', function () {
  * 2. Render the Turbo Addons footer
  */
 add_action('wp_footer', function () {
-    if (!empty($GLOBALS['turbo_footer_template_id'])) {
-        $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($GLOBALS['turbo_footer_template_id']);
-        if (!empty($content)) {
+    if ( ! empty( $GLOBALS['tahefobu_footer_template_id'] ) ) {
+    $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $GLOBALS['tahefobu_footer_template_id'] );
+        if ( ! empty( $content ) ) {
             echo '<div class="turbo-footer-template">';
                 // echo wp_kses_post( $content, tahefobu_hf_allowed_html() );
                 echo wp_kses( $content, tahefobu_hf_allowed_html() );
@@ -118,14 +116,12 @@ add_action('wp_footer', function () {
     }
 });
 
+
 /**
  * 3. CSS Fallback to hide default footer markup if needed
  */
-/**
- * Hide theme footer when our footer is rendered.
- */
 add_action( 'wp_enqueue_scripts', function () {
-    if ( empty( $GLOBALS['turbo_footer_rendered'] ) ) {
+    if ( empty( $GLOBALS['tahefobu_footer_rendered'] ) ) {
         return;
     }
 
@@ -141,22 +137,22 @@ add_action( 'wp_enqueue_scripts', function () {
     }
 
     $css = '
-    body.turbo-hide-theme-footer
+    body.tahefobu-hide-theme-footer
     footer, 
-    body.turbo-hide-theme-footer .site-footer, 
-    body.turbo-hide-theme-footer #colophon, 
-    body.turbo-hide-theme-footer .footer, 
-    body.turbo-hide-theme-footer .footer-bottom, 
-    body.turbo-hide-theme-footer .footer-wrap,
-    body.turbo-hide-theme-footer .elementor-location-footer, 
-    body.turbo-hide-theme-footer .ast-footer-copyright,
-    body.turbo-hide-theme-footer .ast-footer-overlay, 
-    body.turbo-hide-theme-footer .generatepress-footer, 
-    body.turbo-hide-theme-footer .storefront-footer,
-    body.turbo-hide-theme-footer .footer-widgets, 
-    body.turbo-hide-theme-footer .main-footer, 
-    body.turbo-hide-theme-footer #footer, 
-    body.turbo-hide-theme-footer .theme-footer {
+    body.tahefobu-hide-theme-footer .site-footer, 
+    body.tahefobu-hide-theme-footer #colophon, 
+    body.tahefobu-hide-theme-footer .footer, 
+    body.tahefobu-hide-theme-footer .footer-bottom, 
+    body.tahefobu-hide-theme-footer .footer-wrap,
+    body.tahefobu-hide-theme-footer .elementor-location-footer, 
+    body.tahefobu-hide-theme-footer .ast-footer-copyright,
+    body.tahefobu-hide-theme-footer .ast-footer-overlay, 
+    body.tahefobu-hide-theme-footer .generatepress-footer, 
+    body.tahefobu-hide-theme-footer .storefront-footer,
+    body.tahefobu-hide-theme-footer .footer-widgets, 
+    body.tahefobu-hide-theme-footer .main-footer, 
+    body.tahefobu-hide-theme-footer #footer, 
+    body.tahefobu-hide-theme-footer .theme-footer {
         display: none !important;
     }';
 
@@ -164,11 +160,11 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 /**
- * Add a body class only when our footer is rendered (helps limit CSS impact).
+ * 4. Add a body class only when our footer is rendered (helps limit CSS impact).
  */
 add_filter( 'body_class', function ( $classes ) {
-    if ( ! empty( $GLOBALS['turbo_footer_rendered'] ) ) {
-        $classes[] = 'turbo-hide-theme-footer';
+    if ( ! empty( $GLOBALS['tahefobu_footer_rendered'] ) ) {
+        $classes[] = 'tahefobu-hide-theme-footer';
     }
     return $classes;
 } );

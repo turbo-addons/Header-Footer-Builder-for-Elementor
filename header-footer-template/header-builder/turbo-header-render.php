@@ -12,30 +12,27 @@ add_action( 'wp_body_open', function () {
         }
 
     // Strict handling of Elementor preview param
-    if ( isset( $_GET['elementor-preview'] ) ) {
-        $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-        if ( ! $raw_id ) {
-            // Invalid request, no preview ID
+    if ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+            $pid = get_the_ID();
+
+            // Only enforce nonce/caps for our custom CPT previews
+            if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
+                $nonce = isset( $_GET['tahefobu_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['tahefobu_nonce'] ) ) : '';
+
+                // Fail early if nonce missing/invalid
+                if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+                    return;
+                }
+
+                // Enforce authorization
+                if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
+                    return;
+                }
+            }
+
+            // Always skip rendering in preview
             return;
         }
-
-        $pid   = absint( $raw_id );
-        // Use WordPress sanitization for nonce (safer, reviewer-friendly)
-        $nonce = isset( $_GET['tahefobu_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['tahefobu_nonce'] ) ) : '';
-
-        // If nonce missing/invalid OR pid empty → stop immediately
-        if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
-            return; // Invalid nonce, block rendering
-        }
-
-        // Nonce is valid — now enforce authorization
-        if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
-            return; // Unauthorized user, block rendering
-        }
-
-        // At this point: valid preview + authorized user → skip rendering our header
-        return;
-    }
 
     require_once plugin_dir_path( __FILE__ ) . 'turbo-header-template.php';
     if ( ! function_exists( 'tahefobu_get_matching_header_template_id' ) ) return;
@@ -54,9 +51,6 @@ add_action( 'wp_body_open', function () {
             $is_sticky     = get_post_meta( $header_template_id, '_tahefobu_is_sticky', true );
             $has_animation = get_post_meta( $header_template_id, '_tahefobu_has_animation', true );
 
-            if ( current_user_can( 'administrator' ) ) {
-                echo '<!-- Turbo Header Debug: Template ID: ' . esc_html( $header_template_id ) . ', Sticky: ' . ( $is_sticky ? 'yes' : 'no' ) . ', Animation: ' . ( $has_animation ? 'yes' : 'no' ) . ' -->';
-            }
 
             if ( ! empty( $is_sticky ) )     $classes[] = 'ta-sticky-header';
             if ( ! empty( $has_animation ) ) $classes[] = 'ta-header-scroll-animation';

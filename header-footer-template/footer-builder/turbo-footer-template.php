@@ -53,15 +53,14 @@ function tahefobu_render_footer_template_popup() {
             </div>
 
             <!-- Footer Title Input -->
-            <p class="header-title-modal">Footer Name</p>
-            <input type="text" id="tahefobu-footer-template-title" placeholder="Type footer name" />
+           <p class="header-title-modal"><?php esc_html_e( 'Footer Name', 'header-footer-builder-for-elementor' ); ?></p>
+            <input type="text" id="tahefobu-footer-template-title" placeholder="<?php esc_attr_e( 'Type footer name', 'header-footer-builder-for-elementor' ); ?>" />
 
             <!-- Include Pages Selector -->
-           <div class="modal-include-exclude-style">
-             <label><?php esc_html_e('Include Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
-            <!-- select all page// -->
-            <label><input type="checkbox" id="select_all_include_footer"> Select All</label><br>
-           </div>
+            <div class="modal-include-exclude-style">
+                <label><?php esc_html_e( 'Include Pages:', 'header-footer-builder-for-elementor' ); ?></label><br>
+                <label><input type="checkbox" id="select_all_include_footer"> <?php esc_html_e( 'Select All', 'header-footer-builder-for-elementor' ); ?></label><br>
+            </div>
 
             <select class="tahefobu-footer-template-title" id="tahefobu_footer_include_pages" multiple>
                 <?php foreach ($pages as $page): ?>
@@ -86,10 +85,10 @@ function tahefobu_render_footer_template_popup() {
             </select>
 
             <!-- Exclude Pages Selector -->
-             <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Exclude Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
-                <label><input type="checkbox" id="select_all_exclude_footer"> Select All</label><br>
-             </div>
+            <div class="modal-include-exclude-style">
+                <label><?php esc_html_e( 'Exclude Pages:', 'header-footer-builder-for-elementor' ); ?></label><br>
+                <label><input type="checkbox" id="select_all_exclude_footer"> <?php esc_html_e( 'Select All', 'header-footer-builder-for-elementor' ); ?></label><br>
+            </div>
            
             <select id="tahefobu_footer_exclude_pages" multiple style="width:100%; min-height:100px;">
                 <?php foreach ($pages as $page): ?>
@@ -162,96 +161,87 @@ function tahefobu_render_footer_template_popup() {
 /**
  * 5. AJAX Create Footer Template
  */
-add_action('wp_ajax_tahefobu_create_footer_template', function () {
-    check_ajax_referer('tahefobu_save_conditions_nonce', '_ajax_nonce');
+add_action( 'wp_ajax_tahefobu_create_footer_template', function () {
+    check_ajax_referer( 'tahefobu_save_conditions_nonce', '_ajax_nonce' );
 
     $title = '';
-
     if ( isset( $_POST['title'] ) ) {
         $title = sanitize_text_field( wp_unslash( $_POST['title'] ) );
     }
-    $post_id = wp_insert_post([
-        'post_type' => 'tahefobu_footer',
-        'post_title' => $title,
-        'post_status' => 'publish',
-    ]);
 
-    if ($post_id) {
-        // ✅ Save include/exclude pages
-        $include_pages = array_map('intval', $_POST['include_pages'] ?? []);
-        $exclude_pages = array_map('intval', $_POST['exclude_pages'] ?? []);
-        // $display_targets = array_map('sanitize_text_field', $_POST['display_targets'] ?? []);
+    $post_id = wp_insert_post( [
+        'post_type'   => 'tahefobu_footer',
+        'post_title'  => $title,
+        'post_status' => 'publish',
+    ] );
+
+    if ( $post_id ) {
+        // ✅ Sanitize arrays with wp_unslash
+        $include_pages  = isset( $_POST['include_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['include_pages'] ) ) : [];
+        $exclude_pages  = isset( $_POST['exclude_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['exclude_pages'] ) ) : [];
         $display_targets = [];
         if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
             $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
         }
-        update_post_meta($post_id, '_tahefobu_include_pages', $include_pages);
-        update_post_meta($post_id, '_tahefobu_exclude_pages', $exclude_pages);
-        update_post_meta($post_id, '_tahefobu_display_targets', $display_targets);
 
-        wp_send_json_success([
-            'edit_url' => admin_url("post.php?post={$post_id}&action=elementor")
-        ]);
-    } else {
-        wp_send_json_error(['message' => 'Failed to create footer template.']);
-    }
+        update_post_meta( $post_id, '_tahefobu_include_pages', $include_pages );
+        update_post_meta( $post_id, '_tahefobu_exclude_pages', $exclude_pages );
+        update_post_meta( $post_id, '_tahefobu_display_targets', $display_targets );
+        update_post_meta( $post_id, '_tahefobu_is_enabled', '1' );
 
-    update_post_meta( $post_id, '_tahefobu_is_enabled', '1' );
-});
+        wp_send_json_success( [
+        'edit_url' => admin_url( "post.php?post={$post_id}&action=elementor" ),
+            ] );
+        } else {
+            wp_send_json_error( [ 'message' => __( 'Failed to create footer template.', 'header-footer-builder-for-elementor' ) ] );
+        }
+} );
 
 /**
  * 6. AJAX Save Footer Conditions
  */
-add_action('wp_ajax_tahefobu_save_footer_conditions', function () {
-    check_ajax_referer('tahefobu_save_conditions_nonce');
+add_action( 'wp_ajax_tahefobu_save_footer_conditions', function () {
+    check_ajax_referer( 'tahefobu_save_conditions_nonce' );
 
-    $post_id = 0;
-    if ( isset( $_POST['post_id'] ) ) {
-        $post_id = intval( wp_unslash( $_POST['post_id'] ) );
-    }
-    $include_pages = array_map('intval', $_POST['include_pages'] ?? []);
-    $exclude_pages = array_map('intval', $_POST['exclude_pages'] ?? []);
-    // $display_targets = array_map('sanitize_text_field', $_POST['display_targets'] ?? []);
+    $post_id = isset( $_POST['post_id'] ) ? intval( wp_unslash( $_POST['post_id'] ) ) : 0;
+
+    $include_pages  = isset( $_POST['include_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['include_pages'] ) ) : [];
+    $exclude_pages  = isset( $_POST['exclude_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['exclude_pages'] ) ) : [];
     $display_targets = [];
     if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
         $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
     }
-    
-    update_post_meta($post_id, '_tahefobu_display_targets', $display_targets);
-    update_post_meta($post_id, '_tahefobu_include_pages', $include_pages);
-    update_post_meta($post_id, '_tahefobu_exclude_pages', $exclude_pages);
 
-    wp_send_json_success(['message' => 'Conditions saved']);
-});
+    update_post_meta( $post_id, '_tahefobu_display_targets', $display_targets );
+    update_post_meta( $post_id, '_tahefobu_include_pages', $include_pages );
+    update_post_meta( $post_id, '_tahefobu_exclude_pages', $exclude_pages );
+
+    wp_send_json_success( [ 'message' => __( 'Conditions saved', 'header-footer-builder-for-elementor' ) ] );
+
+} );
 
 /**
  * 7. AJAX Load Footer Conditions Modal
  */
-/**
- * 7. AJAX Load Footer Conditions Modal
- */
-add_action('wp_ajax_tahefobu_get_footer_conditions_popup', function () {
-    check_ajax_referer('tahefobu_save_conditions_nonce');
-    // $post_id = intval($_POST['post_id']);
-    $post_id = 0;
-    if ( isset( $_POST['post_id'] ) ) {
-        $post_id = intval( wp_unslash( $_POST['post_id'] ) );
-    }
-    $include_pages = get_post_meta($post_id, '_tahefobu_include_pages', true) ?: [];
-    $exclude_pages = get_post_meta($post_id, '_tahefobu_exclude_pages', true) ?: [];
-    $display_targets = get_post_meta($post_id, '_tahefobu_display_targets', true) ?: [];
+add_action( 'wp_ajax_tahefobu_get_footer_conditions_popup', function () {
+    check_ajax_referer( 'tahefobu_save_conditions_nonce' );
 
-    wp_send_json_success([
-        'include' => array_map('strval', $include_pages),
-        // @codingStandardsIgnoreLine: Ignoring the performance warning related to `post__not_in`
-        'exclude' => array_map('strval', $exclude_pages),
-        'targets' => array_map('strval', $display_targets),
-    ]);
-});
+    $post_id = isset( $_POST['post_id'] ) ? intval( wp_unslash( $_POST['post_id'] ) ) : 0;
+
+    $include_pages   = get_post_meta( $post_id, '_tahefobu_include_pages', true ) ?: [];
+    $exclude_pages   = get_post_meta( $post_id, '_tahefobu_exclude_pages', true ) ?: [];
+    $display_targets = get_post_meta( $post_id, '_tahefobu_display_targets', true ) ?: [];
+
+    wp_send_json_success( [
+        'include' => array_map( 'strval', $include_pages ),
+        'exclude' => array_map( 'strval', $exclude_pages ),
+        'targets' => array_map( 'strval', $display_targets ),
+    ] );
+} );
 
 
 /**
- * 9. Add column in admin table for Edit Conditions
+ * 8. Add column in admin table for Edit Conditions
  */
 //--------------------------Add "Edit Conditions" column with button
 add_filter('manage_tahefobu_footer_posts_columns', function ($columns) {
@@ -266,7 +256,7 @@ add_action('manage_tahefobu_footer_posts_custom_column', function ($column, $pos
 }, 10, 2);
 
 /**
- * 10. Footer Template Matching Function
+ * 9. Footer Template Matching Function
  */
 function tahefobu_get_matching_footer_template_id() {
     if (is_admin() || wp_doing_ajax()) return null;
@@ -353,7 +343,7 @@ function tahefobu_get_matching_footer_template_id() {
 }
 
 /**
- * 11. Add body class when footer template is active
+ * 10. Add body class when footer template is active
  */
 add_filter('body_class', function ($classes) {
     if (!is_admin() && !wp_doing_ajax() && function_exists('tahefobu_get_matching_footer_template_id')) {
@@ -367,7 +357,7 @@ add_filter('body_class', function ($classes) {
 
 
 /**
- * 8. Enqueue Scripts and Styles for Footer Template
+ * 11. Enqueue Scripts and Styles for Footer Template
  */
 add_action('admin_enqueue_scripts', function ($hook) {
     // Get current admin screen instead of reading $_GET

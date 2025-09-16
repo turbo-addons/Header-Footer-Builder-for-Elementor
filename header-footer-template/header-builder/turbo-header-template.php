@@ -257,7 +257,7 @@ function tahefobu_get_matching_header_template_id() {
         'post_status'    => 'publish',
     ] );
 
-    $woo_pages = function_exists( 'wc_get_page_id' ) ? [
+    $woo_pages = class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_id' ) ? [
         'shop'      => wc_get_page_id( 'shop' ),
         'cart'      => wc_get_page_id( 'cart' ),
         'checkout'  => wc_get_page_id( 'checkout' ),
@@ -271,48 +271,56 @@ function tahefobu_get_matching_header_template_id() {
         $exclude         = get_post_meta( $header->ID, '_tahefobu_exclude_pages', true ) ?: [];
         $display_targets = get_post_meta( $header->ID, '_tahefobu_display_targets', true ) ?: [];
 
-        $include = array_map( 'intval', (array) $include );
-        $exclude = array_map( 'intval', (array) $exclude );
+        $include         = array_map( 'intval', (array) $include );
+        $exclude         = array_map( 'intval', (array) $exclude );
         $display_targets = array_map( 'sanitize_key', (array) $display_targets );
 
-        // Exclusions first
+        // Exclusions
         if ( $current_page_id && in_array( $current_page_id, $exclude, true ) ) {
             continue;
         }
 
-        // Display targets
-        if ( in_array( 'entire_site', $display_targets, true ) ) return $header->ID;
-        if ( in_array( 'all_posts', $display_targets, true ) && is_singular( 'post' ) ) return $header->ID;
-        if ( in_array( 'all_products', $display_targets, true ) && is_singular( 'product' ) ) return $header->ID;
-        if ( in_array( 'all_archives', $display_targets, true ) && is_archive() ) return $header->ID;
+        // --- WooCommerce first ---
+        if ( in_array( 'all_products', $display_targets, true )
+            && class_exists( 'WooCommerce' )
+            && is_singular( 'product' )
+        ) {
+            return $header->ID;
+        }
 
         if ( in_array( 'all_woo', $display_targets, true ) && class_exists( 'WooCommerce' ) ) {
-            if ( is_shop()
-                || is_cart()
-                || is_checkout()
-                || is_account_page()
-                || is_singular( 'product' )
-                || ( function_exists('is_product_taxonomy') && is_product_taxonomy() )
+            if ( ( function_exists( 'is_shop' ) && is_shop() )
+                || ( function_exists( 'is_cart' ) && is_cart() )
+                || ( function_exists( 'is_checkout' ) && is_checkout() )
+                || ( function_exists( 'is_account_page' ) && is_account_page() )
+                || ( function_exists( 'is_singular' ) && is_singular( 'product' ) )
+                || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() )
             ) {
                 return $header->ID;
             }
         }
 
-        // Specific include rules
+        // --- Other targets ---
+        if ( in_array( 'all_posts', $display_targets, true ) && is_singular( 'post' ) ) return $header->ID;
+        if ( in_array( 'all_archives', $display_targets, true ) && is_archive() ) return $header->ID;
+
+        // --- Specific include rules ---
         if ( $current_page_id > 0 && ! empty( $include ) ) {
             if ( in_array( $current_page_id, $include, true ) ) return $header->ID;
 
             foreach ( $woo_pages as $woo_id ) {
-                if ( $woo_id && in_array( $woo_id, $include, true ) ) {
-                    if ( is_page( $woo_id ) || ( function_exists('is_shop') && is_shop() && $woo_id === wc_get_page_id( 'shop' ) ) ) {
+                if ( $woo_id && in_array( $woo_id, $include, true ) && class_exists( 'WooCommerce' ) ) {
+                    if ( is_page( $woo_id )
+                        || ( function_exists( 'is_shop' ) && is_shop() && $woo_id === wc_get_page_id( 'shop' ) )
+                    ) {
                         return $header->ID;
                     }
                 }
             }
         }
 
-        // Fallback if no explicit rules set
-        if ( empty( $include ) && empty( $display_targets ) ) {
+        // --- Entire site as last fallback ---
+        if ( in_array( 'entire_site', $display_targets, true ) ) {
             $global_fallback = $header->ID;
         }
     }
