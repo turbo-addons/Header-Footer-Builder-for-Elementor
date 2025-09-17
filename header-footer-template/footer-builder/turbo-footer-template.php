@@ -158,86 +158,97 @@ function tahefobu_render_footer_template_popup() {
     <?php
 }
 
-/**
- * 5. AJAX Create Footer Template
- */
-add_action( 'wp_ajax_tahefobu_create_footer_template', function () {
-    check_ajax_referer( 'tahefobu_save_conditions_nonce', '_ajax_nonce' );
+    /**
+     * 5. AJAX Create Footer Template
+     */
+    add_action( 'wp_ajax_tahefobu_create_footer_template', function () {
+        check_ajax_referer( 'tahefobu_save_conditions_nonce', '_ajax_nonce' );
 
-    $title = '';
-    if ( isset( $_POST['title'] ) ) {
-        $title = sanitize_text_field( wp_unslash( $_POST['title'] ) );
-    }
-
-    $post_id = wp_insert_post( [
-        'post_type'   => 'tahefobu_footer',
-        'post_title'  => $title,
-        'post_status' => 'publish',
-    ] );
-
-    if ( $post_id ) {
-        // ✅ Sanitize arrays with wp_unslash
-        $include_pages  = isset( $_POST['include_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['include_pages'] ) ) : [];
-        $exclude_pages  = isset( $_POST['exclude_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['exclude_pages'] ) ) : [];
-        $display_targets = [];
-        if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
-            $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied', 'header-footer-builder-for-elementor' ) ] );
         }
 
-        update_post_meta( $post_id, '_tahefobu_include_pages', $include_pages );
-        update_post_meta( $post_id, '_tahefobu_exclude_pages', $exclude_pages );
-        update_post_meta( $post_id, '_tahefobu_display_targets', $display_targets );
-        update_post_meta( $post_id, '_tahefobu_is_enabled', '1' );
+        $title = '';
+        if ( isset( $_POST['title'] ) ) {
+            $title = sanitize_text_field( wp_unslash( $_POST['title'] ) );
+        }
 
-        wp_send_json_success( [
-        'edit_url' => admin_url( "post.php?post={$post_id}&action=elementor" ),
+        $post_id = wp_insert_post( [
+            'post_type'   => 'tahefobu_footer',
+            'post_title'  => $title,
+            'post_status' => 'publish',
+        ] );
+
+        if ( $post_id && ! is_wp_error( $post_id ) ) {
+            // ✅ Sanitize arrays with wp_unslash
+            $include_pages   = isset( $_POST['include_pages'] ) ? array_map( 'intval', (array) wp_unslash( $_POST['include_pages'] ) ) : [];
+            $exclude_pages   = isset( $_POST['exclude_pages'] ) ? array_map( 'intval', (array) wp_unslash( $_POST['exclude_pages'] ) ) : [];
+            $display_targets = [];
+            if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
+                $display_targets = array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['display_targets'] ) );
+            }
+
+            update_post_meta( $post_id, '_tahefobu_include_pages', $include_pages );
+            update_post_meta( $post_id, '_tahefobu_exclude_pages', $exclude_pages );
+            update_post_meta( $post_id, '_tahefobu_display_targets', $display_targets );
+            update_post_meta( $post_id, '_tahefobu_is_enabled', '1' );
+
+            wp_send_json_success( [
+                'edit_url' => admin_url( "post.php?post={$post_id}&action=elementor" ),
             ] );
         } else {
             wp_send_json_error( [ 'message' => __( 'Failed to create footer template.', 'header-footer-builder-for-elementor' ) ] );
         }
-} );
+    } );
 
-/**
- * 6. AJAX Save Footer Conditions
- */
-add_action( 'wp_ajax_tahefobu_save_footer_conditions', function () {
-    check_ajax_referer( 'tahefobu_save_conditions_nonce' );
+    /**
+     * 6. AJAX Save Footer Conditions
+     */
+    add_action( 'wp_ajax_tahefobu_save_footer_conditions', function () {
+        check_ajax_referer( 'tahefobu_save_conditions_nonce' );
 
-    $post_id = isset( $_POST['post_id'] ) ? intval( wp_unslash( $_POST['post_id'] ) ) : 0;
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied', 'header-footer-builder-for-elementor' ) ] );
+        }
 
-    $include_pages  = isset( $_POST['include_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['include_pages'] ) ) : [];
-    $exclude_pages  = isset( $_POST['exclude_pages'] ) ? array_map( 'intval', wp_unslash( $_POST['exclude_pages'] ) ) : [];
-    $display_targets = [];
-    if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
-        $display_targets = array_map( 'sanitize_text_field', wp_unslash( $_POST['display_targets'] ) );
-    }
+        $post_id = isset( $_POST['post_id'] ) ? intval( wp_unslash( $_POST['post_id'] ) ) : 0;
 
-    update_post_meta( $post_id, '_tahefobu_display_targets', $display_targets );
-    update_post_meta( $post_id, '_tahefobu_include_pages', $include_pages );
-    update_post_meta( $post_id, '_tahefobu_exclude_pages', $exclude_pages );
+        $include_pages   = isset( $_POST['include_pages'] ) ? array_map( 'intval', (array) wp_unslash( $_POST['include_pages'] ) ) : [];
+        $exclude_pages   = isset( $_POST['exclude_pages'] ) ? array_map( 'intval', (array) wp_unslash( $_POST['exclude_pages'] ) ) : [];
+        $display_targets = [];
+        if ( isset( $_POST['display_targets'] ) && is_array( $_POST['display_targets'] ) ) {
+            $display_targets = array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['display_targets'] ) );
+        }
 
-    wp_send_json_success( [ 'message' => __( 'Conditions saved', 'header-footer-builder-for-elementor' ) ] );
+        update_post_meta( $post_id, '_tahefobu_display_targets', $display_targets );
+        update_post_meta( $post_id, '_tahefobu_include_pages', $include_pages );
+        update_post_meta( $post_id, '_tahefobu_exclude_pages', $exclude_pages );
 
-} );
+        wp_send_json_success( [ 'message' => __( 'Conditions saved', 'header-footer-builder-for-elementor' ) ] );
+    } );
 
-/**
- * 7. AJAX Load Footer Conditions Modal
- */
-add_action( 'wp_ajax_tahefobu_get_footer_conditions_popup', function () {
-    check_ajax_referer( 'tahefobu_save_conditions_nonce' );
+    /**
+     * 7. AJAX Load Footer Conditions Modal
+     */
+    add_action( 'wp_ajax_tahefobu_get_footer_conditions_popup', function () {
+        check_ajax_referer( 'tahefobu_save_conditions_nonce' );
 
-    $post_id = isset( $_POST['post_id'] ) ? intval( wp_unslash( $_POST['post_id'] ) ) : 0;
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( [ 'message' => __( 'Permission denied', 'header-footer-builder-for-elementor' ) ] );
+        }
 
-    $include_pages   = get_post_meta( $post_id, '_tahefobu_include_pages', true ) ?: [];
-    $exclude_pages   = get_post_meta( $post_id, '_tahefobu_exclude_pages', true ) ?: [];
-    $display_targets = get_post_meta( $post_id, '_tahefobu_display_targets', true ) ?: [];
+        $post_id = isset( $_POST['post_id'] ) ? intval( wp_unslash( $_POST['post_id'] ) ) : 0;
 
-    wp_send_json_success( [
-        'include' => array_map( 'strval', $include_pages ),
-        'exclude' => array_map( 'strval', $exclude_pages ),
-        'targets' => array_map( 'strval', $display_targets ),
-    ] );
-} );
+        $include_pages   = get_post_meta( $post_id, '_tahefobu_include_pages', true ) ?: [];
+        $exclude_pages   = get_post_meta( $post_id, '_tahefobu_exclude_pages', true ) ?: [];
+        $display_targets = get_post_meta( $post_id, '_tahefobu_display_targets', true ) ?: [];
+
+        wp_send_json_success( [
+            'include' => array_map( 'strval', $include_pages ),
+            'exclude' => array_map( 'strval', $exclude_pages ),
+            'targets' => array_map( 'strval', $display_targets ),
+        ] );
+    } );
 
 
 /**
