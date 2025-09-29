@@ -5,23 +5,43 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'tahefobu_hf_allowed_html' ) ) {
     /**
-     * Allowed HTML for rendering Elementor template output safely (icons need SVG).
+     * Allowed HTML for rendering Elementor template output safely (with icon support).
      */
     function tahefobu_hf_allowed_html() {
         $allowed = wp_kses_allowed_html( 'post' );
 
-        // Allow Elementor icons (SVG)
-        $allowed['svg'] = [
+        // ✅ Allow Elementor/FontAwesome <i> tags
+        $allowed['i'] = [
             'class'       => true,
-            'xmlns'       => true,
-            'viewBox'     => true,
-            'width'       => true,
-            'height'      => true,
-            'fill'        => true,
             'aria-hidden' => true,
-            'role'        => true,
-            'focusable'   => true,
+            'data-*'      => true, // catch-all for Elementor’s dynamic data attributes
         ];
+
+        // ✅ Allow Elementor <span> wrappers
+        $allowed['span'] = [
+            'class'       => true,
+            'aria-hidden' => true,
+            'data-*'      => true,
+        ];
+
+        // ✅ Allow SVG (used in Elementor icons)
+        $allowed['svg'] = [
+            'class'        => true,
+            'xmlns'        => true,
+            'xmlns:xlink'  => true,
+            'xlink'        => true,
+            'viewBox'      => true,
+            'width'        => true,
+            'height'       => true,
+            'fill'         => true,
+            'stroke'       => true,
+            'aria-hidden'  => true,
+            'role'         => true,
+            'focusable'    => true,
+            'data-*'       => true,
+        ];
+
+        // ✅ Allow <path> inside SVG
         $allowed['path'] = [
             'd'              => true,
             'fill'           => true,
@@ -32,20 +52,21 @@ if ( ! function_exists( 'tahefobu_hf_allowed_html' ) ) {
             'stroke-linejoin'=> true,
         ];
 
-        // Font Awesome/Eicons fallback
-        $allowed['i'] = [
-            'class'       => true,
-            'aria-hidden' => true,
+        // ✅ Allow <use> inside SVG for FA/Elementor icons
+        $allowed['use'] = [
+            'xlink:href' => true,
+            'href'       => true,
         ];
 
-        // Elementor link attributes
+        // ✅ Elementor lightbox attributes on <a>
         if ( isset( $allowed['a'] ) ) {
-            $allowed['a']['data-elementor-open-lightbox']     = true;
-            $allowed['a']['data-elementor-lightbox-slideshow']= true;
-            $allowed['a']['data-elementor-lightbox-title']    = true;
+            $allowed['a']['data-elementor-open-lightbox']      = true;
+            $allowed['a']['data-elementor-lightbox-slideshow'] = true;
+            $allowed['a']['data-elementor-lightbox-title']     = true;
+            $allowed['a']['data-*']                           = true;
         }
 
-        // Extended img attributes
+        // ✅ Extended <img> attributes
         $allowed['img'] = array_merge(
             $allowed['img'] ?? [],
             [
@@ -55,13 +76,15 @@ if ( ! function_exists( 'tahefobu_hf_allowed_html' ) ) {
                 'sizes'    => true,
                 'loading'  => true,
                 'decoding' => true,
+                'data-*'   => true,
             ]
         );
-    /**
-     * Filters the allowed HTML tags/attributes for Header Footer Builder templates.
-     *
-     * @param array $allowed The list of allowed HTML.
-     */
+
+        /**
+         * Filters the allowed HTML tags/attributes for Header Footer Builder templates.
+         *
+         * @param array $allowed The list of allowed HTML.
+         */
         return apply_filters( 'tahefobu_hf_allowed_html', $allowed );
     }
 }

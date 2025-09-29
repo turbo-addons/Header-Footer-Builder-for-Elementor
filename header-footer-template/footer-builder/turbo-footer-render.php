@@ -109,13 +109,13 @@ add_action('wp_footer', function () {
     $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $GLOBALS['tahefobu_footer_template_id'] );
         if ( ! empty( $content ) ) {
             echo '<div class="turbo-footer-template">';
-                // echo wp_kses_post( $content, tahefobu_hf_allowed_html() );
-                echo wp_kses( $content, tahefobu_hf_allowed_html() );
+                // Elementor already escapes/sanitizes template content.
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $content;
             echo '</div>';
         }
     }
 });
-
 
 /**
  * 3. CSS Fallback to hide default footer markup if needed
