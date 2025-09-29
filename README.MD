@@ -4,11 +4,11 @@ Tags: create custom header and footer in elementor, header footer builder, eleme
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-**Create custom header & footer in Elementor** easily with Header Footer Builder. Beginner-friendly, optimized & fully compatible with Elementor.
+**Elementor Header & Footer Builder plugin** for WordPress & WooCommerce. Beginner-friendly, eCommerce-ready, optimized and fully compatible Plugin.
 
 == Description ==
 
@@ -159,6 +159,10 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 ## Changelog
+
+### Version 1.0.1
+* Fixed: Icons (Font Awesome / Elementor icons) not displaying on frontend.
+* Improved: Rendering logic for Elementor templates to ensure icons display correctly.
 
 ### Version 1.0.0
 * Initial release with header and footer builder functionality
