@@ -4,11 +4,11 @@ Tags: create custom header and footer in elementor, header footer builder, eleme
 Requires at least: 3.0  
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-**Elementor Header & Footer Builder plugin** for WordPress & WooCommerce. Beginner-friendly, eCommerce-ready, optimized and fully compatible Plugin.
+**Header Footer Builder for Eelementor** for WordPress & WooCommerce. Beginner-friendly, eCommerce-ready, optimized and fully compatible Plugin.
 
 == Description ==
 
@@ -16,6 +16,8 @@ Looking for the easiest way to **create custom header and footer in Elementor**?
 Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code.
 
 Whether you’re building a business site, eCommerce store, or personal blog, this plugin gives you **complete control** over your header and footer designs — directly inside Elementor’s drag-and-drop editor.
+
+https://youtu.be/JvghnFaKcxk?si=TwUhP6ss6d5W4A17
 
 ### Why Choose Turbo Header Footer Builder For Elementor?
 - **User-Friendly**: Designed for beginners and advanced users alike
@@ -48,7 +50,7 @@ The **Footer Builder** gives you complete control over your footer's design, lay
 
 ## Visual Dashboard Features (Based on Plugin UI)
 
-Your header and footer builder managed in a **simple modal-based interface** directly inside WordPress:
+Your header footer builder managed in a **simple modal-based interface** directly inside WordPress:
 
 - **Quick Create Modals** — Create headers or footers without leaving the template list screen.
 - **Include Pages Selector** — Choose individual pages or “Select All” for global use.
@@ -159,6 +161,9 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 ## Changelog
+
+### Version 1.0.2
+* Added: Add Video Tutorial for How to Create Header & Footer in Elementor || Header Footer Builder for Eelementor
 
 ### Version 1.0.1
 * Fixed: Icons (Font Awesome / Elementor icons) not displaying on frontend.

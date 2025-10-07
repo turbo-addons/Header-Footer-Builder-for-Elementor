@@ -496,6 +496,7 @@ add_action('wp_ajax_tahefobu_get_header_conditions', function () {
 
     wp_send_json_success([
         'include' => $include,
+        // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Intentional: small dataset; excluding specific pages is acceptable here.
         'exclude' => $exclude,
         'is_sticky' => $is_sticky,
         'has_animation' => $has_animation,

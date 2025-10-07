@@ -245,6 +245,7 @@ function tahefobu_render_footer_template_popup() {
 
         wp_send_json_success( [
             'include' => array_map( 'strval', $include_pages ),
+            // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Intentional: small dataset; excluding specific pages is acceptable here.
             'exclude' => array_map( 'strval', $exclude_pages ),
             'targets' => array_map( 'strval', $display_targets ),
         ] );
