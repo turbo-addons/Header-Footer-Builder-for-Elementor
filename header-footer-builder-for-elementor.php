@@ -3,7 +3,7 @@
  * Plugin Name: Header Footer Builder for Elementor
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires Plugins: elementor
  * Author: turbo addons 
  * Author URI: https://wp-turbo.com/
@@ -18,46 +18,28 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Check if Turbo Addons Elementor is active before loading this plugin
-include_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-if ( ! is_plugin_active( 'turbo-addons-elementor/turbo-addons-elementor.php' ) ) {
 
-    // Show admin notice
-    add_action( 'admin_notices', function() {
-    // Install URL with nonce for security
-    $install_url = wp_nonce_url(
-        self_admin_url( 'update.php?action=install-plugin&plugin=turbo-addons-elementor' ),
-        'install-plugin_turbo-addons-elementor'
-    );
+// wp-pulse intrigation//
+require_once __DIR__ . '/wppulse/wppulse-plugin-analytics-engine-sdk.php';
 
-    // Activate URL with nonce
-    $activate_url = wp_nonce_url(
-        self_admin_url( 'plugins.php?action=activate&plugin=turbo-addons-elementor%2Fturbo-addons-elementor.php' ),
-        'activate-plugin_turbo-addons-elementor/turbo-addons-elementor.php'
-    );
+// ✅ Fetch plugin data automatically
+$plugin_data = get_file_data( __FILE__, [
+    'Name'       => 'Plugin Name',
+    'Version'    => 'Version',
+    'TextDomain' => 'Text Domain',
+] );
 
-    echo '<div class="notice notice-error"><p>';
-    esc_html_e( 'To activate "Header Footer Builder for Elementor", you must first install and activate the Turbo Addons Elementor plugin.', 'header-footer-builder-for-elementor' );
-    echo '</p><p>';
+$plugin_slug = dirname( plugin_basename( __FILE__ ) );
 
-    // Check if Turbo Addons Elementor is installed but inactive
-    if ( file_exists( WP_PLUGIN_DIR . '/turbo-addons-elementor/turbo-addons-elementor.php' ) ) {
-        echo '<a href="' . esc_url( $activate_url ) . '" class="button button-primary">' . esc_html__( 'Activate Turbo Addons', 'header-footer-builder-for-elementor' ) . '</a>';
-    } else {
-        echo '<a href="' . esc_url( $install_url ) . '" class="button button-primary">' . esc_html__( 'Install Turbo Addons', 'header-footer-builder-for-elementor' ) . '</a>';
-    }
-
-    echo '</p></div>';
-});
-
-    // Auto-deactivate this plugin
-    add_action( 'admin_init', function() {
-        deactivate_plugins( plugin_basename( __FILE__ ) );
-    });
-
-    // Stop loading further code
-    return;
+// ✅ Initialize SDK
+if ( class_exists( 'WPPulse_SDK' ) ) {
+    WPPulse_SDK::init( __FILE__, [
+        'name'     => $plugin_data['Name'],
+        'slug'     => $plugin_slug,
+        'version'  => $plugin_data['Version'],
+        'endpoint' => 'https://wp-turbo.com/wp-json/wppulse/v1/collect',
+    ] );
 }
 
 
@@ -101,7 +83,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     private function define_constants() {
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.0.2' );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.0.3' );
     }
 
     /**
@@ -213,7 +195,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
                 'tahefobu-frontend',
                 false, // no file, just for inline use
                 [],
-                '1.0.2'
+                '1.0.3'
             );
             wp_enqueue_style( 'tahefobu-frontend' );
 
@@ -305,6 +287,10 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
 }
 }
 
+/**
+ * ✅ Recommend Turbo Addons if Elementor Pro is not active
+ */
+require_once plugin_dir_path( __FILE__ ) . 'includes/class-hfb-recommend-turbo-addons.php';
 
 
 /**
