@@ -234,12 +234,21 @@ add_action('admin_post_tahefobu_create_header_template', function () {
     ]);
     update_post_meta( $post_id, '_tahefobu_is_enabled', '1' );
 
-    if ($post_id && !is_wp_error($post_id)) {
-        wp_redirect(admin_url("post.php?post={$post_id}&action=elementor"));
+        if ( $post_id && ! is_wp_error( $post_id ) ) {
+
+        $redirect_url = admin_url(
+            'post.php?post=' . intval( $post_id ) . '&action=elementor'
+        );
+
+        wp_safe_redirect( $redirect_url );
+        exit;
+
     } else {
-        wp_die( esc_html__( 'Error creating template', 'header-footer-builder-for-elementor' ) );
+
+        wp_die(
+            esc_html__( 'Error creating template', 'header-footer-builder-for-elementor' )
+        );
     }
-    exit;
 });
 
 /**

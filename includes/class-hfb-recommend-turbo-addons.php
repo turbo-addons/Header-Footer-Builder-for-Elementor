@@ -43,27 +43,62 @@ class HFB_Recommend_Turbo_Addons {
         $is_installed = file_exists( WP_PLUGIN_DIR . '/turbo-addons-elementor/turbo-addons-elementor.php' );
 
         ?>
-        <div class="notice notice-info is-dismissible">
-            <p>
-               <strong style="color:#ff9a00; font-size:18px;">
-                    <?php esc_html_e( 'Recommendation for Creating a Navigation Menu!', 'header-footer-builder-for-elementor' ); ?>
+        <div class="notice notice-info is-dismissible" 
+            style="padding:20px; border-left:4px solid #ff8800;">
+
+            <!-- Heading -->
+            <p style="margin:0 0 12px 0;">
+                <strong style="color:#ff9a00; font-size:20px; line-height:1.4;">
+                    <?php esc_html_e( 'Get Advanced Features for Modern Design — Free!', 'header-footer-builder-for-elementor' ); ?>
                 </strong>
             </p>
-            <p>
-                <?php esc_html_e( 'We recommend installing the Turbo Addons for Elementor plugin to access the WordPress Nav Menu widget, which helps you easily create navigation menus for your headers and footers.', 'header-footer-builder-for-elementor' ); ?>
-            </p>
-            <p>
-                <?php if ( $is_installed ) : ?>
-                    <a href="<?php echo esc_url( $activate_url ); ?>" class="button button-primary">
-                        <?php esc_html_e( 'Activate Turbo Addons', 'header-footer-builder-for-elementor' ); ?>
-                    </a>
-                <?php else : ?>
-                    <a href="<?php echo esc_url( $install_url ); ?>" class="button button-primary">
-                        <?php esc_html_e( 'Install Turbo Addons', 'header-footer-builder-for-elementor' ); ?>
-                    </a>
-                <?php endif; ?>
-            </p>
+
+            <!-- Flex Layout -->
+            <div style="
+                display:flex;
+                align-items:stretch; 
+                justify-content:space-between;
+                gap:20px;
+            ">
+
+                <!-- Left: Text + Button -->
+                <div style="width:70%; flex:1; display:flex; flex-direction:column; justify-content:center;">
+
+                    <p style="margin:0 0 15px 0; font-size:14px; line-height:1.6; color:#444;">
+                        <?php esc_html_e(
+                            'Install Turbo Addons for Elementor to unlock advanced design widgets, stunning templates, and modern UI elements — Turbo Addons Elementor offers 40+ advanced widgets for free.',
+                            'header-footer-builder-for-elementor'
+                        ); ?>
+                    </p>
+
+                    <?php if ( $is_installed ) : ?>
+                        <a href="<?php echo esc_url( $activate_url ); ?>" 
+                        class="button button-primary"
+                        style="width:175px;background:#ff9a00; border-color:#ff9a00; padding:6px 18px; font-size:14px;">
+                            <?php esc_html_e( 'Activate Turbo Addons', 'header-footer-builder-for-elementor' ); ?>
+                        </a>
+                    <?php else : ?>
+                        <a href="<?php echo esc_url( $install_url ); ?>" 
+                        class="button button-primary"
+                        style="background:#ff9a00; border-color:#ff9a00; padding:6px 18px; font-size:14px;">
+                            <?php esc_html_e( 'Install Turbo Addons', 'header-footer-builder-for-elementor' ); ?>
+                        </a>
+                    <?php endif; ?>
+
+                </div>
+
+                <!-- Right: Image -->
+                <div style="flex:0 0 auto; display:flex; align-items:center;">
+                    <img 
+                        src="<?php echo esc_url( plugins_url( 'assets/images/turbo-addons-banner.png', dirname( __FILE__ ) ) ); ?>"
+                        alt="<?php esc_attr_e( 'Turbo Addons for Elementor', 'header-footer-builder-for-elementor' ); ?>"
+                        style="margin:-20px; height:100%; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.15);" 
+                    />
+                </div>
+
+            </div>
         </div>
+
         <?php
     }
 }

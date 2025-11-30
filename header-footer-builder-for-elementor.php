@@ -20,27 +20,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 
-// wp-pulse intrigation//
-require_once __DIR__ . '/wppulse/wppulse-plugin-analytics-engine-sdk.php';
+    // wp-pulse integration
+    require_once __DIR__ . '/wppulse/wppulse-plugin-analytics-engine-sdk.php';
 
-// ✅ Fetch plugin data automatically
-$plugin_data = get_file_data( __FILE__, [
-    'Name'       => 'Plugin Name',
-    'Version'    => 'Version',
-    'TextDomain' => 'Text Domain',
-] );
-
-$plugin_slug = dirname( plugin_basename( __FILE__ ) );
-
-// ✅ Initialize SDK
-if ( class_exists( 'WPPulse_SDK' ) ) {
-    WPPulse_SDK::init( __FILE__, [
-        'name'     => $plugin_data['Name'],
-        'slug'     => $plugin_slug,
-        'version'  => $plugin_data['Version'],
-        'endpoint' => 'https://wp-turbo.com/wp-json/wppulse/v1/collect',
+    // Fetch plugin data automatically
+    $tahefobu_plugin_data = get_file_data( __FILE__, [
+        'Name'       => 'Plugin Name',
+        'Version'    => 'Version',
+        'TextDomain' => 'Text Domain',
     ] );
-}
+
+    $tahefobu_plugin_slug = dirname( plugin_basename( __FILE__ ) );
+
+    // Initialize SDK
+    if ( class_exists( 'WPPulse_SDK' ) ) {
+        WPPulse_SDK::init( __FILE__, [
+            'name'     => $tahefobu_plugin_data['Name'],
+            'slug'     => $tahefobu_plugin_slug,
+            'version'  => $tahefobu_plugin_data['Version'],
+            'endpoint' => 'https://wp-turbo.com/wp-json/wppulse/v1/collect',
+        ] );
+    }
 
 
 /**
@@ -69,11 +69,20 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
      * @since 1.0.0
      */
     public function __construct() {
+        include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
         $this->define_constants();
         add_action( 'wp_enqueue_scripts', [ $this, 'tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
         add_action( 'init', [ $this, 'tahefobu_header_footer_builder_for_elementor_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
         add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
+       
+       // Widget category
+        add_action( 'elementor/elements/categories_registered', [ $this, 'register_widgets_category' ] );
+       
+        // widgets = style + script//
+        add_action( 'elementor/widgets/register', [ $this, 'register_new_hf_widgets' ] );
+        add_action( 'wp_enqueue_scripts', 'tahefobu_register_assets' );
+        add_action( 'elementor/frontend/before_enqueue_scripts', 'tahefobu_register_assets' );
     }
     
     /**
@@ -270,25 +279,73 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
      * @since 1.0.0
      */
     public function tahefobu_header_footer_builder_for_elementor_admin_notice_minimum_php_version() {
-    if ( ! current_user_can( 'activate_plugins' ) ) {
-        return;
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            return;
+        }
+
+        printf(
+            '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
+            wp_kses_post( sprintf(
+                /* translators: 1: Plugin name (Header Footer Builder), 2: Software name (PHP), 3: Minimum required PHP version */
+                esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'header-footer-builder-for-elementor' ),
+                '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
+                '<strong>' . esc_html__( 'PHP', 'header-footer-builder-for-elementor' ) . '</strong>',
+                esc_html( self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION )
+            ) )
+        );
     }
 
-    printf(
-        '<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
-        wp_kses_post( sprintf(
-            /* translators: 1: Plugin name (Header Footer Builder), 2: Software name (PHP), 3: Minimum required PHP version */
-            esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'header-footer-builder-for-elementor' ),
-            '<strong>' . esc_html__( 'Turbo Header Footer Builder For Elementor', 'header-footer-builder-for-elementor' ) . '</strong>',
-            '<strong>' . esc_html__( 'PHP', 'header-footer-builder-for-elementor' ) . '</strong>',
-            esc_html( self::TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_MIN_PHP_VERSION )
-        ) )
-    );
-}
+    // category register//
+    public function register_widgets_category( $elements_manager ) {
+
+        $elements_manager->add_category(
+            'tahefobu-hf-widgets',
+            [
+                'title' => __( 'Turbo H&F Builder', 'header-footer-builder-for-elementor' ),
+                'icon'  => 'fa fa-plug',
+            ]
+        );
+    }
+
+    public function register_new_hf_widgets( $widgets_manager ) {
+
+        $new_widgets = [
+            'navigation-menu-hf.php',
+            'icon-button-hf.php',
+            'top-bar-hf.php',
+            'copy-right-hf.php',
+            'site-logo-hf.php',
+        ];
+
+        foreach ( $new_widgets as $file ) {
+            $path = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'widgets/' . $file;
+
+            if ( file_exists( $path ) ) {
+                require_once $path;
+            }
+        }
+
+        // Register one by one
+        if ( class_exists('TAHEFOBU_Navigation_Menu') )
+            $widgets_manager->register( new \TAHEFOBU_Navigation_Menu() );
+
+        if ( class_exists('TAHEFOBU_Icon_Button') )
+            $widgets_manager->register( new \TAHEFOBU_Icon_Button() );
+
+        if ( class_exists('TAHEFOBU_Top_Bar') )
+            $widgets_manager->register( new \TAHEFOBU_Top_Bar() );
+
+        if ( class_exists('TAHEFOBU_Copy_Right') )
+            $widgets_manager->register( new \TAHEFOBU_Copy_Right() );
+
+        if ( class_exists('TAHEFOBU_Site_Logo') )
+            $widgets_manager->register( new \TAHEFOBU_Site_Logo() );
+    }
+
 }
 
 /**
- * ✅ Recommend Turbo Addons if Elementor Pro is not active
+ * Recommend Turbo Addons if Elementor Pro is not active
  */
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-hfb-recommend-turbo-addons.php';
 
