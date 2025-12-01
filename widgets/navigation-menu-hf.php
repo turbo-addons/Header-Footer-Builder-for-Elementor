@@ -694,7 +694,7 @@ class TAHEFOBU_Navigation_Menu extends Widget_Base {
 		$this->add_responsive_control(
 			'tahefobu_navmenu_sub_menu_offset',
 			[
-				'label' => esc_html__( 'Sub Menu Offset', 'header-footer-builder-for-elementor' ),
+				'label' => esc_html__( 'Vertical Gap', 'header-footer-builder-for-elementor' ),
 				'type' => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
@@ -709,6 +709,33 @@ class TAHEFOBU_Navigation_Menu extends Widget_Base {
 					'{{WRAPPER}} .tahefobu-nav-menu-horizontal .tahefobu-nav-menu > li > .tahefobu-sub-menu' => 'margin-top: {{SIZE}}{{UNIT}};',
 				],
 				'separator' => 'after',
+			]
+		);
+		// dropdown offset x control
+
+		$this->add_responsive_control(
+			'tahefobu_navmenu_sub_menu_offset_x',
+			[
+				'label' => esc_html__( 'Offset X', 'header-footer-builder-for-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+
+				'range' => [
+					'px' => [
+						'min' => -200,
+						'max' => 200,
+					],
+					'%' => [
+						'min' => -100,
+						'max' => 100,
+					],
+				],
+
+				'size_units' => [ 'px', '%' ],
+
+				'selectors' => [
+					'{{WRAPPER}} .tahefobu-nav-menu-horizontal .tahefobu-nav-menu > li > .tahefobu-sub-menu' 
+						=> 'transform: translateX({{SIZE}}{{UNIT}});',
+				],
 			]
 		);
 
