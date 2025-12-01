@@ -46,13 +46,6 @@ class HFB_Recommend_Turbo_Addons {
         <div class="notice notice-info is-dismissible" 
             style="padding:20px; border-left:4px solid #ff8800;">
 
-            <!-- Heading -->
-            <p style="margin:0 0 12px 0;">
-                <strong style="color:#ff9a00; font-size:20px; line-height:1.4;">
-                    <?php esc_html_e( 'Get Advanced Features for Modern Design — Free!', 'header-footer-builder-for-elementor' ); ?>
-                </strong>
-            </p>
-
             <!-- Flex Layout -->
             <div style="
                 display:flex;
@@ -60,18 +53,24 @@ class HFB_Recommend_Turbo_Addons {
                 justify-content:space-between;
                 gap:20px;
             ">
-
                 <!-- Left: Text + Button -->
                 <div style="width:70%; flex:1; display:flex; flex-direction:column; justify-content:center;">
+                         <!-- Heading -->
+                    <p style="margin:0 0 12px 0;">
+                        <strong style="color:#ff9a00; font-size:20px; line-height:1.4;">
+                            <?php esc_html_e( 'Get Advanced Features for Modern Design — Free!', 'header-footer-builder-for-elementor' ); ?>
+                        </strong>
+                    </p>
 
                     <p style="margin:0 0 15px 0; font-size:14px; line-height:1.6; color:#444;">
                         <?php esc_html_e(
-                            'Install Turbo Addons for Elementor to unlock advanced design widgets, stunning templates, and modern UI elements — Turbo Addons Elementor offers 40+ advanced widgets for free.',
+                            'Design without limits! Turbo Addons gives you 80+ advanced widgets, WooCommerce support, and 100+ stunning templates — Free and Pro forever. Visit our website to explore demos and see how easily you can create modern designs.',
                             'header-footer-builder-for-elementor'
                         ); ?>
                     </p>
 
-                    <?php if ( $is_installed ) : ?>
+                   <div>
+                     <?php if ( $is_installed ) : ?>
                         <a href="<?php echo esc_url( $activate_url ); ?>" 
                         class="button button-primary"
                         style="width:175px;background:#ff9a00; border-color:#ff9a00; padding:6px 18px; font-size:14px;">
@@ -80,19 +79,27 @@ class HFB_Recommend_Turbo_Addons {
                     <?php else : ?>
                         <a href="<?php echo esc_url( $install_url ); ?>" 
                         class="button button-primary"
-                        style="background:#ff9a00; border-color:#ff9a00; padding:6px 18px; font-size:14px;">
+                        style="font-weight:600; background:#ff9a00; border-color:#ff9a00; padding:6px 18px; font-size:14px;">
                             <?php esc_html_e( 'Install Turbo Addons', 'header-footer-builder-for-elementor' ); ?>
                         </a>
                     <?php endif; ?>
 
+                   <a href="<?php echo esc_url( 'https://turbo-addons.com/' ); ?>" 
+                        target="_blank"
+                        class="button"
+                        style="font-weight:600; margin-left:12px; background:#ffffff; border:1px solid #ccd0d4; color:#0073aa; padding:6px 16px; font-size:14px; cursor:pointer;">
+                        <?php esc_html_e( 'Explore All Features', 'header-footer-builder-for-elementor' ); ?>
+                        </a>
+                   </div>
+
                 </div>
 
                 <!-- Right: Image -->
-                <div style="flex:0 0 auto; display:flex; align-items:center;">
+                <div style="width:28%; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
                     <img 
-                        src="<?php echo esc_url( plugins_url( 'assets/images/turbo-addons-banner.png', dirname( __FILE__ ) ) ); ?>"
+                        src="<?php echo esc_url( plugins_url( 'assets/images/promotion-banner.webp', dirname( __FILE__ ) ) ); ?>"
                         alt="<?php esc_attr_e( 'Turbo Addons for Elementor', 'header-footer-builder-for-elementor' ); ?>"
-                        style="margin:-20px; height:100%; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.15);" 
+                        style="margin:-20px; width:100%; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.15);" 
                     />
                 </div>
 
