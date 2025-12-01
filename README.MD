@@ -168,7 +168,6 @@ Set up smart display rules for your headers and footers:
 * Added: Top Bar widget
 * Added: Copy Right widget
 * Added: Site Logo widget
-* Improved: Admin recommendations notice with modern UI
 * Improved: Asset loading system for better performance
 * Fixed: Minor PHP warnings and improved escaping
 
