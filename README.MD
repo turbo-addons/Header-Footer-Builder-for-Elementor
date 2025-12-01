@@ -28,6 +28,13 @@ https://youtu.be/JvghnFaKcxk?si=TwUhP6ss6d5W4A17
 
 == Key Features ==
 
+### **Essential Elementor Widgets for Header and Footer Builder**
+* **Navigation Menu Widget** – Build fully customizable menus with dropdowns, hover effects, and responsive controls.
+* **Site Logo Widget** – Display dynamic site logo with custom link, width controls, and responsive options.
+* **Icon Button Widget** – Create modern icon-based buttons with full styling controls.
+* **Top Bar Widget** – Add contact info, social icons, announcements, or custom text in a stylish top bar.
+* **Copyright Widget** – Add footer copyright text with dynamic year, company name, and full typography & styling options.
+
 ### **Header Builder**
 - **Customizable Header Templates**: Design fully customizable headers using Elementor's drag-and-drop interface.
 - **Display Conditions**: Define when and where your header should appear on different pages, posts, or custom post types.
