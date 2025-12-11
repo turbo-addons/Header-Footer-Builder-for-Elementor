@@ -12,11 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 class TAHEFOBU_Icon_Button extends Widget_Base {
 
     public function get_name() {
-        return 'icon_button_widget';
+        return 'tahefobu_icon_button_widget';
     }
 
     public function get_title() {
-        return esc_html__( 'Icon Button', 'header-footer-builder-for-elementor' );
+        return esc_html__( 'H&F Button', 'header-footer-builder-for-elementor' );
     }
 
     public function get_icon() {
@@ -30,6 +30,10 @@ class TAHEFOBU_Icon_Button extends Widget_Base {
     public function get_style_depends() {
         return ['tahefobu-icon-button-style'];
     }
+
+    public function get_keywords(): array {
+		return [ 'button', 'click', 'icon button' ];
+	}
 
     protected function _register_controls() {
 

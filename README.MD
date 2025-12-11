@@ -2,7 +2,7 @@
 Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
 Tags: create custom header and footer in elementor, header footer builder, elementor header, elementor footer, elementor templates  
 Requires at least: 3.0  
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
 Stable tag: 1.0.4
 License: GPLv3  
@@ -14,6 +14,9 @@ License URI: https://opensource.org/licenses/GPL-3.0
 
 Looking for the easiest way to **create custom header and footer in Elementor**?  
 Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code.
+
+## Get Advanced Features for Modern Website Design — Try <a href="https://turbo-addons.com/" target="_blank">Turbo Addons For Elementor</a>
+
 
 Whether you’re building a business site, eCommerce store, or personal blog, this plugin gives you **complete control** over your header and footer designs — directly inside Elementor’s drag-and-drop editor.
 
