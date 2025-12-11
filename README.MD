@@ -4,7 +4,7 @@ Tags: create custom header and footer in elementor, header footer builder, eleme
 Requires at least: 3.0  
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -171,6 +171,11 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 == Changelog ==
+
+= 1.0.5 =
+* Added: Promotional notice encouraging users to try Turbo Addons for Elementor
+* Improved: Header/Footer condition logic for more accurate template assignment
+* Fixed: Compatibility warnings with the latest versions of Elementor and WordPress
 
 = 1.0.4 =
 * Added: Navigation Menu widget
