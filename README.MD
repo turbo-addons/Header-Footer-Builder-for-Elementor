@@ -1,21 +1,26 @@
 === Header Footer Builder for Elementor ===  
-Contributors: TurboAddons, sharifok
+Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
 Tags: create custom header and footer in elementor, header footer builder, elementor header, elementor footer, elementor templates  
 Requires at least: 3.0  
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.5
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-**Create custom header & footer in Elementor** easily with Header Footer Builder. Beginner-friendly, optimized & fully compatible with Elementor.
+**Header Footer Builder for Eelementor** for WordPress & WooCommerce. Beginner-friendly, eCommerce-ready, optimized and fully compatible Plugin.
 
 == Description ==
 
 Looking for the easiest way to **create custom header and footer in Elementor**?  
 Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code.
 
+### Get Advanced Features for Modern Website Design — Explore <a href="https://turbo-addons.com/" target="_blank">Turbo Addons For Elementor</a>
+
+
 Whether you’re building a business site, eCommerce store, or personal blog, this plugin gives you **complete control** over your header and footer designs — directly inside Elementor’s drag-and-drop editor.
+
+https://youtu.be/4psOlhRV78E?si=0pY2M0ap9JHYZS9H
 
 ### Why Choose Turbo Header Footer Builder For Elementor?
 - **User-Friendly**: Designed for beginners and advanced users alike
@@ -25,6 +30,13 @@ Whether you’re building a business site, eCommerce store, or personal blog, th
 - Lightweight, **SEO-friendly**, and performance optimized  
 
 == Key Features ==
+
+### **Essential Elementor Widgets for Header and Footer Builder**
+* **Navigation Menu Widget** – Build fully customizable menus with dropdowns, hover effects, and responsive controls.
+* **Site Logo Widget** – Display dynamic site logo with custom link, width controls, and responsive options.
+* **Icon Button Widget** – Create modern icon-based buttons with full styling controls.
+* **Top Bar Widget** – Add contact info, social icons, announcements, or custom text in a stylish top bar.
+* **Copyright Widget** – Add footer copyright text with dynamic year, company name, and full typography & styling options.
 
 ### **Header Builder**
 - **Customizable Header Templates**: Design fully customizable headers using Elementor's drag-and-drop interface.
@@ -48,7 +60,7 @@ The **Footer Builder** gives you complete control over your footer's design, lay
 
 ## Visual Dashboard Features (Based on Plugin UI)
 
-Your header and footer builder managed in a **simple modal-based interface** directly inside WordPress:
+Your header footer builder managed in a **simple modal-based interface** directly inside WordPress:
 
 - **Quick Create Modals** — Create headers or footers without leaving the template list screen.
 - **Include Pages Selector** — Choose individual pages or “Select All” for global use.
@@ -158,13 +170,37 @@ Set up smart display rules for your headers and footers:
 ### Q: How can I edit the display conditions of my header/footer?
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
-## Changelog
+== Changelog ==
 
-### Version 1.0.0
-* Initial release with header and footer builder functionality
-* Integration with Elementor drag-and-drop interface
-* Conditional display rules system
-* Responsive design support
+= 1.0.5 =
+* Added: Promotional notice encouraging users to try Turbo Addons for Elementor
+* Improved: Header/Footer condition logic for more accurate template assignment
+* Fixed: Compatibility warnings with the latest versions of Elementor and WordPress
+
+= 1.0.4 =
+* Added: Navigation Menu widget
+* Added: Button widget
+* Added: Top Bar widget
+* Added: Copy Right widget
+* Added: Site Logo widget
+* Improved: Asset loading system for better performance
+* Fixed: Minor PHP warnings and improved escaping
+
+= 1.0.3 =
+* Added: Recommendation notice suggesting installation of the [Turbo Addons for Elementor](https://wordpress.org/plugins/turbo-addons-elementor/) plugin to access the WordPress Nav Menu widget for creating headers and footers.
+
+= 1.0.2 =
+* Added: Video tutorial for how to create header and footer in Elementor using the Header Footer Builder for Elementor plugin.
+
+= 1.0.1 =
+* Fixed: Icons (Font Awesome / Elementor icons) not displaying on frontend.
+* Improved: Rendering logic for Elementor templates to ensure icons display correctly.
+
+= 1.0.0 =
+* Initial release with header and footer builder functionality.
+* Integration with Elementor drag-and-drop interface.
+* Conditional display rules system.
+* Responsive design support.
 
 ## License
 
