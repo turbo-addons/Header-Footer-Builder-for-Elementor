@@ -406,7 +406,99 @@ add_action( 'wp_enqueue_scripts', function () {
         display: none !important;
     }';
     wp_add_inline_style( $handle, $css );
+    // If Elementor is active, ensure its frontend assets are enqueued early so header appears correctly without delay.
+    if ( class_exists( '\Elementor\Plugin' ) && did_action( 'elementor/loaded' ) ) {
+        $elementor = \Elementor\Plugin::instance();
+        if ( isset( $elementor->frontend ) ) {
+            // Enqueue Elementor styles and scripts on the normal enqueue stage to avoid late-loading via footer.
+            $elementor->frontend->enqueue_styles();
+            $elementor->frontend->enqueue_scripts();
+        }
+    }
 }, 20 );
+
+// Print critical inline CSS early in <head> so theme header hides before render (prevents FOUC)
+add_action( 'wp_head', function () {
+    if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) {
+        return;
+    }
+
+    echo "<style>\n" .
+        "body.turbo-hide-theme-header .elementor-location-header{display:block!important;}\n" .
+        "body.turbo-hide-theme-header header,\n" .
+        "body.turbo-hide-theme-header .site-header,\n" .
+        "body.turbo-hide-theme-header .main-header,\n" .
+        "body.turbo-hide-theme-header #masthead,\n" .
+        "body.turbo-hide-theme-header .ast-site-header,\n" .
+        "body.turbo-hide-theme-header .storefront-header,\n" .
+        "body.turbo-hide-theme-header .generatepress-header,\n" .
+        "body.turbo-hide-theme-header .neve-header,\n" .
+        "body.turbo-hide-theme-header .hello-elementor-header{display:none!important;}\n" .
+    "</style>\n";
+}, 1 );
+
+/**
+ * Return header markup (used for JS fallback insertion). Does not echo.
+ * @param bool $fallback True to generate a fallback container id
+ * @return string HTML or empty string
+ */
+function tahefobu_get_header_markup( $fallback = false ) {
+    if ( is_admin() || wp_doing_ajax() ) return '';
+    if ( ! function_exists( 'tahefobu_get_matching_header_template_id' ) ) return '';
+
+    $header_template_id = tahefobu_get_matching_header_template_id();
+    if ( ! $header_template_id || ! class_exists( '\Elementor\Plugin' ) || get_post_type( $header_template_id ) !== 'tahefobu_header' ) {
+        return '';
+    }
+
+    $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $header_template_id );
+    if ( empty( $content ) ) return '';
+
+    $classes = [ 'turbo-header-template' ];
+    $is_sticky     = get_post_meta( $header_template_id, '_tahefobu_is_sticky', true );
+    $has_animation = get_post_meta( $header_template_id, '_tahefobu_has_animation', true );
+    if ( ! empty( $is_sticky ) )     $classes[] = 'ta-sticky-header';
+    if ( ! empty( $has_animation ) ) $classes[] = 'ta-header-scroll-animation';
+
+    // Use the canonical id for both fallback and real header; mark fallback with a flag class
+    $id = 'tahefobu-header';
+    if ( $fallback ) {
+        $classes[] = 'tahefobu-fallback';
+        $classes[] = 'tahefobu-ready';
+    }
+
+    $sticky_attr = ! empty( $is_sticky ) ? '1' : '0';
+    $anim_attr   = ! empty( $has_animation ) ? '1' : '0';
+
+    $html  = '<div id="' . esc_attr( $id ) . '" class="' . esc_attr( implode( ' ', $classes ) ) . '" data-sticky="' . esc_attr( $sticky_attr ) . '" data-animation="' . esc_attr( $anim_attr ) . '">';
+    $html .= $content;
+    $html .= '</div>';
+
+    return $html;
+}
+
+// Early JS fallback: insert header HTML as soon as possible if theme doesn't render it early.
+add_action( 'wp_head', function () {
+    if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) return;
+
+    $html = tahefobu_get_header_markup( true );
+    if ( empty( $html ) ) return;
+
+    // Safely JSON-encode the HTML for JS (inlined below)
+
+    // Insert fallback header as early as possible. It uses the canonical id so the real renderer
+    // can replace it later without producing duplicates. Use `wp_add_inline_script()` to avoid
+    // direct echo of unescaped content and satisfy security linting.
+    $inline = '(function(){var headerHTML=' . wp_json_encode( $html ) . ';function insert(){var b=document.body;if(!b){setTimeout(insert,10);return;}var wrapper=document.createElement("div");wrapper.innerHTML=headerHTML;var node=wrapper.firstElementChild;if(node){b.insertBefore(node,b.firstChild);} }insert();})();';
+
+    if ( ! wp_script_is( 'tahefobu-inline-fallback', 'registered' ) ) {
+        wp_register_script( 'tahefobu-inline-fallback', false, [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, false );
+    }
+    if ( ! wp_script_is( 'tahefobu-inline-fallback', 'enqueued' ) ) {
+        wp_enqueue_script( 'tahefobu-inline-fallback' );
+    }
+    wp_add_inline_script( 'tahefobu-inline-fallback', $inline );
+}, 2 );
 
 /**
  * ---------------- Columns/UI for "Edit Conditions"
