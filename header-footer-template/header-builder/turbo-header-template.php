@@ -52,11 +52,11 @@ function tahefobu_render_header_template_popup() {
                  <img src="<?php echo esc_url( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
-            <p class="header-title-modal">Header Name</p>
+            <p class="header-title-modal"><?php esc_html_e('Header Name', 'header-footer-builder-for-elementor'); ?></p>
             <input type="text" id="tahefobu-header-template-title" placeholder="Type header name" />
 
             <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Include Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
+                <label><?php esc_html_e('Include Pages:', 'header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to show the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label><br>
                 <label><input type="checkbox" id="select_all_include"> <?php esc_html_e('Select All','header-footer-builder-for-elementor'); ?></label><br>
             </div>
 
@@ -81,7 +81,7 @@ function tahefobu_render_header_template_popup() {
             </select>
 
             <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Exclude Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
+                <label><?php esc_html_e('Exclude Pages:', 'header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to hide the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label><br>
                 <label><input type="checkbox" id="select_all_exclude"> <?php esc_html_e('Select All','header-footer-builder-for-elementor'); ?></label><br>
             </div>
 
@@ -530,7 +530,7 @@ add_action('admin_footer-edit.php', function () {
 
             <div class="modal-display-conditions-field-style">
                 <input type="hidden" id="tahefobu_conditions_post_id" value="">
-                <label><strong><?php esc_html_e('Include Pages:','header-footer-builder-for-elementor'); ?></strong></label>
+                <label><?php esc_html_e('Include Pages:','header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to show the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label>
                 <select id="tahefobu_edit_include_pages" multiple style="width:100%; min-height:100px;">
                     <?php foreach ($pages as $page): ?>
                         <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
@@ -552,7 +552,7 @@ add_action('admin_footer-edit.php', function () {
             </div>
 
             <div class="modal-display-conditions-field-style">
-                <label><strong><?php esc_html_e('Exclude Pages:','header-footer-builder-for-elementor'); ?></strong></label>
+                <label><?php esc_html_e('Exclude Pages:','header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to hide the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label>
                 <select id="tahefobu_edit_exclude_pages" multiple style="width:100%; min-height:100px;">
                     <?php foreach ($pages as $page): ?>
                         <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
