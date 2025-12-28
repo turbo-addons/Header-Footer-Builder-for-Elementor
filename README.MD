@@ -4,7 +4,7 @@ Tags: create custom header and footer in elementor, header footer builder, eleme
 Requires at least: 3.0  
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -169,6 +169,11 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 == Changelog ==
+
+= 1.0.8 =
+* Fixed — Duplicate Header Issue – Resolved conflict causing duplicate header output and blank space on some themes.
+* Improved — Hook Conflict Prevention – Removed redundant wp_body_open hook to prevent header rendering conflicts.
+* Optimized — Cleaner Code Execution – Reduced duplicate function calls for better performance.
 
 = 1.0.7 =
 * Improved — Faster Header Display – The header now loads earlier on the page, reducing flicker and layout shifts.
