@@ -95,6 +95,6 @@ if ( ! function_exists( 'tahefobu_render_header' ) ) {
 }
 
 // Hook into multiple header locations to support themes/plugins like Astra and ElementsKit
-add_action( 'wp_body_open', 'tahefobu_render_header' );
+// add_action( 'wp_body_open', 'tahefobu_render_header' );
 add_action( 'astra_masthead', 'tahefobu_render_header' );
 add_action( 'elementskit/header', 'tahefobu_render_header' );
