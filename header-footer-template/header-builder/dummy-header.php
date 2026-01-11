@@ -7,4 +7,7 @@
  * When WordPress looks for header.php, we return this file instead
  * Then our get_header hook outputs the actual header
  */
-?>
+
+ if ( ! defined( 'ABSPATH' ) ) exit;
+
+ ?>
