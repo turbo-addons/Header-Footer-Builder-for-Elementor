@@ -433,6 +433,17 @@ class TAHEFOBU_Navigation_Menu extends Widget_Base {
 				],
 			]
 		);
+		//menu item background color
+		$this->add_control(
+			'tahefobu_navmenu_item_background_color',
+			[
+				'label' => esc_html__('Background Color', 'header-footer-builder-for-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .tahefobu-nav-menu .tahefobu-menu-item' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
 
         $this->add_control(
 			'tahefobu_navmenu_item_highlight',
@@ -566,13 +577,32 @@ class TAHEFOBU_Navigation_Menu extends Widget_Base {
 				'selector' => '{{WRAPPER}} .tahefobu-menu-item',
 			]
 		);
+		//border radius
+		$this->add_control(
+			'tahefobu_navmenu_items_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'header-footer-builder-for-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'default' => [
+					'top' => '0',
+					'right' => '0',
+					'bottom' => '0',
+					'left' => '0',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .tahefobu-menu-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
 
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
 			'tahefobu_navmenu_style_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'header-footer-builder-for-elementor' ),
+				'label' => esc_html__( 'Active', 'header-footer-builder-for-elementor' ),
 			]
 		);
 
@@ -587,6 +617,19 @@ class TAHEFOBU_Navigation_Menu extends Widget_Base {
 					 {{WRAPPER}} .tahefobu-nav-menu > .menu-item-has-children:hover > .tahefobu-sub-icon,
 					 {{WRAPPER}} .tahefobu-nav-menu .tahefobu-menu-item.tahefobu-active-menu-item,
 					 {{WRAPPER}} .tahefobu-nav-menu > .menu-item-has-children.current_page_item > .tahefobu-sub-icon' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		//active item background color
+		$this->add_control(
+			'tahefobu_navmenu_item_bg_color_hover',
+			[
+				'label' => esc_html__( 'Background Color', 'header-footer-builder-for-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '',
+				'selectors' => [
+					'{{WRAPPER}} .tahefobu-nav-menu .tahefobu-menu-item:hover,
+					 {{WRAPPER}} .tahefobu-nav-menu .tahefobu-menu-item.tahefobu-active-menu-item' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -926,6 +969,32 @@ class TAHEFOBU_Navigation_Menu extends Widget_Base {
 				'type' => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 				'return_value' => 'yes'
+			]
+		);
+		// mobile menu item width
+		$this->add_responsive_control(
+			'tahefobu_navmenu_mobile_menu_width',
+			[
+				'label' => esc_html__( 'Menu Item Width', 'header-footer-builder-for-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'default' => [
+					'size' => 100,
+					'unit' => '%',
+				],
+				'range' => [
+					'px' => [
+						'min' => 50,
+						'max' => 500,
+					],
+					'%' => [
+						'min' => 10,
+						'max' => 100,
+					],
+				],
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .tahefobu-mobile-nav-menu a' => 'width: {{SIZE}}{{UNIT}};',
+				],
 			]
 		);
 

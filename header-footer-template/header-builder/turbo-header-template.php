@@ -260,6 +260,18 @@ function tahefobu_get_matching_header_template_id() {
 
     $current_page_id = get_queried_object_id();
 
+    // If the current page uses the Elementor 'Canvas' page layout, do not match headers (Canvas intentionally has no theme header).
+    if ( $current_page_id ) {
+        $page_settings = get_post_meta( $current_page_id, '_elementor_page_settings', true );
+        if ( is_array( $page_settings ) && isset( $page_settings['page_layout'] ) && 'elementor_canvas' === $page_settings['page_layout'] ) {
+            return null;
+        }
+        $wp_template = get_post_meta( $current_page_id, '_wp_page_template', true );
+        if ( ! empty( $wp_template ) && false !== strpos( $wp_template, 'elementor_canvas' ) ) {
+            return null;
+        }
+    }
+
     $candidates = get_posts( [
         'post_type'      => 'tahefobu_header',
         'posts_per_page' => -1,
@@ -347,15 +359,20 @@ add_action( 'template_redirect', function () {
 
     // Elementor preview gating
     if ( isset( $_GET['elementor-preview'] ) ) {
-    $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-    if ( ! $raw_id ) return;
+        $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+        if ( ! $raw_id ) return;
         $pid   = absint( $raw_id );
         $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-         // Security: Require valid nonce + current_user_can for preview access. Prevents bypass or unauthorized rendering.
-        if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) return;
-        if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) return;
-        // Valid preview → do not mark for render
-        return;
+
+        // If the preview is specifically for one of our CPTs, require nonce + caps and skip marking for render.
+        if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
+            if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) return;
+            if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) return;
+            // Valid preview of our CPT → do not mark for render
+            return;
+        }
+
+        // For previews of normal pages (editor/preview), continue so our header can be matched/rendered inside editor.
     }
 
     $header_id = tahefobu_get_matching_header_template_id();

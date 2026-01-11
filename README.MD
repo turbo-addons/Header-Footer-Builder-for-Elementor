@@ -4,7 +4,7 @@ Tags: create custom header and footer in elementor, header footer builder, eleme
 Requires at least: 3.0  
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -169,6 +169,11 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 == Changelog ==
+
+== 1.0.9 ==
+- Fix: Allow plugin header/footer to render inside Elementor editor for normal pages so editor shows correct header/footer.
+- Fix: Skip plugin header/footer rendering on pages using the Elementor Canvas layout (prevents plugin injection on Canvas pages).
+- Maintenance: Minor code improvements and safety checks for Elementor preview handling.
 
 = 1.0.8 =
 * Fixed — Duplicate Header Issue – Resolved conflict causing duplicate header output and blank space on some themes.

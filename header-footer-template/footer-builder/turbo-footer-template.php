@@ -274,6 +274,17 @@ function tahefobu_get_matching_footer_template_id() {
     if (is_admin() || wp_doing_ajax()) return null;
 
     $current_page_id = get_queried_object_id();
+    // If the page is using Elementor Canvas layout, skip matching footers (Canvas intentionally excludes theme header/footer).
+    if ( $current_page_id ) {
+        $page_settings = get_post_meta( $current_page_id, '_elementor_page_settings', true );
+        if ( is_array( $page_settings ) && isset( $page_settings['page_layout'] ) && 'elementor_canvas' === $page_settings['page_layout'] ) {
+            return null;
+        }
+        $wp_template = get_post_meta( $current_page_id, '_wp_page_template', true );
+        if ( ! empty( $wp_template ) && false !== strpos( $wp_template, 'elementor_canvas' ) ) {
+            return null;
+        }
+    }
     $candidates = get_posts([
         'post_type'      => 'tahefobu_footer',
         'posts_per_page' => -1,

@@ -23,6 +23,15 @@
     z-index: 1;
 }
 
+/* Smooth transitions for active/hover state to prevent layout jump */
+.tahefobu-nav-menu .tahefobu-menu-item,
+.tahefobu-mobile-nav-menu .tahefobu-mobile-menu-item {
+    transition: color .18s ease, background-color .18s ease, transform .18s ease;
+    box-sizing: border-box; /* prevent padding changes from affecting layout */
+    display: inline-block;   /* stabilize inline menu item widths */
+    min-width: 0;
+}
+
 .tahefobu-nav-menu > li > a,
 .tahefobu-mobile-nav-menu > li > a {
     font-size: 16px;

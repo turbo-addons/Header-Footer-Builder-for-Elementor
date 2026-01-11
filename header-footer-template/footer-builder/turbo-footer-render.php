@@ -15,28 +15,30 @@ add_action( 'template_redirect', function () {
         return;
     }
 
-    // Skip rendering/matching during Elementor preview (reviewer-friendly API)
+    // Skip rendering/matching during Elementor preview only when previewing our CPTs.
     if ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
         $pid = get_the_ID();
 
-            // Enforce nonce + caps only for our CPT previews
-            if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
-                $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+        // If the preview is for our header/footer CPTs, verify nonce + caps and skip matching/rendering.
+        if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
+            $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
-                // Fail early if nonce missing/invalid
-                if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
-                    return;
-                }
-
-                // Authorization (nonces aren’t auth)
-                if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
-                    return;
-                }
+            // Fail early if nonce missing/invalid
+            if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) {
+                return;
             }
 
-            // Always skip our footer logic in preview
+            // Authorization (nonces aren’t auth)
+            if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
+                return;
+            }
+
+            // Valid preview of our CPT — skip our matching/rendering to avoid duplication.
             return;
         }
+
+        // For previews of regular pages (editor), allow footer matching/rendering so editor shows the plugin footer when applicable.
+    }
 
     $footers = get_posts( [
         'post_type'   => 'tahefobu_footer',

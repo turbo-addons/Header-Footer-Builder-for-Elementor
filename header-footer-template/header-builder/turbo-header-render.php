@@ -19,10 +19,11 @@ if ( ! function_exists( 'tahefobu_render_header' ) ) {
         }
 
         // Strict handling of Elementor preview param
+        // - If previewing our header/footer CPTs, verify nonce/caps and skip rendering to avoid double-output.
+        // - If previewing a normal page (editing a page in Elementor), allow our header to render so editor shows correct header.
         if ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
             $pid = get_the_ID();
 
-            // Only enforce nonce/caps for our custom CPT previews
             if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
                 $nonce = isset( $_GET['tahefobu_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['tahefobu_nonce'] ) ) : '';
 
@@ -35,10 +36,12 @@ if ( ! function_exists( 'tahefobu_render_header' ) ) {
                 if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) {
                     return;
                 }
+
+                // When the preview is specifically of our CPT, skip rendering the live header/footer to avoid duplication.
+                return;
             }
 
-            // Always skip rendering in preview
-            return;
+            // For previews of regular pages (editor/preview), do NOT early-return — allow our header to render in the editor.
         }
 
         require_once plugin_dir_path( __FILE__ ) . 'turbo-header-template.php';
