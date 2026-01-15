@@ -4,7 +4,7 @@ Tags: create custom header and footer in elementor, header footer builder, eleme
 Requires at least: 3.0  
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.9
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -16,7 +16,6 @@ Looking for the easiest way to **create custom header and footer in Elementor**?
 Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code.
 
 ### Get Advanced Features for Modern Website Design — Explore <a href="https://turbo-addons.com/" target="_blank">Turbo Addons For Elementor</a>
-
 
 Whether you’re building a business site, eCommerce store, or personal blog, this plugin gives you **complete control** over your header and footer designs — directly inside Elementor’s drag-and-drop editor.
 
@@ -122,7 +121,6 @@ This visual system ensures **fast setup** and **easy customization** for all Wor
 - Click the **Create** button; you will be redirected to the Elementor editor
 - Use Elementor's drag-and-drop interface to **create your footer template**
 
-
 ## Conditional Display Rules
 
 Set up smart display rules for your headers and footers:
@@ -172,9 +170,22 @@ Set up smart display rules for your headers and footers:
 
 == Changelog ==
 
+== 1.0.9 ==
+- Fix: Allow plugin header/footer to render inside Elementor editor for normal pages so editor shows correct header/footer.
+- Fix: Skip plugin header/footer rendering on pages using the Elementor Canvas layout (prevents plugin injection on Canvas pages).
+- Maintenance: Minor code improvements and safety checks for Elementor preview handling.
+
+= 1.0.8 =
+* Fixed — Duplicate Header Issue – Resolved conflict causing duplicate header output and blank space on some themes.
+* Improved — Hook Conflict Prevention – Removed redundant wp_body_open hook to prevent header rendering conflicts.
+* Optimized — Cleaner Code Execution – Reduced duplicate function calls for better performance.
+
+= 1.0.7 =
+* Improved — Faster Header Display – The header now loads earlier on the page, reducing flicker and layout shifts.
+* Improved — Smoother Elementor Loading – Elementor styles and scripts are loaded sooner to ensure the header appears correctly without delay.
+
 = 1.0.6 =
 * Simplify: Simplified the duplication code for make the plugin more compitable
-
 
 = 1.0.5 =
 * Added: Promotional notice encouraging users to try Turbo Addons for Elementor

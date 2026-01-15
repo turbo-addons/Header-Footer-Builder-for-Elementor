@@ -52,11 +52,11 @@ function tahefobu_render_header_template_popup() {
                  <img src="<?php echo esc_url( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png' ); ?>" alt="<?php esc_attr_e('Turbo Addons Logo', 'header-footer-builder-for-elementor'); ?>">
             </div>
 
-            <p class="header-title-modal">Header Name</p>
+            <p class="header-title-modal"><?php esc_html_e('Header Name', 'header-footer-builder-for-elementor'); ?></p>
             <input type="text" id="tahefobu-header-template-title" placeholder="Type header name" />
 
             <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Include Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
+                <label><?php esc_html_e('Include Pages:', 'header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to show the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label><br>
                 <label><input type="checkbox" id="select_all_include"> <?php esc_html_e('Select All','header-footer-builder-for-elementor'); ?></label><br>
             </div>
 
@@ -81,7 +81,7 @@ function tahefobu_render_header_template_popup() {
             </select>
 
             <div class="modal-include-exclude-style">
-                <label><?php esc_html_e('Exclude Pages:', 'header-footer-builder-for-elementor'); ?></label><br>
+                <label><?php esc_html_e('Exclude Pages:', 'header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to hide the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label><br>
                 <label><input type="checkbox" id="select_all_exclude"> <?php esc_html_e('Select All','header-footer-builder-for-elementor'); ?></label><br>
             </div>
 
@@ -260,6 +260,18 @@ function tahefobu_get_matching_header_template_id() {
 
     $current_page_id = get_queried_object_id();
 
+    // If the current page uses the Elementor 'Canvas' page layout, do not match headers (Canvas intentionally has no theme header).
+    if ( $current_page_id ) {
+        $page_settings = get_post_meta( $current_page_id, '_elementor_page_settings', true );
+        if ( is_array( $page_settings ) && isset( $page_settings['page_layout'] ) && 'elementor_canvas' === $page_settings['page_layout'] ) {
+            return null;
+        }
+        $wp_template = get_post_meta( $current_page_id, '_wp_page_template', true );
+        if ( ! empty( $wp_template ) && false !== strpos( $wp_template, 'elementor_canvas' ) ) {
+            return null;
+        }
+    }
+
     $candidates = get_posts( [
         'post_type'      => 'tahefobu_header',
         'posts_per_page' => -1,
@@ -347,15 +359,20 @@ add_action( 'template_redirect', function () {
 
     // Elementor preview gating
     if ( isset( $_GET['elementor-preview'] ) ) {
-    $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
-    if ( ! $raw_id ) return;
+        $raw_id = filter_input( INPUT_GET, 'elementor-preview', FILTER_SANITIZE_NUMBER_INT );
+        if ( ! $raw_id ) return;
         $pid   = absint( $raw_id );
         $nonce = filter_input( INPUT_GET, 'tahefobu_nonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-         // Security: Require valid nonce + current_user_can for preview access. Prevents bypass or unauthorized rendering.
-        if ( ! $pid || ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) return;
-        if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) return;
-        // Valid preview → do not mark for render
-        return;
+
+        // If the preview is specifically for one of our CPTs, require nonce + caps and skip marking for render.
+        if ( $pid && in_array( get_post_type( $pid ), [ 'tahefobu_header', 'tahefobu_footer' ], true ) ) {
+            if ( ! $nonce || ! wp_verify_nonce( $nonce, 'tahefobu_preview_' . $pid ) ) return;
+            if ( ! is_user_logged_in() || ! current_user_can( 'edit_post', $pid ) ) return;
+            // Valid preview of our CPT → do not mark for render
+            return;
+        }
+
+        // For previews of normal pages (editor/preview), continue so our header can be matched/rendered inside editor.
     }
 
     $header_id = tahefobu_get_matching_header_template_id();
@@ -406,7 +423,99 @@ add_action( 'wp_enqueue_scripts', function () {
         display: none !important;
     }';
     wp_add_inline_style( $handle, $css );
+    // If Elementor is active, ensure its frontend assets are enqueued early so header appears correctly without delay.
+    if ( class_exists( '\Elementor\Plugin' ) && did_action( 'elementor/loaded' ) ) {
+        $elementor = \Elementor\Plugin::instance();
+        if ( isset( $elementor->frontend ) ) {
+            // Enqueue Elementor styles and scripts on the normal enqueue stage to avoid late-loading via footer.
+            $elementor->frontend->enqueue_styles();
+            $elementor->frontend->enqueue_scripts();
+        }
+    }
 }, 20 );
+
+// Print critical inline CSS early in <head> so theme header hides before render (prevents FOUC)
+add_action( 'wp_head', function () {
+    if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) {
+        return;
+    }
+
+    echo "<style>\n" .
+        "body.turbo-hide-theme-header .elementor-location-header{display:block!important;}\n" .
+        "body.turbo-hide-theme-header header,\n" .
+        "body.turbo-hide-theme-header .site-header,\n" .
+        "body.turbo-hide-theme-header .main-header,\n" .
+        "body.turbo-hide-theme-header #masthead,\n" .
+        "body.turbo-hide-theme-header .ast-site-header,\n" .
+        "body.turbo-hide-theme-header .storefront-header,\n" .
+        "body.turbo-hide-theme-header .generatepress-header,\n" .
+        "body.turbo-hide-theme-header .neve-header,\n" .
+        "body.turbo-hide-theme-header .hello-elementor-header{display:none!important;}\n" .
+    "</style>\n";
+}, 1 );
+
+/**
+ * Return header markup (used for JS fallback insertion). Does not echo.
+ * @param bool $fallback True to generate a fallback container id
+ * @return string HTML or empty string
+ */
+function tahefobu_get_header_markup( $fallback = false ) {
+    if ( is_admin() || wp_doing_ajax() ) return '';
+    if ( ! function_exists( 'tahefobu_get_matching_header_template_id' ) ) return '';
+
+    $header_template_id = tahefobu_get_matching_header_template_id();
+    if ( ! $header_template_id || ! class_exists( '\Elementor\Plugin' ) || get_post_type( $header_template_id ) !== 'tahefobu_header' ) {
+        return '';
+    }
+
+    $content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $header_template_id );
+    if ( empty( $content ) ) return '';
+
+    $classes = [ 'turbo-header-template' ];
+    $is_sticky     = get_post_meta( $header_template_id, '_tahefobu_is_sticky', true );
+    $has_animation = get_post_meta( $header_template_id, '_tahefobu_has_animation', true );
+    if ( ! empty( $is_sticky ) )     $classes[] = 'ta-sticky-header';
+    if ( ! empty( $has_animation ) ) $classes[] = 'ta-header-scroll-animation';
+
+    // Use the canonical id for both fallback and real header; mark fallback with a flag class
+    $id = 'tahefobu-header';
+    if ( $fallback ) {
+        $classes[] = 'tahefobu-fallback';
+        $classes[] = 'tahefobu-ready';
+    }
+
+    $sticky_attr = ! empty( $is_sticky ) ? '1' : '0';
+    $anim_attr   = ! empty( $has_animation ) ? '1' : '0';
+
+    $html  = '<div id="' . esc_attr( $id ) . '" class="' . esc_attr( implode( ' ', $classes ) ) . '" data-sticky="' . esc_attr( $sticky_attr ) . '" data-animation="' . esc_attr( $anim_attr ) . '">';
+    $html .= $content;
+    $html .= '</div>';
+
+    return $html;
+}
+
+// Early JS fallback: insert header HTML as soon as possible if theme doesn't render it early.
+add_action( 'wp_head', function () {
+    if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) return;
+
+    $html = tahefobu_get_header_markup( true );
+    if ( empty( $html ) ) return;
+
+    // Safely JSON-encode the HTML for JS (inlined below)
+
+    // Insert fallback header as early as possible. It uses the canonical id so the real renderer
+    // can replace it later without producing duplicates. Use `wp_add_inline_script()` to avoid
+    // direct echo of unescaped content and satisfy security linting.
+    $inline = '(function(){var headerHTML=' . wp_json_encode( $html ) . ';function insert(){var b=document.body;if(!b){setTimeout(insert,10);return;}var wrapper=document.createElement("div");wrapper.innerHTML=headerHTML;var node=wrapper.firstElementChild;if(node){b.insertBefore(node,b.firstChild);} }insert();})();';
+
+    if ( ! wp_script_is( 'tahefobu-inline-fallback', 'registered' ) ) {
+        wp_register_script( 'tahefobu-inline-fallback', false, [], TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION, false );
+    }
+    if ( ! wp_script_is( 'tahefobu-inline-fallback', 'enqueued' ) ) {
+        wp_enqueue_script( 'tahefobu-inline-fallback' );
+    }
+    wp_add_inline_script( 'tahefobu-inline-fallback', $inline );
+}, 2 );
 
 /**
  * ---------------- Columns/UI for "Edit Conditions"
@@ -438,7 +547,7 @@ add_action('admin_footer-edit.php', function () {
 
             <div class="modal-display-conditions-field-style">
                 <input type="hidden" id="tahefobu_conditions_post_id" value="">
-                <label><strong><?php esc_html_e('Include Pages:','header-footer-builder-for-elementor'); ?></strong></label>
+                <label><?php esc_html_e('Include Pages:','header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to show the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label>
                 <select id="tahefobu_edit_include_pages" multiple style="width:100%; min-height:100px;">
                     <?php foreach ($pages as $page): ?>
                         <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
@@ -460,7 +569,7 @@ add_action('admin_footer-edit.php', function () {
             </div>
 
             <div class="modal-display-conditions-field-style">
-                <label><strong><?php esc_html_e('Exclude Pages:','header-footer-builder-for-elementor'); ?></strong></label>
+                <label><?php esc_html_e('Exclude Pages:','header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to hide the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label>
                 <select id="tahefobu_edit_exclude_pages" multiple style="width:100%; min-height:100px;">
                     <?php foreach ($pages as $page): ?>
                         <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
