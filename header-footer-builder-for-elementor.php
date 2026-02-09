@@ -3,15 +3,15 @@
  * Plugin Name: Header Footer Builder for Elementor
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
- * Version: 1.0.9
+ * Version: 1.1.0
  * Requires Plugins: elementor
  * Author: turbo addons 
  * Author URI: https://wp-turbo.com/
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: header-footer-builder-for-elementor
- * Elementor tested up to: 3.34.0
- * Elementor Pro tested up to: 3.34.0   
+ * Elementor tested up to: 3.35.0
+ * Elementor Pro tested up to: 3.35.0   
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -60,28 +60,6 @@ if ( ! function_exists( 'hfbfe_fs' ) ) {
     // Optional: Add WordPress.org compliant opt-in message
     hfbfe_fs()->add_filter('connect_message', 'hfbfe_custom_connect_message', 10, 6);
     hfbfe_fs()->add_filter('connect_message_on_update', 'hfbfe_custom_connect_message_on_update', 10, 6);
-    
-    // function hfbfe_custom_connect_message($message, $user_first_name, $product_title, $user_login, $site_link, $freemius_link) {
-    //     return sprintf(
-    //         __( 'Hey %1$s', 'header-footer-builder-for-elementor' ) . ',<br>' .
-    //         __( 'Never miss an important update! Opt-in to receive security & feature updates, educational content, and occasional deals.', 'header-footer-builder-for-elementor' ) . '<br>' .
-    //         __( 'If you skip this, that\'s okay! %2$s will still work just fine.', 'header-footer-builder-for-elementor' ),
-    //         $user_first_name,
-    //         '<b>' . $product_title . '</b>'
-    //     );
-    // }
-    
-    // function hfbfe_custom_connect_message_on_update($message, $user_first_name, $product_title, $user_login, $site_link, $freemius_link) {
-    //     return sprintf(
-    //         __( 'Hey %1$s', 'header-footer-builder-for-elementor' ) . ',<br>' .
-    //         __( 'Please help us improve %2$s by allowing tracking of usage data.', 'header-footer-builder-for-elementor' ) . '<br>' .
-    //         __( 'This will help us make better decisions about future features.', 'header-footer-builder-for-elementor' ),
-    //         $user_first_name,
-    //         '<b>' . $product_title . '</b>'
-    //     );
-    // }
-    
-    // Signal that SDK was initiated.
     do_action( 'hfbfe_fs_loaded' );
 }
 
@@ -159,7 +137,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     private function define_constants() {
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.0.9' );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.1.0' );
     }
 
     /**
@@ -271,7 +249,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
                 'tahefobu-frontend',
                 false, // no file, just for inline use
                 [],
-                '1.0.9'
+                '1.1.0'
             );
             wp_enqueue_style( 'tahefobu-frontend' );
 
