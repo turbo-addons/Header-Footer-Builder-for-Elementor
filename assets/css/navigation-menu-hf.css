@@ -396,10 +396,24 @@ div[class*="tahefobu-sub-icon-"] .tahefobu-mobile-nav-menu .menu-item-has-childr
 .tahefobu-mobile-toggle-line {
     display: block;
     width: 100%;
+    transition: all 0.3s ease;
 }
 
 .tahefobu-mobile-toggle-line:last-child {
     margin-bottom: 0 !important;
+}
+
+/* Transform hamburger to cross icon when menu is open */
+.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(2) {
+    opacity: 0;
+}
+
+.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
 }
 
 .tahefobu-mobile-toggle-text {
@@ -414,27 +428,51 @@ div[class*="tahefobu-sub-icon-"] .tahefobu-mobile-nav-menu .menu-item-has-childr
 .tahefobu-mobile-toggle-v2 .tahefobu-mobile-toggle-line:nth-child(2) {
     width: 78%;
     margin-left: 24%;
+    transition: all 0.3s ease;
 }
 
 .tahefobu-mobile-toggle-v2 .tahefobu-mobile-toggle-line:nth-child(3) {
     width: 45%;
     margin-left: 57%;
+    transition: all 0.3s ease;
+}
+
+.tahefobu-mobile-toggle-v2.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(2),
+.tahefobu-mobile-toggle-v2.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(3) {
+    width: 100%;
+    margin-left: 0;
 }
 
 .tahefobu-mobile-toggle-v3 .tahefobu-mobile-toggle-line:nth-child(2) {
     width: 75%;
     margin-left: 15%;
+    transition: all 0.3s ease;
+}
+
+.tahefobu-mobile-toggle-v3.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(2) {
+    width: 100%;
+    margin-left: 0;
 }
 
 .tahefobu-mobile-toggle-v4 .tahefobu-mobile-toggle-line:nth-child(1),
 .tahefobu-mobile-toggle-v4 .tahefobu-mobile-toggle-line:nth-child(3) {
     width: 75%;
     margin-left: 25%;
+    transition: all 0.3s ease;
 }
 
 .tahefobu-mobile-toggle-v4 .tahefobu-mobile-toggle-line:nth-child(2) {
     width: 75%;
     margin-right: 25%;
+    transition: all 0.3s ease;
+}
+
+.tahefobu-mobile-toggle-v4.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(1),
+.tahefobu-mobile-toggle-v4.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(2),
+.tahefobu-mobile-toggle-v4.tahefobu-mobile-toggle-open .tahefobu-mobile-toggle-line:nth-child(3) {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .tahefobu-mobile-toggle-v5 .tahefobu-mobile-toggle-line:nth-child(1) {
