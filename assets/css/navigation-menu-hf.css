@@ -268,13 +268,27 @@ div[class*="tahefobu-main-menu-align-"] .tahefobu-nav-menu-vertical .tahefobu-na
     display: none;
 }
 
+.tahefobu-mobile-nav-menu-container {
+    position: relative;
+    z-index: 99999;
+}
+
 .tahefobu-mobile-nav-menu:not(.tahefobu-mobile-mega-menu) {
     position: absolute;
-    z-index: 9999;
+    z-index: 99999;
+    background: inherit;
 }
 
 .tahefobu-mobile-menu-full-width .tahefobu-mobile-mega-menu-wrap {
     width: 100vw;
+}
+
+.tahefobu-mobile-nav-menu {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tahefobu-mobile-nav-menu:not(.tahefobu-mobile-mega-menu) {
+    min-width: 200px;
 }
 
 .tahefobu-mobile-menu-drdown-align-left .tahefobu-mobile-nav-menu:not(.tahefobu-mobile-mega-menu),

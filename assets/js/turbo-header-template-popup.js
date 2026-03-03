@@ -94,6 +94,9 @@ jQuery(document).ready(function ($) {
         const postId = $(this).data('post-id');
         $('#tahefobu_conditions_post_id').val(postId);
         
+        // Show modal immediately for better UX
+        $('#tahefobu-conditions-modal').fadeIn();
+        
         // Load existing conditions
         $.post(ajaxurl, {
             action: 'tahefobu_get_header_conditions',
@@ -103,11 +106,23 @@ jQuery(document).ready(function ($) {
             if (response.success) {
                 const data = response.data;
                 
-                // Set include pages
-                $('#tahefobu_edit_include_pages').val(data.include).trigger('change');
+                // Populate include pages with existing selections
+                if (data.include_pages && data.include_pages.length > 0) {
+                    data.include_pages.forEach(function(page) {
+                        const option = new Option(page.text, page.id, true, true);
+                        $('#tahefobu_edit_include_pages').append(option);
+                    });
+                }
+                $('#tahefobu_edit_include_pages').trigger('change');
                 
-                // Set exclude pages
-                $('#tahefobu_edit_exclude_pages').val(data.exclude).trigger('change');
+                // Populate exclude pages with existing selections
+                if (data.exclude_pages && data.exclude_pages.length > 0) {
+                    data.exclude_pages.forEach(function(page) {
+                        const option = new Option(page.text, page.id, true, true);
+                        $('#tahefobu_edit_exclude_pages').append(option);
+                    });
+                }
+                $('#tahefobu_edit_exclude_pages').trigger('change');
                 
                 // Set display targets
                 $('#tahefobu_edit_display_targets').val(data.display_targets).trigger('change');
@@ -115,15 +130,14 @@ jQuery(document).ready(function ($) {
                 // Set checkboxes
                 $('#tahefobu_edit_is_sticky').prop('checked', data.is_sticky == 1);
                 $('#tahefobu_edit_has_animation').prop('checked', data.has_animation == 1);
-                
-                // Show modal
-                $('#tahefobu-conditions-modal').fadeIn();
             }
         });
     });
 
     // Cancel Edit Conditions
     $('#tahefobu-cancel-condition-edit').on('click', function () {
+        // Clear select2 fields
+        $('#tahefobu_edit_include_pages, #tahefobu_edit_exclude_pages').empty().trigger('change');
         $('#tahefobu-conditions-modal').fadeOut();
     });
 
@@ -147,6 +161,8 @@ jQuery(document).ready(function ($) {
             _ajax_nonce: tahefobu_header_condition_nonce.nonce
         }, function (response) {
             if (response.success) {
+                // Clear select2 fields
+                $('#tahefobu_edit_include_pages, #tahefobu_edit_exclude_pages').empty().trigger('change');
                 $('#tahefobu-conditions-modal').fadeOut();
                 location.reload(); // Refresh to show updated data
             } else {
@@ -155,13 +171,37 @@ jQuery(document).ready(function ($) {
         });
     });
 
-    // Apply Select2 to edit modal selects
+    // Apply Select2 to edit modal selects with AJAX search for better performance
     $('#tahefobu_edit_include_pages, #tahefobu_edit_exclude_pages').select2({
         width: '100%',
         placeholder: 'Select pages',
         allowClear: true,
         closeOnSelect: false,
-        dropdownParent: $('#tahefobu-conditions-modal')
+        dropdownParent: $('#tahefobu-conditions-modal'),
+        ajax: {
+            url: ajaxurl,
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    action: 'tahefobu_search_pages',
+                    search: params.term || '',
+                    page: params.page || 1,
+                    _ajax_nonce: tahefobu_header_condition_nonce.nonce
+                };
+            },
+            processResults: function (data, params) {
+                params.page = params.page || 1;
+                return {
+                    results: data.data.results,
+                    pagination: {
+                        more: data.data.more
+                    }
+                };
+            },
+            cache: true
+        },
+        minimumInputLength: 0
     });
 
 });
