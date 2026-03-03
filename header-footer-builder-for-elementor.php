@@ -71,13 +71,16 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     public function __construct() {
         if ( ! function_exists( 'hfbfe_fs' ) ) {
             // Create a helper function for easy SDK access.
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Freemius SDK function
             function hfbfe_fs() {
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Freemius SDK variable
                 global $hfbfe_fs;
 
                 if ( ! isset( $hfbfe_fs ) ) {
                     // Include Freemius SDK.
                     require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
 
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Freemius SDK variable
                     $hfbfe_fs = fs_dynamic_init( array(
                         'id'                  => '22909',
                         'slug'                => 'header-footer-builder-for-elementor',
@@ -133,6 +136,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             // }
             
             // Signal that SDK was initiated.
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Freemius SDK hook
             do_action( 'hfbfe_fs_loaded' );
         }
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';

@@ -534,6 +534,7 @@ add_action('manage_tahefobu_header_posts_custom_column', function ($column, $pos
         $display_targets = get_post_meta($post_id, '_tahefobu_display_targets', true) ?: [];
         
         // Encode data as JSON for the button
+        // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Not a query parameter, just data storage
         $data = [
             'include' => $include,
             'exclude' => $exclude,
