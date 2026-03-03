@@ -536,7 +536,6 @@ add_action('manage_tahefobu_header_posts_custom_column', function ($column, $pos
 add_action('admin_footer-edit.php', function () {
     $screen = get_current_screen();
     if ($screen->post_type !== 'tahefobu_header') return;
-    $pages = get_pages();
     ?>
     <div id="tahefobu-conditions-modal" class="tahefobu-header-popup-overlay" style="display:none;">
         <div class="tahefobu-header-popup-modal">
@@ -549,9 +548,6 @@ add_action('admin_footer-edit.php', function () {
                 <input type="hidden" id="tahefobu_conditions_post_id" value="">
                 <label><?php esc_html_e('Include Pages:','header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to show the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label>
                 <select id="tahefobu_edit_include_pages" multiple style="width:100%; min-height:100px;">
-                    <?php foreach ($pages as $page): ?>
-                        <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
-                    <?php endforeach; ?>
                 </select>
 
                 <div class="modal-include-exclude-style">
@@ -571,9 +567,6 @@ add_action('admin_footer-edit.php', function () {
             <div class="modal-display-conditions-field-style">
                 <label><?php esc_html_e('Exclude Pages:','header-footer-builder-for-elementor'); ?><span><?php esc_html_e(' Optional – use this to hide the header on specific pages.', 'header-footer-builder-for-elementor'); ?></span></label>
                 <select id="tahefobu_edit_exclude_pages" multiple style="width:100%; min-height:100px;">
-                    <?php foreach ($pages as $page): ?>
-                        <option value="<?php echo esc_attr($page->ID); ?>"><?php echo esc_html($page->post_title); ?></option>
-                    <?php endforeach; ?>
                 </select>
             </div>
 
@@ -612,13 +605,75 @@ add_action('wp_ajax_tahefobu_get_header_conditions', function () {
     $has_animation = (int) get_post_meta($post_id, '_tahefobu_has_animation', true);
     $display_targets = get_post_meta($post_id, '_tahefobu_display_targets', true) ?: [];
 
+    // Get page titles for selected pages
+    $include_pages = [];
+    foreach ($include as $page_id) {
+        $page = get_post($page_id);
+        if ($page) {
+            $include_pages[] = ['id' => $page_id, 'text' => $page->post_title];
+        }
+    }
+    
+    $exclude_pages = [];
+    foreach ($exclude as $page_id) {
+        $page = get_post($page_id);
+        if ($page) {
+            $exclude_pages[] = ['id' => $page_id, 'text' => $page->post_title];
+        }
+    }
+
     wp_send_json_success([
         'include' => $include,
+        'include_pages' => $include_pages,
         // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Intentional: small dataset; excluding specific pages is acceptable here.
         'exclude' => $exclude,
+        'exclude_pages' => $exclude_pages,
         'is_sticky' => $is_sticky,
         'has_animation' => $has_animation,
         'display_targets' => $display_targets,
+    ]);
+});
+
+/**
+ * AJAX: Search pages for Select2 (pagination support)
+ */
+add_action('wp_ajax_tahefobu_search_pages', function () {
+    check_ajax_referer('tahefobu_save_conditions_nonce', '_ajax_nonce');
+    
+    if (!current_user_can('edit_posts')) {
+        wp_send_json_error(['message' => 'Permission denied']);
+    }
+
+    $search = isset($_POST['search']) ? sanitize_text_field(wp_unslash($_POST['search'])) : '';
+    $page = isset($_POST['page']) ? intval($_POST['page']) : 1;
+    $per_page = 30;
+
+    $args = [
+        'post_type' => 'page',
+        'post_status' => 'publish',
+        'posts_per_page' => $per_page,
+        'paged' => $page,
+        'orderby' => 'title',
+        'order' => 'ASC',
+    ];
+
+    if (!empty($search)) {
+        $args['s'] = $search;
+    }
+
+    $query = new WP_Query($args);
+    $results = [];
+
+    foreach ($query->posts as $post) {
+        $results[] = [
+            'id' => $post->ID,
+            'text' => $post->post_title,
+        ];
+    }
+
+    wp_send_json_success([
+        'results' => $results,
+        'more' => $page < $query->max_num_pages,
     ]);
 });
 
