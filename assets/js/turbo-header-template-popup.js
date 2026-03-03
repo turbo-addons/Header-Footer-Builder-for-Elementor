@@ -92,63 +92,47 @@ jQuery(document).ready(function ($) {
     // Edit Conditions Button Click
     $(document).on('click', '.tahefobu-edit-conditions-button', function () {
         const postId = $(this).data('post-id');
+        const conditions = $(this).data('conditions');
+        
         $('#tahefobu_conditions_post_id').val(postId);
         
-        // Show modal immediately for better UX
-        $('#tahefobu-conditions-modal').fadeIn();
+        // Set values from cached data
+        if (conditions) {
+            // Set include pages
+            $('#tahefobu_edit_include_pages').val(conditions.include || []).trigger('change');
+            
+            // Set exclude pages
+            $('#tahefobu_edit_exclude_pages').val(conditions.exclude || []).trigger('change');
+            
+            // Set display targets
+            $('#tahefobu_edit_display_targets').val(conditions.display_targets || []).trigger('change');
+            
+            // Set checkboxes
+            $('#tahefobu_edit_is_sticky').prop('checked', conditions.is_sticky == 1);
+            $('#tahefobu_edit_has_animation').prop('checked', conditions.has_animation == 1);
+        }
         
-        // Load existing conditions
-        $.post(ajaxurl, {
-            action: 'tahefobu_get_header_conditions',
-            post_id: postId,
-            _ajax_nonce: tahefobu_header_condition_nonce.nonce
-        }, function (response) {
-            if (response.success) {
-                const data = response.data;
-                
-                // Populate include pages with existing selections
-                if (data.include_pages && data.include_pages.length > 0) {
-                    data.include_pages.forEach(function(page) {
-                        const option = new Option(page.text, page.id, true, true);
-                        $('#tahefobu_edit_include_pages').append(option);
-                    });
-                }
-                $('#tahefobu_edit_include_pages').trigger('change');
-                
-                // Populate exclude pages with existing selections
-                if (data.exclude_pages && data.exclude_pages.length > 0) {
-                    data.exclude_pages.forEach(function(page) {
-                        const option = new Option(page.text, page.id, true, true);
-                        $('#tahefobu_edit_exclude_pages').append(option);
-                    });
-                }
-                $('#tahefobu_edit_exclude_pages').trigger('change');
-                
-                // Set display targets
-                $('#tahefobu_edit_display_targets').val(data.display_targets).trigger('change');
-                
-                // Set checkboxes
-                $('#tahefobu_edit_is_sticky').prop('checked', data.is_sticky == 1);
-                $('#tahefobu_edit_has_animation').prop('checked', data.has_animation == 1);
-            }
-        });
+        // Show modal immediately with data already loaded
+        $('#tahefobu-conditions-modal').fadeIn();
     });
 
     // Cancel Edit Conditions
     $('#tahefobu-cancel-condition-edit').on('click', function () {
-        // Clear select2 fields
-        $('#tahefobu_edit_include_pages, #tahefobu_edit_exclude_pages').empty().trigger('change');
         $('#tahefobu-conditions-modal').fadeOut();
     });
 
     // Save Edit Conditions
     $('#tahefobu-save-condition-edit').on('click', function () {
+        const $button = $(this);
         const postId = $('#tahefobu_conditions_post_id').val();
         const includePages = $('#tahefobu_edit_include_pages').val() || [];
         const excludePages = $('#tahefobu_edit_exclude_pages').val() || [];
         const isSticky = $('#tahefobu_edit_is_sticky').is(':checked') ? 1 : 0;
         const hasAnimation = $('#tahefobu_edit_has_animation').is(':checked') ? 1 : 0;
         const displayTargets = $('#tahefobu_edit_display_targets').val() || [];
+
+        // Disable button and show loading state
+        $button.prop('disabled', true).text('Saving...');
 
         $.post(ajaxurl, {
             action: 'tahefobu_save_header_conditions',
@@ -161,47 +145,47 @@ jQuery(document).ready(function ($) {
             _ajax_nonce: tahefobu_header_condition_nonce.nonce
         }, function (response) {
             if (response.success) {
-                // Clear select2 fields
-                $('#tahefobu_edit_include_pages, #tahefobu_edit_exclude_pages').empty().trigger('change');
-                $('#tahefobu-conditions-modal').fadeOut();
-                location.reload(); // Refresh to show updated data
+                // Update the button's data attribute with new values
+                const $editButton = $('.tahefobu-edit-conditions-button[data-post-id="' + postId + '"]');
+                const newData = {
+                    include: includePages.map(Number), // Convert to numbers
+                    exclude: excludePages.map(Number), // Convert to numbers
+                    is_sticky: isSticky,
+                    has_animation: hasAnimation,
+                    display_targets: displayTargets
+                };
+                
+                // Update using jQuery data() method which updates the internal cache
+                $editButton.data('conditions', newData);
+                
+                // Also update the attribute for persistence
+                $editButton.attr('data-conditions', JSON.stringify(newData));
+                
+                // Show success feedback
+                $button.text('✓ Saved').addClass('button-primary');
+                
+                // Close modal after short delay
+                setTimeout(function() {
+                    $('#tahefobu-conditions-modal').fadeOut();
+                    $button.prop('disabled', false).text('Update').removeClass('button-primary');
+                }, 800);
             } else {
                 alert('Error saving conditions');
+                $button.prop('disabled', false).text('Update');
             }
+        }).fail(function() {
+            alert('Error saving conditions');
+            $button.prop('disabled', false).text('Update');
         });
     });
 
-    // Apply Select2 to edit modal selects with AJAX search for better performance
+    // Apply Select2 to edit modal selects
     $('#tahefobu_edit_include_pages, #tahefobu_edit_exclude_pages').select2({
         width: '100%',
         placeholder: 'Select pages',
         allowClear: true,
         closeOnSelect: false,
-        dropdownParent: $('#tahefobu-conditions-modal'),
-        ajax: {
-            url: ajaxurl,
-            dataType: 'json',
-            delay: 250,
-            data: function (params) {
-                return {
-                    action: 'tahefobu_search_pages',
-                    search: params.term || '',
-                    page: params.page || 1,
-                    _ajax_nonce: tahefobu_header_condition_nonce.nonce
-                };
-            },
-            processResults: function (data, params) {
-                params.page = params.page || 1;
-                return {
-                    results: data.data.results,
-                    pagination: {
-                        more: data.data.more
-                    }
-                };
-            },
-            cache: true
-        },
-        minimumInputLength: 0
+        dropdownParent: $('#tahefobu-conditions-modal')
     });
 
 });
