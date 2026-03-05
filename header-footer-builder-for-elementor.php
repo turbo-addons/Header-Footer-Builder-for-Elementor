@@ -10,8 +10,8 @@
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: header-footer-builder-for-elementor
- * Elementor tested up to: 3.35.0
- * Elementor Pro tested up to: 3.35.0   
+ * Elementor tested up to: 3.35.6
+ * Elementor Pro tested up to: 3.35.6  
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
