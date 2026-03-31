@@ -37,6 +37,7 @@ jQuery(document).ready(function ($) {
 
     // 3. Create template via AJAX
     $('#tahefobu-create-template').on('click', function () {
+    const $button = $(this);
     const title = $('#tahefobu-header-template-title').val().trim();
     const includePages = $('#tahefobu_include_pages').val() || [];
     const excludePages = $('#tahefobu_exclude_pages').val() || [];
@@ -49,6 +50,9 @@ jQuery(document).ready(function ($) {
         return;
     }
 
+    // Disable button and show loading state
+    $button.prop('disabled', true).text('Creating...');
+
     $.post(ajaxurl, {
         action: 'tahefobu_create_header_template',
         title: title,
@@ -60,10 +64,18 @@ jQuery(document).ready(function ($) {
         _ajax_nonce: tahefobu_header_condition_nonce.nonce
     }, function (response) {
         if (response.success && response.data.edit_link) {
-            window.location.href = response.data.edit_link;
+            // Show success state briefly before redirect
+            $button.text('✓ Created').addClass('button-primary');
+            setTimeout(function() {
+                window.location.href = response.data.edit_link;
+            }, 500);
         } else {
             alert(response.data.message || 'Something went wrong.');
+            $button.prop('disabled', false).text('Create');
         }
+    }).fail(function() {
+        alert('Error creating template. Please try again.');
+        $button.prop('disabled', false).text('Create');
     });
 });
 
