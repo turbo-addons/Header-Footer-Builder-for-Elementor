@@ -20,39 +20,26 @@ jQuery(function ($) {
   sticky = String(sticky === undefined ? $wrap.hasClass('ta-sticky-header') : sticky) === '1';
   anim   = String(anim   === undefined ? $wrap.hasClass('ta-header-scroll-animation') : anim) === '1';
 
-  // Admin-bar offset
+  // WordPress pushes body down by the admin bar height via margin-top on <body>.
+  // For sticky/animated headers we set top = adminBarH so the header sticks
+  // just below the admin bar — no negative margins needed (those cause content overlap).
+  // For plain static headers the body margin-top already handles the spacing correctly.
   var adminBarH = $('#wpadminbar').length ? $('#wpadminbar').outerHeight() : 0;
   $wrap.css('--ta-sticky-top', adminBarH + 'px');
 
-  // When the admin bar is present and the header is neither sticky nor animated
-  // (plain static header), compensate for the body margin-top gap.
-  if (adminBarH > 0 && !sticky && !anim) {
-    $wrap.css('margin-top', '-' + adminBarH + 'px');
-  }
-
   // ── Animation-only mode ──────────────────────────────────────────────────
-  // When only scroll animation is enabled (no sticky), the header still needs
-  // position:sticky so that transform-based hide/show works without leaving a
-  // blank gap in the layout. Force it here via inline style so it takes effect
-  // regardless of which CSS classes are present.
-  // Also apply a negative margin-top equal to the admin bar height so the
-  // header sits flush against the admin bar (same gap fix as static headers).
+  // Needs position:sticky so transform hide/show works without leaving a gap.
+  // top = adminBarH keeps it flush under the admin bar when sticky.
   if (anim && !sticky) {
     $wrap.css({
       position: 'sticky',
-      top: adminBarH + 'px',
-      'margin-top': adminBarH > 0 ? '-' + adminBarH + 'px' : ''
+      top: adminBarH + 'px'
     });
   }
 
-  // ── Sticky-only mode ─────────────────────────────────────────────────────
-  // Same gap fix for sticky-only (no animation). The fixed fallback
-  // (ta-sticky-active) uses top:var(--ta-sticky-top) which already accounts
-  // for the admin bar, but before it goes fixed the header also needs the
-  // negative margin so it starts flush.
-  if (sticky && !anim && adminBarH > 0) {
-    $wrap.css('margin-top', '-' + adminBarH + 'px');
-  }
+  // ── Sticky-only or Sticky+Animation mode ─────────────────────────────────
+  // CSS already sets top: var(--ta-sticky-top) which we set above.
+  // The fixed fallback (ta-sticky-active) also uses that var.
 
   var $spacer = null, headerTop = 0, headerH = 0;
 
@@ -64,7 +51,6 @@ jQuery(function ($) {
   function onScrollSticky() {
     var sc = window.pageYOffset || document.documentElement.scrollTop;
 
-    // Fixed fallback when scrolled past the original top
     if (sc > headerTop) {
       if (!$wrap.hasClass('ta-sticky-active')) {
         headerH = $wrap.outerHeight();
@@ -92,8 +78,7 @@ jQuery(function ($) {
   // ── Scroll animation ─────────────────────────────────────────────────────
   if (anim) {
     var lastY = window.pageYOffset || document.documentElement.scrollTop;
-    var hideThreshold  = 80;   // px scrolled down before hiding
-    var showThreshold  = 10;   // px scrolled up before showing again
+    var hideThreshold = 80; // px scrolled down before hiding
 
     // Start fully visible
     $wrap.removeClass('ta-scroll-down ta-header-hide ta-header-hidden')

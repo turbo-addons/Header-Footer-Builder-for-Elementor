@@ -46,19 +46,10 @@
 
 
 /* ===== Admin bar gap fix ===== */
-/* When logged in, WordPress adds margin-top to <html> and <body>.
-   Pull the header back up so there's no gap between the admin bar and our header.
-   Applies to all header modes — JS also applies this dynamically for accuracy. */
-.admin-bar #tahefobu-header,
-.admin-bar .turbo-header-template {
-  margin-top: -32px; /* desktop admin bar height */
-}
-@media screen and (max-width: 782px) {
-  .admin-bar #tahefobu-header,
-  .admin-bar .turbo-header-template {
-    margin-top: -46px; /* mobile admin bar height */
-  }
-}
+/* WordPress adds margin-top to <body> when the admin bar is visible.
+   For sticky/animated headers, the JS sets top = adminBarH so they stick
+   flush under the admin bar — no negative margins needed here.
+   The body margin-top naturally pushes static headers down correctly too. */
 
 /* ===== Sticky + Animation hardening (desktop-safe) ===== */
 
