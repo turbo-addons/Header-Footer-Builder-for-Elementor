@@ -2,9 +2,9 @@
 Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
 Tags: create custom header and footer in elementor, header footer builder, elementor header, elementor footer, elementor templates  
 Requires at least: 3.0  
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -170,6 +170,12 @@ Set up smart display rules for your headers and footers:
 
 == Changelog ==
 
+== 1.1.6 ==
+
+ - Improved: Improved header Flickering & load issues.
+ - Update  : Updated the menu widgets for more customization.
+
+
 == 1.1.5 ==
 
 - Enhanced: Improved theme compatibility with Astra, OceanWP, and other popular themes
@@ -184,7 +190,7 @@ Set up smart display rules for your headers and footers:
 
 == 1.1.4 ==
 - Update the loading time
-- Performance Improved
+- Ferformance Improved
 
 == 1.1.3 ==
 - Enhanced: Added "Select All" checkbox functionality for Include Pages and Exclude Pages in header creation modal
