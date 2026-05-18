@@ -74,10 +74,10 @@ add_action( 'template_redirect', function () {
         $targets = get_post_meta( $footer->ID, '_tahefobu_display_targets', true );
 
         $footer_data[] = [
-            'id'      => $footer->ID,
-            'include' => is_array( $include ) ? array_map( 'absint', $include ) : [],
-            'exclude' => is_array( $exclude ) ? array_map( 'absint', $exclude ) : [],
-            'targets' => is_array( $targets ) ? array_map( 'sanitize_key', $targets ) : [],
+            'id'           => $footer->ID,
+            'include'      => is_array( $include ) ? array_map( 'absint', $include ) : [],
+            'skipped_ids'  => is_array( $exclude ) ? array_map( 'absint', $exclude ) : [],
+            'targets'      => is_array( $targets ) ? array_map( 'sanitize_key', $targets ) : [],
         ];
     }
 
@@ -94,8 +94,8 @@ add_action( 'template_redirect', function () {
      * "Entire Site", regardless of post order in the database.
      */
     foreach ( $footer_data as $data ) {
-        // Skip if current page is explicitly excluded.
-        if ( in_array( $current_page_id, $data['exclude'], true ) ) {
+        // Skip if current page is explicitly in the skipped list.
+        if ( in_array( $current_page_id, $data['skipped_ids'], true ) ) {
             continue;
         }
 
