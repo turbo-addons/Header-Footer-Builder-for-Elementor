@@ -1,10 +1,10 @@
 === Header Footer Builder for Elementor ===  
 Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
 Tags: create custom header and footer in elementor, header footer builder, elementor header, elementor footer, elementor templates  
-Requires at least: 3.0  
+Requires at least: 4.7.0  
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
