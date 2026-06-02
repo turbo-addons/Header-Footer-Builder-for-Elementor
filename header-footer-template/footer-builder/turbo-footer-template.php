@@ -327,6 +327,7 @@ function tahefobu_get_matching_footer_template_id() {
                 'include' => isset( $all_meta['_tahefobu_include_pages'][0] )
                     ? array_map( 'intval', (array) maybe_unserialize( $all_meta['_tahefobu_include_pages'][0] ) )
                     : [],
+                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- 'exclude' is a local array key, not a WP_Query parameter
                 'exclude' => isset( $all_meta['_tahefobu_exclude_pages'][0] )
                     ? array_map( 'intval', (array) maybe_unserialize( $all_meta['_tahefobu_exclude_pages'][0] ) )
                     : [],

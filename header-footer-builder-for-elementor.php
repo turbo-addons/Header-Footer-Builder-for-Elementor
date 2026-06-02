@@ -457,6 +457,7 @@ add_action( 'admin_init', function () {
     delete_transient( 'tahefobu_activation_redirect' );
 
     // Don't redirect during bulk activation
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET param check, no data written
     if ( isset( $_GET['activate-multi'] ) ) {
         return;
     }
@@ -474,12 +475,14 @@ add_action( 'admin_init', function () {
         return;
     }
 
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET param, used only for navigation redirect
     $screen_id = isset( $_GET['post_type'] ) ? sanitize_key( $_GET['post_type'] ) : '';
     $base      = isset( $_SERVER['SCRIPT_NAME'] ) ? basename( sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_NAME'] ) ) ) : '';
 
     // Only intercept the list table pages (edit.php), not post.php (Elementor editor)
     if ( $base === 'edit.php'
         && in_array( $screen_id, [ 'tahefobu_header', 'tahefobu_footer' ], true )
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET param check, no data written
         && ! isset( $_GET['page'] )
     ) {
         wp_safe_redirect( admin_url( 'admin.php?page=tahefobu_templates' ) );
