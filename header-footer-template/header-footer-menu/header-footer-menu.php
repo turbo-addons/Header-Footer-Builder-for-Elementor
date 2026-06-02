@@ -75,6 +75,8 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             'creating'       => __( 'Creating…', 'header-footer-builder-for-elementor' ),
             'deleting'       => __( 'Deleting…', 'header-footer-builder-for-elementor' ),
             'error'          => __( 'Something went wrong. Please try again.', 'header-footer-builder-for-elementor' ),
+            'select_all'     => __( 'Select All', 'header-footer-builder-for-elementor' ),
+            'deselect_all'   => __( 'Deselect All', 'header-footer-builder-for-elementor' ),
         ],
     ] );
 } );
@@ -712,10 +714,16 @@ function tahefobu_render_create_modal() {
                     <?php endif; ?>
                 </select>
 
-                <label class="thfb-field-label" style="margin-top:16px;"><?php esc_html_e( 'Include Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                <div class="thfb-field-label-row" style="margin-top:16px;">
+                    <label class="thfb-field-label"><?php esc_html_e( 'Include Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                    <button type="button" class="thfb-select-all-btn" data-target="thfb-create-include" data-deselect="0"><?php esc_html_e( 'Select All', 'header-footer-builder-for-elementor' ); ?></button>
+                </div>
                 <select id="thfb-create-include" multiple class="thfb-select thfb-pages-select"></select>
 
-                <label class="thfb-field-label" style="margin-top:16px;"><?php esc_html_e( 'Exclude Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                <div class="thfb-field-label-row" style="margin-top:16px;">
+                    <label class="thfb-field-label"><?php esc_html_e( 'Exclude Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                    <button type="button" class="thfb-select-all-btn" data-target="thfb-create-exclude" data-deselect="0"><?php esc_html_e( 'Select All', 'header-footer-builder-for-elementor' ); ?></button>
+                </div>
                 <select id="thfb-create-exclude" multiple class="thfb-select thfb-pages-select"></select>
 
                 <div id="thfb-create-header-opts" class="thfb-header-opts">
@@ -775,10 +783,16 @@ function tahefobu_render_conditions_modal() {
                     <?php endif; ?>
                 </select>
 
-                <label class="thfb-field-label" style="margin-top:16px;"><?php esc_html_e( 'Include Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                <div class="thfb-field-label-row" style="margin-top:16px;">
+                    <label class="thfb-field-label"><?php esc_html_e( 'Include Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                    <button type="button" class="thfb-select-all-btn" data-target="thfb-cond-include" data-deselect="0"><?php esc_html_e( 'Select All', 'header-footer-builder-for-elementor' ); ?></button>
+                </div>
                 <select id="thfb-cond-include" multiple class="thfb-select thfb-pages-select"></select>
 
-                <label class="thfb-field-label" style="margin-top:16px;"><?php esc_html_e( 'Exclude Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                <div class="thfb-field-label-row" style="margin-top:16px;">
+                    <label class="thfb-field-label"><?php esc_html_e( 'Exclude Specific Pages', 'header-footer-builder-for-elementor' ); ?> <span class="thfb-optional"><?php esc_html_e( '(optional)', 'header-footer-builder-for-elementor' ); ?></span></label>
+                    <button type="button" class="thfb-select-all-btn" data-target="thfb-cond-exclude" data-deselect="0"><?php esc_html_e( 'Select All', 'header-footer-builder-for-elementor' ); ?></button>
+                </div>
                 <select id="thfb-cond-exclude" multiple class="thfb-select thfb-pages-select"></select>
 
                 <div id="thfb-cond-header-opts" class="thfb-header-opts">

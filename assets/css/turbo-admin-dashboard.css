@@ -458,3 +458,49 @@
     font-weight: 600;
     text-decoration: underline;
 }
+
+/* ── Field label row (label + Select All button side by side) ── */
+.thfb-field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.thfb-field-label-row .thfb-field-label {
+    margin: 0;
+}
+
+/* ── Select All button ───────────────────────────────────────── */
+.thfb-select-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--thfb-primary-light, #eef0ff);
+    background: var(--thfb-primary-light, #eef0ff);
+    color: var(--thfb-primary, #2e3195);
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all .13s ease;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+.thfb-select-all-btn:hover {
+    background: var(--thfb-primary, #2e3195);
+    color: #fff;
+    border-color: var(--thfb-primary, #2e3195);
+}
+.thfb-select-all-btn.thfb-select-all-active {
+    background: var(--thfb-warning-bg, #fff8ee);
+    color: var(--thfb-warning, #e67e22);
+    border-color: var(--thfb-warning, #e67e22);
+}
+.thfb-select-all-btn.thfb-select-all-active:hover {
+    background: var(--thfb-warning, #e67e22);
+    color: #fff;
+}

@@ -472,6 +472,36 @@ jQuery( function ( $ ) {
         );
     } );
 
+    // Select All / Deselect All toggle for include/exclude page selects
+    $( document ).on( 'click', '.thfb-select-all-btn', function () {
+        var $btn      = $( this );
+        var targetId  = $btn.data( 'target' );
+        var $select   = $( '#' + targetId );
+        var isAll     = $btn.data( 'deselect' ) === 1;
+
+        if ( isAll ) {
+            // Deselect all
+            $select.val( [] ).trigger( 'change' );
+            $btn.data( 'deselect', 0 ).text( thfbDash.strings.select_all || 'Select All' );
+            $btn.removeClass( 'thfb-select-all-active' );
+        } else {
+            // Select all options
+            var allVals = $select.find( 'option' ).map( function () {
+                return $( this ).val();
+            } ).get();
+            $select.val( allVals ).trigger( 'change' );
+            $btn.data( 'deselect', 1 ).text( thfbDash.strings.deselect_all || 'Deselect All' );
+            $btn.addClass( 'thfb-select-all-active' );
+        }
+    } );
+
+    // Reset Select All button state when modal opens
+    $( document ).on( 'click', '#thfb-create-close, #thfb-create-cancel, #thfb-cond-close, #thfb-cond-cancel' , function () {
+        $( '.thfb-select-all-btn' ).data( 'deselect', 0 )
+            .text( thfbDash.strings.select_all || 'Select All' )
+            .removeClass( 'thfb-select-all-active' );
+    } );
+
     // Submit import
     $( '#thfb-import-submit' ).on( 'click', function () {
         if ( ! selectedFile ) return;
