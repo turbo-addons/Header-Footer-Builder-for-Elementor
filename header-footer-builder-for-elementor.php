@@ -4,6 +4,7 @@
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
  * Version: 1.1.9
+ * Requires at least: 4.7.0
  * Requires Plugins: elementor
  * Author: turbo addons 
  * Author URI: https://wp-turbo.com/
@@ -142,7 +143,6 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         include_once plugin_dir_path(__FILE__) . 'helper/helper.php';
         $this->define_constants();
         add_action( 'wp_enqueue_scripts', [ $this, 'tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
-        add_action( 'init', [ $this, 'tahefobu_header_footer_builder_for_elementor_load_textdomain' ] );
         add_action( 'plugins_loaded', [ $this, 'init' ] );
         add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
        
@@ -190,14 +190,6 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         'all'
     );
 }
-
-    /**
-     * Load Text Domain for Translations
-     * @since 1.0.0
-     */
-    public function tahefobu_header_footer_builder_for_elementor_load_textdomain() {
-        load_plugin_textdomain( 'header-footer-builder-for-elementor', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-    }
 
     /**
      * Initialize the plugin

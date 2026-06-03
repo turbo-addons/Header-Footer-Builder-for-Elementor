@@ -93,7 +93,7 @@ class HFB_Recommend_Turbo_Addons {
                          <!-- Heading -->
                     <p style="margin:0 0 12px 0;">
                         <strong style="color:#ff9a00; font-size:20px; line-height:1.4;">
-                            <?php esc_html_e( 'Thanks for Installing Header Footer Builder!' ); ?>
+                            <?php esc_html_e( 'Thanks for Installing Header Footer Builder!', 'header-footer-builder-for-elementor' ); ?>
                         </strong>
                     </p>
 
