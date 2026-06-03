@@ -112,31 +112,6 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             // Init Freemius - but with WordPress.org restrictions
             hfbfe_fs();
             
-            // Optional: Add WordPress.org compliant opt-in message
-            // hfbfe_fs()->add_filter('connect_message', 'hfbfe_custom_connect_message', 10, 6);
-            // hfbfe_fs()->add_filter('connect_message_on_update', 'hfbfe_custom_connect_message_on_update', 10, 6);
-            
-            // function hfbfe_custom_connect_message($message, $user_first_name, $product_title, $user_login, $site_link, $freemius_link) {
-            //     return sprintf(
-            //         __( 'Hey %1$s', 'header-footer-builder-for-elementor' ) . ',<br>' .
-            //         __( 'Never miss an important update! Opt-in to receive security & feature updates, educational content, and occasional deals.', 'header-footer-builder-for-elementor' ) . '<br>' .
-            //         __( 'If you skip this, that\'s okay! %2$s will still work just fine.', 'header-footer-builder-for-elementor' ),
-            //         $user_first_name,
-            //         '<b>' . $product_title . '</b>'
-            //     );
-            // }
-            
-            // function hfbfe_custom_connect_message_on_update($message, $user_first_name, $product_title, $user_login, $site_link, $freemius_link) {
-            //     return sprintf(
-            //         __( 'Hey %1$s', 'header-footer-builder-for-elementor' ) . ',<br>' .
-            //         __( 'Please help us improve %2$s by allowing tracking of usage data.', 'header-footer-builder-for-elementor' ) . '<br>' .
-            //         __( 'This will help us make better decisions about future features.', 'header-footer-builder-for-elementor' ),
-            //         $user_first_name,
-            //         '<b>' . $product_title . '</b>'
-            //     );
-            // }
-            
-            // Signal that SDK was initiated.
             // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Freemius SDK hook
             do_action( 'hfbfe_fs_loaded' );
         }
