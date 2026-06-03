@@ -93,13 +93,13 @@ class HFB_Recommend_Turbo_Addons {
                          <!-- Heading -->
                     <p style="margin:0 0 12px 0;">
                         <strong style="color:#ff9a00; font-size:20px; line-height:1.4;">
-                            <?php esc_html_e( 'Build Complete Websites in Minutes — Get 150+ Templates (Single + Full Website) at Discount', 'header-footer-builder-for-elementor' ); ?>
+                            <?php esc_html_e( 'Thanks for Installing Header Footer Builder!' ); ?>
                         </strong>
                     </p>
 
                     <p style="margin:0 0 15px 0; font-size:14px; line-height:1.6; color:#444;">
                         <?php esc_html_e(
-                            'You just installed Header Footer Builder. Now take it further. Get Turbo Addons — 150+ premium templates (single pages + ready-made full websites). Import and launch in 1 click. No coding. No stress.🔥 Special discount for you — Limited time only!',
+                            'Add Turbo Addons → 200+ full website templates + library upgrades constantly + weekly fresh designs + 60% off – offer active now',
                             'header-footer-builder-for-elementor'
                         ); ?>
                     </p>
