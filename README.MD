@@ -170,10 +170,13 @@ Set up smart display rules for your headers and footers:
 
 == Changelog ==
 
+== 1.2.0 ==
+ - New Features : Added Plugin Dashboard for make the header and footer more easiar
+ - New Features : Import header and footer template options now avilable.
+
 == 1.1.8 ==
 
- - New Features : Added Plugin Dashboard for make the header more easiar
- - New Features : Import header and footer template options now avilable.
+ - Updated : Update the page conditional logic.
  - Update : Update the minimum version of wordpress is 4.7.0
 
 == 1.1.7 ==
