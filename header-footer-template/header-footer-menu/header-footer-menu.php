@@ -489,17 +489,18 @@ function tahefobu_render_dashboard() {
         <div>
             <img src="<?php echo esc_url( $logo ); ?>" alt="Turbo Logo" class="thfb-hero-logo">
             <div class="thfb-hero-actions">
-            <button class="thfb-btn thfb-btn-white" id="thfb-new-header-btn">
+
+            <!-- <button class="thfb-btn thfb-btn-white" id="thfb-new-header-btn">
                 <span class="dashicons dashicons-plus-alt2"></span>
                 <?php esc_html_e( 'New Header', 'header-footer-builder-for-elementor' ); ?>
             </button>
             <button class="thfb-btn thfb-btn-outline-white" id="thfb-new-footer-btn">
                 <span class="dashicons dashicons-plus-alt2"></span>
                 <?php esc_html_e( 'New Footer', 'header-footer-builder-for-elementor' ); ?>
-            </button>
+            </button> -->
             <button class="thfb-btn thfb-btn-outline-white" id="thfb-import-btn">
                 <span class="dashicons dashicons-upload"></span>
-                <?php esc_html_e( 'Import', 'header-footer-builder-for-elementor' ); ?>
+                <?php esc_html_e( 'Import Header/Footer', 'header-footer-builder-for-elementor' ); ?>
             </button>
           </div>
         </div>
@@ -514,9 +515,9 @@ function tahefobu_render_dashboard() {
     <!-- Header Templates Panel -->
     <div class="thfb-panel">
         <div class="thfb-panel-header">
-            <h2 class="thfb-panel-title"><span class="dashicons dashicons-layout"></span><?php esc_html_e( 'Create Header Templates', 'header-footer-builder-for-elementor' ); ?></h2>
+            <h2 class="thfb-panel-title"><span class="dashicons dashicons-layout"></span><?php esc_html_e( 'Header', 'header-footer-builder-for-elementor' ); ?></h2>
             <button class="thfb-btn thfb-btn-primary thfb-sm" id="thfb-new-header-btn2">
-                <span class="dashicons dashicons-plus-alt2"></span><?php esc_html_e( 'Add New', 'header-footer-builder-for-elementor' ); ?>
+                <span class="dashicons dashicons-plus-alt2"></span><?php esc_html_e( 'Create New Header', 'header-footer-builder-for-elementor' ); ?>
             </button>
         </div>
         <div class="thfb-panel-body thfb-table-wrap" id="thfb-header-table-wrap">
@@ -527,9 +528,9 @@ function tahefobu_render_dashboard() {
     <!-- Footer Templates Panel -->
     <div class="thfb-panel">
         <div class="thfb-panel-header">
-            <h2 class="thfb-panel-title"><span class="dashicons dashicons-align-center"></span><?php esc_html_e( 'Create Footer Templates', 'header-footer-builder-for-elementor' ); ?></h2>
+            <h2 class="thfb-panel-title"><span class="dashicons dashicons-align-center"></span><?php esc_html_e( 'Footer', 'header-footer-builder-for-elementor' ); ?></h2>
             <button class="thfb-btn thfb-btn-success thfb-sm" id="thfb-new-footer-btn2">
-                <span class="dashicons dashicons-plus-alt2"></span><?php esc_html_e( 'Add New', 'header-footer-builder-for-elementor' ); ?>
+                <span class="dashicons dashicons-plus-alt2"></span><?php esc_html_e( 'Create New Footer', 'header-footer-builder-for-elementor' ); ?>
             </button>
         </div>
         <div class="thfb-panel-body thfb-table-wrap" id="thfb-footer-table-wrap">
@@ -542,17 +543,8 @@ function tahefobu_render_dashboard() {
     <!-- ══ SIDEBAR ═══════════════════════════════════════════ -->
     <div class="thfb-right-col">
 
-        <!-- Promo -->
-        <div class="thfb-promo">
-            <h3>🔥 <?php esc_html_e( '200+ Premium Templates', 'header-footer-builder-for-elementor' ); ?></h3>
-            <p><?php esc_html_e( 'Import full website templates in 1 click with Turbo Addons. Special discount available now.', 'header-footer-builder-for-elementor' ); ?></p>
-            <a href="https://turbo-addons.com/templates/" target="_blank" class="thfb-btn-promo">
-                <span class="dashicons dashicons-star-filled"></span>
-                <?php esc_html_e( 'Claim Discount', 'header-footer-builder-for-elementor' ); ?>
-            </a>
-        </div>
 
-        <!-- How it works -->
+    <!-- How it works -->
         <div class="thfb-panel">
             <div class="thfb-panel-header">
                 <h2 class="thfb-panel-title"><span class="dashicons dashicons-lightbulb"></span><?php esc_html_e( 'How It Works', 'header-footer-builder-for-elementor' ); ?></h2>
@@ -563,13 +555,26 @@ function tahefobu_render_dashboard() {
             </div>
             <div class="thfb-panel-body">
                 <ul class="thfb-tip-list">
-                    <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Click "Add New" to create a header or footer template.', 'header-footer-builder-for-elementor' ); ?></li>
-                    <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Design it with Elementor using the Edit button.', 'header-footer-builder-for-elementor' ); ?></li>
+                    <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Click "Create New Header " or "Create New Footer " to create a header or footer template.', 'header-footer-builder-for-elementor' ); ?></li>
+                    <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Give the title name and set the condition.', 'header-footer-builder-for-elementor' ); ?></li>
                     <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Set display conditions — entire site, specific pages, or WooCommerce.', 'header-footer-builder-for-elementor' ); ?></li>
+                    <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Design it with Elementor using the Edit button.', 'header-footer-builder-for-elementor' ); ?></li>  
                     <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Toggle Active/Draft to show or hide without deleting.', 'header-footer-builder-for-elementor' ); ?></li>
                 </ul>
             </div>
         </div>
+
+        <!-- Promo -->
+        <div class="thfb-promo">
+            <h3>🔥 <?php esc_html_e( '200+ Premium Templates', 'header-footer-builder-for-elementor' ); ?></h3>
+            <p><?php esc_html_e( 'Import full website templates in 1 click with Turbo Addons. Special discount available now.', 'header-footer-builder-for-elementor' ); ?></p>
+            <a href="https://turbo-addons.com/templates/" target="_blank" class="thfb-btn-promo">
+                <span class="dashicons dashicons-star-filled"></span>
+                <?php esc_html_e( 'Claim Discount', 'header-footer-builder-for-elementor' ); ?>
+            </a>
+        </div>
+
+        
 
         <!-- Rate -->
         <div class="thfb-panel">
@@ -608,7 +613,7 @@ function tahefobu_render_template_rows( $templates, $tag_labels ) {
         echo '<div class="thfb-empty-state">';
         echo '<div class="thfb-empty-icon"><span class="dashicons dashicons-layout"></span></div>';
         echo '<h3>' . esc_html__( 'No templates yet', 'header-footer-builder-for-elementor' ) . '</h3>';
-        echo '<p>' . esc_html__( 'Click "Add New" above to create your first template.', 'header-footer-builder-for-elementor' ) . '</p>';
+        echo '<p>' . esc_html__( 'Click "Create New Heder/Footer" above to create your first template.', 'header-footer-builder-for-elementor' ) . '</p>';
         echo '</div>';
         return;
     }
@@ -626,14 +631,14 @@ function tahefobu_render_template_rows( $templates, $tag_labels ) {
             ? esc_html__( 'Active', 'header-footer-builder-for-elementor' )
             : esc_html__( 'Draft',  'header-footer-builder-for-elementor' );
         $is_header = ( $t['type'] === 'tahefobu_header' );
-        $icon      = $is_header ? 'dashicons-layout' : 'dashicons-align-center';
+        // $icon      = $is_header ? 'dashicons-layout' : 'dashicons-align-center';
 
         echo '<tr data-id="' . esc_attr( $t['id'] ) . '" data-type="' . esc_attr( $t['type'] ) . '">';
 
         // Name
         echo '<td>';
         echo '<div class="thfb-template-name">';
-        echo '<span class="dashicons ' . esc_attr( $icon ) . '"></span>';
+        // echo '<span class="dashicons ' . esc_attr( $icon ) . '"></span>';
         echo '<div>';
         echo '<strong>' . esc_html( $t['title'] ) . '</strong>';
         if ( $is_header && ! empty( $t['is_sticky'] ) ) {
