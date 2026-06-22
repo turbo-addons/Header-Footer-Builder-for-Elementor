@@ -176,7 +176,6 @@ Set up smart display rules for your headers and footers:
 
 == 1.2.0 ==
  - New Features : Added Plugin Dashboard for make the header and footer more easiar
- - New Features : Import header and footer template options now avilable.
 
 == 1.1.8 ==
 
