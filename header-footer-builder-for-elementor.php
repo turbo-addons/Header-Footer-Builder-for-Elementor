@@ -3,25 +3,15 @@
  * Plugin Name: Header Footer Builder for Elementor
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
-<<<<<<< HEAD
- * Version: 1.2.1
-=======
- * Version: 1.1.9
+ * Version: 1.2.3
  * Requires at least: 4.7.0
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
- * Requires Plugins: elementor
  * Author: turbo addons 
  * Author URI: https://wp-turbo.com/
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Text Domain: header-footer-builder-for-elementor
-<<<<<<< HEAD
  * Elementor tested up to: 4.1.4
  * Elementor Pro tested up to: 4.1.4
-=======
- * Elementor tested up to: 4.1.1
- * Elementor Pro tested up to: 4.1.1
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -120,10 +110,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             // Init Freemius - but with WordPress.org restrictions
             hfbfe_fs();
             
-<<<<<<< HEAD
             // Signal that SDK was initiated.
-=======
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
             // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Freemius SDK hook
             do_action( 'hfbfe_fs_loaded' );
         }
@@ -134,10 +121,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
         // after template matching runs (template_redirect priority 9).
         // The global enqueue hook below only loads assets that are always needed.
         add_action( 'wp_enqueue_scripts', [ $this, 'tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles' ] );
-<<<<<<< HEAD
         // add_action( 'init', [ $this, 'tahefobu_header_footer_builder_for_elementor_load_textdomain' ] );
-=======
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
         add_action( 'plugins_loaded', [ $this, 'init' ] );
         add_action( 'elementor/editor/after_enqueue_styles', [ $this, 'tahefobu_header_footer_builder_for_elementor_editor_icon_enqueue_scripts' ] );
 
@@ -157,11 +141,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     private function define_constants() {
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-<<<<<<< HEAD
-        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.2.1' );
-=======
-        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.1.9' );
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.2.3' );
     }
 
     /**
@@ -210,7 +190,6 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     }
 
     /**
-<<<<<<< HEAD
      * Load Text Domain for Translations
      * @since 1.0.0
      */
@@ -219,8 +198,6 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     // }
 
     /**
-=======
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
      * Initialize the plugin
      * @since 1.0.0
      */
@@ -294,11 +271,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
                 'tahefobu-frontend',
                 false, // no file, just for inline use
                 [],
-<<<<<<< HEAD
                 TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION
-=======
-                '1.1.9'
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
             );
             wp_enqueue_style( 'tahefobu-frontend' );
 
