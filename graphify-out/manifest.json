@@ -1,0 +1,1087 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1783935273.5946355,
+    "ast_hash": "1cfe068865df8f43a39f0cb65bbc9170",
+    "semantic_hash": "1cfe068865df8f43a39f0cb65bbc9170"
+  },
+  "assets/js/navigation-menu-hf.js": {
+    "mtime": 1778487257.8610702,
+    "ast_hash": "3bff8027030cda38f8a146867d465db7",
+    "semantic_hash": "3bff8027030cda38f8a146867d465db7"
+  },
+  "assets/js/turbo-dashboard.js": {
+    "mtime": 1784020130.7725008,
+    "ast_hash": "5cb986767fd73378f226650a1807dd7c",
+    "semantic_hash": "5cb986767fd73378f226650a1807dd7c"
+  },
+  "assets/js/turbo-footer-conditions-popup.js": {
+    "mtime": 1782105833.5592585,
+    "ast_hash": "3ad289ef6d75a1d9672c7022951f093c",
+    "semantic_hash": "3ad289ef6d75a1d9672c7022951f093c"
+  },
+  "assets/js/turbo-footer-template-popup.js": {
+    "mtime": 1765710852.0,
+    "ast_hash": "c55859a03fc1f3900fa8dd4881bf8201",
+    "semantic_hash": "c55859a03fc1f3900fa8dd4881bf8201"
+  },
+  "assets/js/turbo-header-behavior.js": {
+    "mtime": 1778489799.2153592,
+    "ast_hash": "0731adf6a48102d123140c3060ab3e5f",
+    "semantic_hash": "0731adf6a48102d123140c3060ab3e5f"
+  },
+  "assets/js/turbo-header-conditions-popup.js": {
+    "mtime": 1782105833.560244,
+    "ast_hash": "a6eecb6da55d2e1365eab5e6e8a64a8d",
+    "semantic_hash": "a6eecb6da55d2e1365eab5e6e8a64a8d"
+  },
+  "assets/js/turbo-header-template-popup.js": {
+    "mtime": 1778487257.8610702,
+    "ast_hash": "0aa9f353ce8bde6b6fb462bb4f496e07",
+    "semantic_hash": "0aa9f353ce8bde6b6fb462bb4f496e07"
+  },
+  "assets/vendor/select2/select2.min.js": {
+    "mtime": 1759140114.0,
+    "ast_hash": "8ae3105aeff151e7c1fb6b267ffb5bfc",
+    "semantic_hash": "8ae3105aeff151e7c1fb6b267ffb5bfc"
+  },
+  "header-footer-builder-for-elementor.php": {
+    "mtime": 1784017481.7293756,
+    "ast_hash": "81dd121d6a17074e2e570c066de6b65e",
+    "semantic_hash": "81dd121d6a17074e2e570c066de6b65e"
+  },
+  "header-footer-template/footer-builder/turbo-footer-render.php": {
+    "mtime": 1782280746.2331185,
+    "ast_hash": "0ad568ebe5e234bb4b4137283f5a7ce6",
+    "semantic_hash": "0ad568ebe5e234bb4b4137283f5a7ce6"
+  },
+  "header-footer-template/footer-builder/turbo-footer-template.php": {
+    "mtime": 1782280746.2331185,
+    "ast_hash": "5bc6bba5c6abdfd9b15787c3a4874ebb",
+    "semantic_hash": "5bc6bba5c6abdfd9b15787c3a4874ebb"
+  },
+  "header-footer-template/header-builder/dummy-header.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "af64c1841d56e27c3a5cf73ef04614f0",
+    "semantic_hash": "af64c1841d56e27c3a5cf73ef04614f0"
+  },
+  "header-footer-template/header-builder/empty-header.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "eaeae539f9e30405a34c21dcca55ad1b",
+    "semantic_hash": "eaeae539f9e30405a34c21dcca55ad1b"
+  },
+  "header-footer-template/header-builder/turbo-header-render.php": {
+    "mtime": 1782280385.8991232,
+    "ast_hash": "cf1a871d691cc3f9c8b9182da6e4e6e2",
+    "semantic_hash": "cf1a871d691cc3f9c8b9182da6e4e6e2"
+  },
+  "header-footer-template/header-builder/turbo-header-template.php": {
+    "mtime": 1782280385.9011233,
+    "ast_hash": "931c9a36447108a8d2f02c9d6fb509ac",
+    "semantic_hash": "931c9a36447108a8d2f02c9d6fb509ac"
+  },
+  "header-footer-template/header-footer-menu/header-footer-menu.php": {
+    "mtime": 1784020098.9125316,
+    "ast_hash": "5546b43473826f5bb2f5b0d35eebd31f",
+    "semantic_hash": "5546b43473826f5bb2f5b0d35eebd31f"
+  },
+  "helper/helper.php": {
+    "mtime": 1782105833.5682335,
+    "ast_hash": "c5668ebfe9a7339f2dff553f54fb0732",
+    "semantic_hash": "c5668ebfe9a7339f2dff553f54fb0732"
+  },
+  "includes/class-hfb-recommend-turbo-addons.php": {
+    "mtime": 1783841672.5789723,
+    "ast_hash": "be854fb7b254157c5da7f0855568b75e",
+    "semantic_hash": "be854fb7b254157c5da7f0855568b75e"
+  },
+  "templates/single-tahefobu_footer_template.php": {
+    "mtime": 1765710852.0,
+    "ast_hash": "49b8dc6cbbd40de3ce69a9b563ef0813",
+    "semantic_hash": "49b8dc6cbbd40de3ce69a9b563ef0813"
+  },
+  "templates/single-tahefobu_header_template.php": {
+    "mtime": 1765710852.0,
+    "ast_hash": "c354ad5a342f5a14b75c3d606c203d56",
+    "semantic_hash": "c354ad5a342f5a14b75c3d606c203d56"
+  },
+  "vendor/freemius/assets/css/admin/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/assets/css/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/assets/img/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/assets/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/assets/js/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/assets/js/jquery.form.js": {
+    "mtime": 1771235680.0,
+    "ast_hash": "a35a729d405c44710f89383c6c5758f6",
+    "semantic_hash": "a35a729d405c44710f89383c6c5758f6"
+  },
+  "vendor/freemius/assets/js/nojquery.ba-postmessage.js": {
+    "mtime": 1771235680.0,
+    "ast_hash": "bf8d0926b503b199190109c6e1c76235",
+    "semantic_hash": "bf8d0926b503b199190109c6e1c76235"
+  },
+  "vendor/freemius/assets/js/postmessage.js": {
+    "mtime": 1771235680.0,
+    "ast_hash": "50e6c244350c5cef3d8e49c3612337ba",
+    "semantic_hash": "50e6c244350c5cef3d8e49c3612337ba"
+  },
+  "vendor/freemius/assets/js/pricing/freemius-pricing.js": {
+    "mtime": 1771235680.0,
+    "ast_hash": "6612e0b0c0263601f89070fd6fa9574e",
+    "semantic_hash": "6612e0b0c0263601f89070fd6fa9574e"
+  },
+  "vendor/freemius/composer.json": {
+    "mtime": 1771235680.0,
+    "ast_hash": "cbe652c98d6bbb3358024a1393c9c540",
+    "semantic_hash": "cbe652c98d6bbb3358024a1393c9c540"
+  },
+  "vendor/freemius/config.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "f58d1e96f6ba9767c82b8baf86535166",
+    "semantic_hash": "f58d1e96f6ba9767c82b8baf86535166"
+  },
+  "vendor/freemius/includes/class-freemius-abstract.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "129d18aa75383b6d3b4a86f7f35c1bb5",
+    "semantic_hash": "129d18aa75383b6d3b4a86f7f35c1bb5"
+  },
+  "vendor/freemius/includes/class-freemius.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "81f6a6bcc28aaa223d5cdb0129fa0c82",
+    "semantic_hash": "81f6a6bcc28aaa223d5cdb0129fa0c82"
+  },
+  "vendor/freemius/includes/class-fs-admin-notices.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "d5726dea1cc62507a50df9bb28e6c61d",
+    "semantic_hash": "d5726dea1cc62507a50df9bb28e6c61d"
+  },
+  "vendor/freemius/includes/class-fs-api.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "00c35bdd366575872e6350b5e30c189e",
+    "semantic_hash": "00c35bdd366575872e6350b5e30c189e"
+  },
+  "vendor/freemius/includes/class-fs-garbage-collector.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "96e598629e8ff2f45a45bab09b93344f",
+    "semantic_hash": "96e598629e8ff2f45a45bab09b93344f"
+  },
+  "vendor/freemius/includes/class-fs-hook-snapshot.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1f3dafde814f2f29da3bc840751498d5",
+    "semantic_hash": "1f3dafde814f2f29da3bc840751498d5"
+  },
+  "vendor/freemius/includes/class-fs-lock.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c4287c208f8ba601142e0973098cd3f3",
+    "semantic_hash": "c4287c208f8ba601142e0973098cd3f3"
+  },
+  "vendor/freemius/includes/class-fs-logger.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "bac80ef97dafe91efe40950916a46ab4",
+    "semantic_hash": "bac80ef97dafe91efe40950916a46ab4"
+  },
+  "vendor/freemius/includes/class-fs-options.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "fd471a1252456b26d56db26691a3c576",
+    "semantic_hash": "fd471a1252456b26d56db26691a3c576"
+  },
+  "vendor/freemius/includes/class-fs-plugin-updater.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0bb4be21d1f3b4390d1a0322c0e49b2c",
+    "semantic_hash": "0bb4be21d1f3b4390d1a0322c0e49b2c"
+  },
+  "vendor/freemius/includes/class-fs-security.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "d51b4ccbf1bf07aa744fed2591957845",
+    "semantic_hash": "d51b4ccbf1bf07aa744fed2591957845"
+  },
+  "vendor/freemius/includes/class-fs-storage.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1779c893afee8281eb008e7afda1b59b",
+    "semantic_hash": "1779c893afee8281eb008e7afda1b59b"
+  },
+  "vendor/freemius/includes/class-fs-user-lock.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0ec48f00da2cbed4cfe31e01bfff853e",
+    "semantic_hash": "0ec48f00da2cbed4cfe31e01bfff853e"
+  },
+  "vendor/freemius/includes/customizer/class-fs-customizer-support-section.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "bb20484cbcfed1f3142bc126ef281238",
+    "semantic_hash": "bb20484cbcfed1f3142bc126ef281238"
+  },
+  "vendor/freemius/includes/customizer/class-fs-customizer-upsell-control.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "a10ec359524147315e87081612e3ac13",
+    "semantic_hash": "a10ec359524147315e87081612e3ac13"
+  },
+  "vendor/freemius/includes/customizer/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/debug/class-fs-debug-bar-panel.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "63ae9eaaaf59e919ffd5a5f8d858ad7d",
+    "semantic_hash": "63ae9eaaaf59e919ffd5a5f8d858ad7d"
+  },
+  "vendor/freemius/includes/debug/debug-bar-start.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "fefa57a082b78283fd27c49bbdf55674",
+    "semantic_hash": "fefa57a082b78283fd27c49bbdf55674"
+  },
+  "vendor/freemius/includes/debug/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/entities/class-fs-affiliate-terms.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "4ab18e6a3c2374198505e12e39a2defb",
+    "semantic_hash": "4ab18e6a3c2374198505e12e39a2defb"
+  },
+  "vendor/freemius/includes/entities/class-fs-affiliate.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c48e3a2d4dcb139e3f96ba7b7768f34f",
+    "semantic_hash": "c48e3a2d4dcb139e3f96ba7b7768f34f"
+  },
+  "vendor/freemius/includes/entities/class-fs-billing.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "6837f9e989609c37c12578827edc3e79",
+    "semantic_hash": "6837f9e989609c37c12578827edc3e79"
+  },
+  "vendor/freemius/includes/entities/class-fs-entity.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "67c89454827c5178bb6583d67a5d16af",
+    "semantic_hash": "67c89454827c5178bb6583d67a5d16af"
+  },
+  "vendor/freemius/includes/entities/class-fs-payment.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "74dcfadac941ee07ddc6c5cce7c5a78b",
+    "semantic_hash": "74dcfadac941ee07ddc6c5cce7c5a78b"
+  },
+  "vendor/freemius/includes/entities/class-fs-plugin-info.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "3d460713aad6e35a0de19f3a925fcf75",
+    "semantic_hash": "3d460713aad6e35a0de19f3a925fcf75"
+  },
+  "vendor/freemius/includes/entities/class-fs-plugin-license.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ec29043c27c811470cabd1ea065637ce",
+    "semantic_hash": "ec29043c27c811470cabd1ea065637ce"
+  },
+  "vendor/freemius/includes/entities/class-fs-plugin-plan.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "d3bf8123573eb7529cb9a17e8ec142b4",
+    "semantic_hash": "d3bf8123573eb7529cb9a17e8ec142b4"
+  },
+  "vendor/freemius/includes/entities/class-fs-plugin-tag.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "4c98f1a144adc94c9bbffc0deb28bc77",
+    "semantic_hash": "4c98f1a144adc94c9bbffc0deb28bc77"
+  },
+  "vendor/freemius/includes/entities/class-fs-plugin.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "9e9de531fc86e19b03ac82c3c2f8333f",
+    "semantic_hash": "9e9de531fc86e19b03ac82c3c2f8333f"
+  },
+  "vendor/freemius/includes/entities/class-fs-pricing.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "99baf49fade5b3f453853cea5a27b958",
+    "semantic_hash": "99baf49fade5b3f453853cea5a27b958"
+  },
+  "vendor/freemius/includes/entities/class-fs-scope-entity.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ede2f1f5989cb0f122c254864db071cf",
+    "semantic_hash": "ede2f1f5989cb0f122c254864db071cf"
+  },
+  "vendor/freemius/includes/entities/class-fs-site.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "3fd0fab06990f14781a8c07cd3531a0b",
+    "semantic_hash": "3fd0fab06990f14781a8c07cd3531a0b"
+  },
+  "vendor/freemius/includes/entities/class-fs-subscription.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "e6877a2670a1f34fcd8ea2baff0039f1",
+    "semantic_hash": "e6877a2670a1f34fcd8ea2baff0039f1"
+  },
+  "vendor/freemius/includes/entities/class-fs-user.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "8ad621ff100c298ce9792271fc7f3a11",
+    "semantic_hash": "8ad621ff100c298ce9792271fc7f3a11"
+  },
+  "vendor/freemius/includes/entities/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/fs-core-functions.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "de3a77bd1bf5bfb4a3ceda5de8ec9e5f",
+    "semantic_hash": "de3a77bd1bf5bfb4a3ceda5de8ec9e5f"
+  },
+  "vendor/freemius/includes/fs-essential-functions.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1883984ee832a22617d2111b389b58a1",
+    "semantic_hash": "1883984ee832a22617d2111b389b58a1"
+  },
+  "vendor/freemius/includes/fs-html-escaping-functions.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "e65c9a6bbe9645c51b9c32b45aa42caa",
+    "semantic_hash": "e65c9a6bbe9645c51b9c32b45aa42caa"
+  },
+  "vendor/freemius/includes/fs-plugin-info-dialog.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "b99d88148fab4842ab95aa15ad085e74",
+    "semantic_hash": "b99d88148fab4842ab95aa15ad085e74"
+  },
+  "vendor/freemius/includes/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/l10n.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c66acddd2cf8dafd21c0717cc17b8f75",
+    "semantic_hash": "c66acddd2cf8dafd21c0717cc17b8f75"
+  },
+  "vendor/freemius/includes/managers/class-fs-admin-menu-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "8f77712f2cc844b2518311b3e0f9521c",
+    "semantic_hash": "8f77712f2cc844b2518311b3e0f9521c"
+  },
+  "vendor/freemius/includes/managers/class-fs-admin-notice-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "15ec9ce6a3e9d9c4f48e84481b03fc63",
+    "semantic_hash": "15ec9ce6a3e9d9c4f48e84481b03fc63"
+  },
+  "vendor/freemius/includes/managers/class-fs-cache-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "41f7bc967e4d98cfc2abe576636a645e",
+    "semantic_hash": "41f7bc967e4d98cfc2abe576636a645e"
+  },
+  "vendor/freemius/includes/managers/class-fs-checkout-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0909adb43ca9ea2e4a9a72862bceb01d",
+    "semantic_hash": "0909adb43ca9ea2e4a9a72862bceb01d"
+  },
+  "vendor/freemius/includes/managers/class-fs-clone-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "5eec4f4247f6f63239c3ccfb195fe219",
+    "semantic_hash": "5eec4f4247f6f63239c3ccfb195fe219"
+  },
+  "vendor/freemius/includes/managers/class-fs-contact-form-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "8be43771d69b1182fa2509c20a0544cc",
+    "semantic_hash": "8be43771d69b1182fa2509c20a0544cc"
+  },
+  "vendor/freemius/includes/managers/class-fs-debug-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "76c7652b2dcada5d0a0e91f3e870a614",
+    "semantic_hash": "76c7652b2dcada5d0a0e91f3e870a614"
+  },
+  "vendor/freemius/includes/managers/class-fs-gdpr-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "05ad7afe6f417b09894fea305597d02d",
+    "semantic_hash": "05ad7afe6f417b09894fea305597d02d"
+  },
+  "vendor/freemius/includes/managers/class-fs-key-value-storage.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "37579f3b148a1b0b80bce9e502d2aaee",
+    "semantic_hash": "37579f3b148a1b0b80bce9e502d2aaee"
+  },
+  "vendor/freemius/includes/managers/class-fs-license-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "45b4143ca3394ce578c725f04c4a4634",
+    "semantic_hash": "45b4143ca3394ce578c725f04c4a4634"
+  },
+  "vendor/freemius/includes/managers/class-fs-option-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0a196cd124676cd9053ac05bc6ed3ba1",
+    "semantic_hash": "0a196cd124676cd9053ac05bc6ed3ba1"
+  },
+  "vendor/freemius/includes/managers/class-fs-permission-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ca04cfc08987579d3011c1c166f66b52",
+    "semantic_hash": "ca04cfc08987579d3011c1c166f66b52"
+  },
+  "vendor/freemius/includes/managers/class-fs-plan-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "2053c27d45974561eb4c129d96d0ac46",
+    "semantic_hash": "2053c27d45974561eb4c129d96d0ac46"
+  },
+  "vendor/freemius/includes/managers/class-fs-plugin-manager.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1aed9b0d0e4385246a7bc7c0558111bf",
+    "semantic_hash": "1aed9b0d0e4385246a7bc7c0558111bf"
+  },
+  "vendor/freemius/includes/managers/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/sdk/Exceptions/ArgumentNotExistException.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "a26e9de0558a2a5740639013ccc3bcdb",
+    "semantic_hash": "a26e9de0558a2a5740639013ccc3bcdb"
+  },
+  "vendor/freemius/includes/sdk/Exceptions/EmptyArgumentException.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "3fdff31aa810ab0bc9ec45b42df4842e",
+    "semantic_hash": "3fdff31aa810ab0bc9ec45b42df4842e"
+  },
+  "vendor/freemius/includes/sdk/Exceptions/Exception.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "48ee9aeb771de9c236a881606ec12c58",
+    "semantic_hash": "48ee9aeb771de9c236a881606ec12c58"
+  },
+  "vendor/freemius/includes/sdk/Exceptions/InvalidArgumentException.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "3b97b4528161e41242629212f5aa8482",
+    "semantic_hash": "3b97b4528161e41242629212f5aa8482"
+  },
+  "vendor/freemius/includes/sdk/Exceptions/OAuthException.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0b22627669dd8e0adb89504b88f471e8",
+    "semantic_hash": "0b22627669dd8e0adb89504b88f471e8"
+  },
+  "vendor/freemius/includes/sdk/Exceptions/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/sdk/FreemiusBase.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "82593181e605ddd2a8a9ca62acf5c979",
+    "semantic_hash": "82593181e605ddd2a8a9ca62acf5c979"
+  },
+  "vendor/freemius/includes/sdk/FreemiusWordPress.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "6b3734f5200ad1acf6ba0b4adc7c7b0f",
+    "semantic_hash": "6b3734f5200ad1acf6ba0b4adc7c7b0f"
+  },
+  "vendor/freemius/includes/sdk/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/includes/supplements/fs-essential-functions-1.1.7.1.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "09514fc2d0c5d11dfcf25e9eb3b1a3d7",
+    "semantic_hash": "09514fc2d0c5d11dfcf25e9eb3b1a3d7"
+  },
+  "vendor/freemius/includes/supplements/fs-essential-functions-2.2.1.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "24c769bc76ea8339bb964246a866cc95",
+    "semantic_hash": "24c769bc76ea8339bb964246a866cc95"
+  },
+  "vendor/freemius/includes/supplements/fs-migration-2.5.1.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "4accb7573f7f0144e5009d91e5c01ccf",
+    "semantic_hash": "4accb7573f7f0144e5009d91e5c01ccf"
+  },
+  "vendor/freemius/includes/supplements/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/languages/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/require.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "736a19c07c9f785ed162c8698eb1f87f",
+    "semantic_hash": "736a19c07c9f785ed162c8698eb1f87f"
+  },
+  "vendor/freemius/start.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c8b322625bfa56b5681bf0e77dabdb88",
+    "semantic_hash": "c8b322625bfa56b5681bf0e77dabdb88"
+  },
+  "vendor/freemius/templates/account.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ed98c02c78ec85dc8837348b99ee6d03",
+    "semantic_hash": "ed98c02c78ec85dc8837348b99ee6d03"
+  },
+  "vendor/freemius/templates/account/billing.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "94147b9901ca2c033e74458ad6759e1a",
+    "semantic_hash": "94147b9901ca2c033e74458ad6759e1a"
+  },
+  "vendor/freemius/templates/account/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/account/partials/activate-license-button.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "56eebd7b17f8e7522342edadf87eab3b",
+    "semantic_hash": "56eebd7b17f8e7522342edadf87eab3b"
+  },
+  "vendor/freemius/templates/account/partials/addon.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "fdfbae43c40c35b201011634cf5ef64d",
+    "semantic_hash": "fdfbae43c40c35b201011634cf5ef64d"
+  },
+  "vendor/freemius/templates/account/partials/deactivate-license-button.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "5826cad3db0a9aa608a2a394f1726326",
+    "semantic_hash": "5826cad3db0a9aa608a2a394f1726326"
+  },
+  "vendor/freemius/templates/account/partials/disconnect-button.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "26340a72d92b45be41c131d9d503fb84",
+    "semantic_hash": "26340a72d92b45be41c131d9d503fb84"
+  },
+  "vendor/freemius/templates/account/partials/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/account/partials/site.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0aafc97785586c8ec9c2362ca0cfb82c",
+    "semantic_hash": "0aafc97785586c8ec9c2362ca0cfb82c"
+  },
+  "vendor/freemius/templates/account/payments.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "3fb73ef2923195fec59e4700e6eb4fdd",
+    "semantic_hash": "3fb73ef2923195fec59e4700e6eb4fdd"
+  },
+  "vendor/freemius/templates/add-ons.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c42861c28a31d36c83c6bba7a74771a3",
+    "semantic_hash": "c42861c28a31d36c83c6bba7a74771a3"
+  },
+  "vendor/freemius/templates/add-trial-to-pricing.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "be7411ca8bd72dd9f6973adb4e567e96",
+    "semantic_hash": "be7411ca8bd72dd9f6973adb4e567e96"
+  },
+  "vendor/freemius/templates/admin-notice.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1220c1319a8a0d50bcd81833f0ae8880",
+    "semantic_hash": "1220c1319a8a0d50bcd81833f0ae8880"
+  },
+  "vendor/freemius/templates/ajax-loader.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "4a51c5bd54785da45314f75fc7d9f9c8",
+    "semantic_hash": "4a51c5bd54785da45314f75fc7d9f9c8"
+  },
+  "vendor/freemius/templates/api-connectivity-message-js.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "66c151ab351e985ed1ad000128cf1b86",
+    "semantic_hash": "66c151ab351e985ed1ad000128cf1b86"
+  },
+  "vendor/freemius/templates/auto-installation.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "45ee2bcb318aa02e455487560650ceac",
+    "semantic_hash": "45ee2bcb318aa02e455487560650ceac"
+  },
+  "vendor/freemius/templates/checkout.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c233f2076634d91b56006b23919342db",
+    "semantic_hash": "c233f2076634d91b56006b23919342db"
+  },
+  "vendor/freemius/templates/checkout/frame.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "678fc54c83095f546bbc12a00a873456",
+    "semantic_hash": "678fc54c83095f546bbc12a00a873456"
+  },
+  "vendor/freemius/templates/checkout/process-redirect.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "9ef07afad6dd5940d186f575f476b335",
+    "semantic_hash": "9ef07afad6dd5940d186f575f476b335"
+  },
+  "vendor/freemius/templates/checkout/redirect.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "426270cd242314edd5ff41711b0dd574",
+    "semantic_hash": "426270cd242314edd5ff41711b0dd574"
+  },
+  "vendor/freemius/templates/clone-resolution-js.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "668c68442008c7398f173f72a3baa2d0",
+    "semantic_hash": "668c68442008c7398f173f72a3baa2d0"
+  },
+  "vendor/freemius/templates/connect.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "03aa3672706f9820959b6cc1f75b715c",
+    "semantic_hash": "03aa3672706f9820959b6cc1f75b715c"
+  },
+  "vendor/freemius/templates/connect/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/connect/permission.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "3e9bbcd3f6c25267b3797cf22fd6041d",
+    "semantic_hash": "3e9bbcd3f6c25267b3797cf22fd6041d"
+  },
+  "vendor/freemius/templates/connect/permissions-group.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "52fc8e3d76ddb4c7c2ce5d04a3a35473",
+    "semantic_hash": "52fc8e3d76ddb4c7c2ce5d04a3a35473"
+  },
+  "vendor/freemius/templates/contact.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "b5eadba93b1e8778fade58584eb434bc",
+    "semantic_hash": "b5eadba93b1e8778fade58584eb434bc"
+  },
+  "vendor/freemius/templates/debug.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "b67dd917bfc09fedc1831f6761aca5fa",
+    "semantic_hash": "b67dd917bfc09fedc1831f6761aca5fa"
+  },
+  "vendor/freemius/templates/debug/api-calls.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "dc24069eff3e20510712196ade295a83",
+    "semantic_hash": "dc24069eff3e20510712196ade295a83"
+  },
+  "vendor/freemius/templates/debug/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/debug/logger.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "967c5cc981342605c987380d085771e2",
+    "semantic_hash": "967c5cc981342605c987380d085771e2"
+  },
+  "vendor/freemius/templates/debug/plugins-themes-sync.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "9caccd449de79027b10e6dd2d6f9f1f2",
+    "semantic_hash": "9caccd449de79027b10e6dd2d6f9f1f2"
+  },
+  "vendor/freemius/templates/debug/scheduled-crons.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "97e04df6e1273711b42b7484be1d74d3",
+    "semantic_hash": "97e04df6e1273711b42b7484be1d74d3"
+  },
+  "vendor/freemius/templates/email.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "4827a57167d6326594e7c87456af2c7f",
+    "semantic_hash": "4827a57167d6326594e7c87456af2c7f"
+  },
+  "vendor/freemius/templates/forms/affiliation.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "d69f99afe9a0e9447c9e027ab201985f",
+    "semantic_hash": "d69f99afe9a0e9447c9e027ab201985f"
+  },
+  "vendor/freemius/templates/forms/data-debug-mode.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "f40ab50817700bf186001641243bdf68",
+    "semantic_hash": "f40ab50817700bf186001641243bdf68"
+  },
+  "vendor/freemius/templates/forms/deactivation/contact.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1d24ed9e5be399b5d7ce83ea610eb11e",
+    "semantic_hash": "1d24ed9e5be399b5d7ce83ea610eb11e"
+  },
+  "vendor/freemius/templates/forms/deactivation/form.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "5af0ab2b12cfb34f8250d9f3feba512e",
+    "semantic_hash": "5af0ab2b12cfb34f8250d9f3feba512e"
+  },
+  "vendor/freemius/templates/forms/deactivation/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/forms/deactivation/retry-skip.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "7b6301d04a356e3c05f2336e6d2cde31",
+    "semantic_hash": "7b6301d04a356e3c05f2336e6d2cde31"
+  },
+  "vendor/freemius/templates/forms/email-address-update.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "95b4eaf5348b8a060584f132f36a440b",
+    "semantic_hash": "95b4eaf5348b8a060584f132f36a440b"
+  },
+  "vendor/freemius/templates/forms/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/forms/license-activation.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "4920938e6368657aac4c9c91a7177648",
+    "semantic_hash": "4920938e6368657aac4c9c91a7177648"
+  },
+  "vendor/freemius/templates/forms/optout.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "27849af477f58b4aae150b996f6b7147",
+    "semantic_hash": "27849af477f58b4aae150b996f6b7147"
+  },
+  "vendor/freemius/templates/forms/premium-versions-upgrade-handler.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "44985e99676152682a9057da99126228",
+    "semantic_hash": "44985e99676152682a9057da99126228"
+  },
+  "vendor/freemius/templates/forms/premium-versions-upgrade-metadata.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c4749d6174f0600fbe0aab318f91768f",
+    "semantic_hash": "c4749d6174f0600fbe0aab318f91768f"
+  },
+  "vendor/freemius/templates/forms/resend-key.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "6ea89a2b47bc3ba68b7363c7cd1bd507",
+    "semantic_hash": "6ea89a2b47bc3ba68b7363c7cd1bd507"
+  },
+  "vendor/freemius/templates/forms/subscription-cancellation.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "2620f594fe85c486d9ec307caeabccbb",
+    "semantic_hash": "2620f594fe85c486d9ec307caeabccbb"
+  },
+  "vendor/freemius/templates/forms/trial-start.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0423beb6a0ce8ce825973e0f8ef4e26c",
+    "semantic_hash": "0423beb6a0ce8ce825973e0f8ef4e26c"
+  },
+  "vendor/freemius/templates/forms/user-change.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "b6386fc81e7f5c5f877d8d33c7d102c5",
+    "semantic_hash": "b6386fc81e7f5c5f877d8d33c7d102c5"
+  },
+  "vendor/freemius/templates/gdpr-optin-js.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c9aefc62ab1192be89270cde6ee2741c",
+    "semantic_hash": "c9aefc62ab1192be89270cde6ee2741c"
+  },
+  "vendor/freemius/templates/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/js/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/js/jquery.content-change.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0850cdab32050fad2d4a9d8feb468b9e",
+    "semantic_hash": "0850cdab32050fad2d4a9d8feb468b9e"
+  },
+  "vendor/freemius/templates/js/open-license-activation.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02adb02dfebd532d440093049902321e",
+    "semantic_hash": "02adb02dfebd532d440093049902321e"
+  },
+  "vendor/freemius/templates/js/permissions.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "96491c1d8632f7b7df00e36d2b58babd",
+    "semantic_hash": "96491c1d8632f7b7df00e36d2b58babd"
+  },
+  "vendor/freemius/templates/js/style-premium-theme.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "90da53271bf1a2f2852819269a68c4cb",
+    "semantic_hash": "90da53271bf1a2f2852819269a68c4cb"
+  },
+  "vendor/freemius/templates/partials/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ac301e6b88314ea1220c249e7e90126b",
+    "semantic_hash": "ac301e6b88314ea1220c249e7e90126b"
+  },
+  "vendor/freemius/templates/partials/network-activation.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "d0538174a39e6c0e4d377de43f2090b2",
+    "semantic_hash": "d0538174a39e6c0e4d377de43f2090b2"
+  },
+  "vendor/freemius/templates/plugin-icon.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "60e59919b5576061085c7836a1a0fec6",
+    "semantic_hash": "60e59919b5576061085c7836a1a0fec6"
+  },
+  "vendor/freemius/templates/plugin-info/description.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ef36d82e7dd425c815a67db45c8f36e7",
+    "semantic_hash": "ef36d82e7dd425c815a67db45c8f36e7"
+  },
+  "vendor/freemius/templates/plugin-info/features.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "5eba763a9e9f7c329393c2d9d4238a75",
+    "semantic_hash": "5eba763a9e9f7c329393c2d9d4238a75"
+  },
+  "vendor/freemius/templates/plugin-info/index.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "02777496cf54a35ba367d3ee85b92607",
+    "semantic_hash": "02777496cf54a35ba367d3ee85b92607"
+  },
+  "vendor/freemius/templates/plugin-info/screenshots.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "5f675ec63aed67a7dbc5c6a693b23976",
+    "semantic_hash": "5f675ec63aed67a7dbc5c6a693b23976"
+  },
+  "vendor/freemius/templates/pricing.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c1aaf03cae89ae5318d69823ab751dd3",
+    "semantic_hash": "c1aaf03cae89ae5318d69823ab751dd3"
+  },
+  "vendor/freemius/templates/secure-https-header.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "be1f08b7cae4e51d638640219d8cc3d1",
+    "semantic_hash": "be1f08b7cae4e51d638640219d8cc3d1"
+  },
+  "vendor/freemius/templates/sticky-admin-notice-js.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0b084a94e19e5f85ef9ebf8df778782b",
+    "semantic_hash": "0b084a94e19e5f85ef9ebf8df778782b"
+  },
+  "vendor/freemius/templates/tabs-capture-js.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "848d8eae92b44779689e51bbac899c2e",
+    "semantic_hash": "848d8eae92b44779689e51bbac899c2e"
+  },
+  "vendor/freemius/templates/tabs.php": {
+    "mtime": 1771235680.0,
+    "ast_hash": "5ed22e5f66526103e895edcd23a2c3ac",
+    "semantic_hash": "5ed22e5f66526103e895edcd23a2c3ac"
+  },
+  "widgets/copy-right-hf.php": {
+    "mtime": 1765710852.0,
+    "ast_hash": "0d22b66593ffb051794e359a23c9808e",
+    "semantic_hash": "0d22b66593ffb051794e359a23c9808e"
+  },
+  "widgets/icon-button-hf.php": {
+    "mtime": 1782105833.575238,
+    "ast_hash": "b2e05286ca3538ee6466c8e80b0eaba0",
+    "semantic_hash": "b2e05286ca3538ee6466c8e80b0eaba0"
+  },
+  "widgets/navigation-menu-hf.php": {
+    "mtime": 1778487257.874354,
+    "ast_hash": "60499771cd17aa90f18d2554ee427daf",
+    "semantic_hash": "60499771cd17aa90f18d2554ee427daf"
+  },
+  "widgets/site-logo-hf.php": {
+    "mtime": 1765710852.0,
+    "ast_hash": "66b0cf1225a3dd8815373b27b23f0494",
+    "semantic_hash": "66b0cf1225a3dd8815373b27b23f0494"
+  },
+  "widgets/top-bar-hf.php": {
+    "mtime": 1782105833.575238,
+    "ast_hash": "2ce046fb8b303b882591a9af702213b9",
+    "semantic_hash": "2ce046fb8b303b882591a9af702213b9"
+  },
+  "wppulse/wppulse-plugin-analytics-engine-sdk.php": {
+    "mtime": 1768468038.0,
+    "ast_hash": "2cab0de6a5e2e1892e4c6f9c7c7feaa0",
+    "semantic_hash": "2cab0de6a5e2e1892e4c6f9c7c7feaa0"
+  },
+  ".claude/settings.local.json": {
+    "mtime": 1784020398.8030722,
+    "ast_hash": "968c24536bc14d205e1927557f48c354",
+    "semantic_hash": "968c24536bc14d205e1927557f48c354"
+  },
+  "includes/class-hfb-issue-reporter.php": {
+    "mtime": 1784017545.1676235,
+    "ast_hash": "329b6e299d540d72ba570849fbe6a2da",
+    "semantic_hash": "329b6e299d540d72ba570849fbe6a2da"
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1783935273.5810347,
+    "ast_hash": "c232166e6492ba1ed955030b16979b05",
+    "semantic_hash": "c232166e6492ba1ed955030b16979b05"
+  },
+  ".claude/skills/graphify/SKILL.md": {
+    "mtime": 1783935273.5767746,
+    "ast_hash": "60dae20a917d4f50294ef7f88470cf53",
+    "semantic_hash": "60dae20a917d4f50294ef7f88470cf53"
+  },
+  ".claude/skills/graphify/references/add-watch.md": {
+    "mtime": 1783935144.1605315,
+    "ast_hash": "d59d027fe449f06aa03905a01184e779",
+    "semantic_hash": "d59d027fe449f06aa03905a01184e779"
+  },
+  ".claude/skills/graphify/references/exports.md": {
+    "mtime": 1783935144.1616352,
+    "ast_hash": "9da2a2152e60a22f07f05fed5158f287",
+    "semantic_hash": "9da2a2152e60a22f07f05fed5158f287"
+  },
+  ".claude/skills/graphify/references/extraction-spec.md": {
+    "mtime": 1783935144.1628625,
+    "ast_hash": "42fef56a01698118f7fd722acdadea34",
+    "semantic_hash": "42fef56a01698118f7fd722acdadea34"
+  },
+  ".claude/skills/graphify/references/github-and-merge.md": {
+    "mtime": 1783935144.1628625,
+    "ast_hash": "cde13df085e4c492aeb7ba298a996d0d",
+    "semantic_hash": "cde13df085e4c492aeb7ba298a996d0d"
+  },
+  ".claude/skills/graphify/references/hooks.md": {
+    "mtime": 1783935144.1628625,
+    "ast_hash": "3f545db6ce646650bb9de588f5512a27",
+    "semantic_hash": "3f545db6ce646650bb9de588f5512a27"
+  },
+  ".claude/skills/graphify/references/query.md": {
+    "mtime": 1783935144.1628625,
+    "ast_hash": "3c46f8ad006874260614ed8657d02307",
+    "semantic_hash": "3c46f8ad006874260614ed8657d02307"
+  },
+  ".claude/skills/graphify/references/transcribe.md": {
+    "mtime": 1783935144.1628625,
+    "ast_hash": "67b6a5fa6c0974e18f60db9f8932fbd8",
+    "semantic_hash": "67b6a5fa6c0974e18f60db9f8932fbd8"
+  },
+  ".claude/skills/graphify/references/update.md": {
+    "mtime": 1783935144.1628625,
+    "ast_hash": "c698309979460d0f02ba616417844399",
+    "semantic_hash": "c698309979460d0f02ba616417844399"
+  },
+  ".github-copilot-instructions.md": {
+    "mtime": 1783938197.2122552,
+    "ast_hash": "08f96b32a00cfda712d02ce68405f00a",
+    "semantic_hash": "08f96b32a00cfda712d02ce68405f00a"
+  },
+  "CLAUDE.md": {
+    "mtime": 1783935273.583047,
+    "ast_hash": "8a6643a420fdad6bfb583523bc6cef16",
+    "semantic_hash": "8a6643a420fdad6bfb583523bc6cef16"
+  },
+  "LICENSE.txt": {
+    "mtime": 1771235680.0,
+    "ast_hash": "e9760bedc9b8531a7a9a2a23c1e4fc5c",
+    "semantic_hash": "e9760bedc9b8531a7a9a2a23c1e4fc5c"
+  },
+  "README.MD": {
+    "mtime": 1783842301.314052,
+    "ast_hash": "d5245dd2bd361df254ef19cf60ef034b",
+    "semantic_hash": "d5245dd2bd361df254ef19cf60ef034b"
+  },
+  "vendor/freemius/LICENSE.txt": {
+    "mtime": 1771235680.0,
+    "ast_hash": "afa8ca4047d187ed5ed496aee32e6f76",
+    "semantic_hash": "afa8ca4047d187ed5ed496aee32e6f76"
+  },
+  "vendor/freemius/README.md": {
+    "mtime": 1771235680.0,
+    "ast_hash": "0952e27519b51903ec3c7188ea57ec17",
+    "semantic_hash": "0952e27519b51903ec3c7188ea57ec17"
+  },
+  "vendor/freemius/assets/js/pricing/freemius-pricing.js.LICENSE.txt": {
+    "mtime": 1771235680.0,
+    "ast_hash": "ffba1d380f951026f14d68ebc26bde9b",
+    "semantic_hash": "ffba1d380f951026f14d68ebc26bde9b"
+  },
+  "vendor/freemius/includes/sdk/LICENSE.txt": {
+    "mtime": 1771235680.0,
+    "ast_hash": "49cff05281a79bc17178384f15cd8af4",
+    "semantic_hash": "49cff05281a79bc17178384f15cd8af4"
+  },
+  "assets/images/promotion-banner.webp": {
+    "mtime": 1765710852.0,
+    "ast_hash": "4c390a66eaf6b5b208fe36cc5fa5cbeb",
+    "semantic_hash": "4c390a66eaf6b5b208fe36cc5fa5cbeb"
+  },
+  "assets/images/turbo-logo.png": {
+    "mtime": 1759140114.0,
+    "ast_hash": "2762b259aa15909889686e6a86bb42a9",
+    "semantic_hash": "2762b259aa15909889686e6a86bb42a9"
+  },
+  "assets/images/turboFile.svg": {
+    "mtime": 1759140114.0,
+    "ast_hash": "7caf6bd8e682b77416980e8c31374b03",
+    "semantic_hash": "7caf6bd8e682b77416980e8c31374b03"
+  },
+  "vendor/freemius/assets/img/header-footer-builder-for-elementor.gif": {
+    "mtime": 1771235680.0,
+    "ast_hash": "e08bdc811ebe8d87f689dc3627ff9505",
+    "semantic_hash": "e08bdc811ebe8d87f689dc3627ff9505"
+  },
+  "vendor/freemius/assets/img/plugin-icon.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c38d022fe0b2df0a6bc31404e90a38be",
+    "semantic_hash": "c38d022fe0b2df0a6bc31404e90a38be"
+  },
+  "vendor/freemius/assets/img/theme-icon.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "8cb315f4fef1d533eca11ba28e6f9521",
+    "semantic_hash": "8cb315f4fef1d533eca11ba28e6f9521"
+  },
+  "vendor/freemius/assets/js/pricing/14fb1bd5b7c41648488b06147f50a0dc.svg": {
+    "mtime": 1771235680.0,
+    "ast_hash": "1308a8ddeefa1a19ee5e2764eef4dd90",
+    "semantic_hash": "1308a8ddeefa1a19ee5e2764eef4dd90"
+  },
+  "vendor/freemius/assets/js/pricing/178afa6030e76635dbe835e111d2c507.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "8d6f527daf7550f05f466e02895f8878",
+    "semantic_hash": "8d6f527daf7550f05f466e02895f8878"
+  },
+  "vendor/freemius/assets/js/pricing/27b5a722a5553d9de0170325267fccec.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "85ccbec16d42629e3550cd853f994ac5",
+    "semantic_hash": "85ccbec16d42629e3550cd853f994ac5"
+  },
+  "vendor/freemius/assets/js/pricing/4375c4a3ddc6f637c2ab9a2d7220f91e.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c38d022fe0b2df0a6bc31404e90a38be",
+    "semantic_hash": "c38d022fe0b2df0a6bc31404e90a38be"
+  },
+  "vendor/freemius/assets/js/pricing/45da596e2b512ffc3bb638baaf0fdc4e.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "b0f9592064053dd85910d73cf3e199ed",
+    "semantic_hash": "b0f9592064053dd85910d73cf3e199ed"
+  },
+  "vendor/freemius/assets/js/pricing/a34e046aee1702a5690679750a7f4d0f.svg": {
+    "mtime": 1771235680.0,
+    "ast_hash": "c52b6bdbf724e674446191bacbdd06d7",
+    "semantic_hash": "c52b6bdbf724e674446191bacbdd06d7"
+  },
+  "vendor/freemius/assets/js/pricing/b09d0b38b627c2fa564d050f79f2f064.svg": {
+    "mtime": 1771235680.0,
+    "ast_hash": "832ca1b2e861b1f8773a892d0fd69dc3",
+    "semantic_hash": "832ca1b2e861b1f8773a892d0fd69dc3"
+  },
+  "vendor/freemius/assets/js/pricing/c03f665db27af43971565560adfba594.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "041c8aeca79979bd0717ca11fe626323",
+    "semantic_hash": "041c8aeca79979bd0717ca11fe626323"
+  },
+  "vendor/freemius/assets/js/pricing/cb5fc4f6ec7ada72e986f6e7dde365bf.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "77918a96cac334066ef6edb2ab754c6a",
+    "semantic_hash": "77918a96cac334066ef6edb2ab754c6a"
+  },
+  "vendor/freemius/assets/js/pricing/d65812c447b4523b42d59018e1c0bb53.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "e1e1388fe42473ba44cf31cf0be7bcfc",
+    "semantic_hash": "e1e1388fe42473ba44cf31cf0be7bcfc"
+  },
+  "vendor/freemius/assets/js/pricing/f3aac72a8e63997d6bb888f816457e9b.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "d4bc07c78bdcacf776186687f09b76a2",
+    "semantic_hash": "d4bc07c78bdcacf776186687f09b76a2"
+  },
+  "vendor/freemius/assets/js/pricing/fde48e4609a6ddc11d639fc2421f2afd.png": {
+    "mtime": 1771235680.0,
+    "ast_hash": "8cb315f4fef1d533eca11ba28e6f9521",
+    "semantic_hash": "8cb315f4fef1d533eca11ba28e6f9521"
+  }
+}

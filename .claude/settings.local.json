@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"/c/Users/HP/Local Sites/devenv/app/public\" && ls -la wp-content/plugins/ | grep -i \"header-footer\\\\|turbo\\\\|mail\\\\|smtp\")",
+      "Bash(cd \"/c/Users/HP/Local Sites/devenv/app/public\" && basename \"$\\(pwd\\)/wp-content/plugins/header-footer-builder-for-elementor\" && ls wp-content/plugins/header-footer-builder-for-elementor/)",
+      "Bash(cd \"/c/Users/HP/Local Sites/devenv/app/public\" && grep -n \"WP_DEBUG\\\\|WP_MAIL\\\\|SMTP\" wp-config.php 2>/dev/null; echo \"---debug.log tail---\"; tail -n 100 wp-content/debug.log 2>/dev/null | grep -i \"turbo\\\\|mail\\\\|fatal\" ; echo \"---done---\")",
+      "Bash(php -i)",
+      "Bash(php --ini)",
+      "Bash(find \"/c/Users/HP/AppData/Roaming/Local\" -iname \"php.ini\" 2>/dev/null | head -20)",
+      "Bash(xargs -I{} sh -c 'echo \"== {} ==\"; cat \"{}\"')",
+      "Bash(curl -sk \"https://devenv.local/?trigger_turbo_fatal_test=1\" -o /dev/null -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(xargs grep -l \"cache\")",
+      "Bash(where wp *)",
+      "Bash(where php *)"
+    ]
+  }
+}
