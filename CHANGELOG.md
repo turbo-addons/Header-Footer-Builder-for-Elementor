@@ -12,3 +12,4 @@
 ### Notes
 - The server-side fallback is opt-in via filter and has an admin toggle to quickly disable if compatibility issues are observed.
 - Recommended: test on staging before wide rollout. Monitor captured errors after release.
+  

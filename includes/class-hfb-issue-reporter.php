@@ -69,7 +69,7 @@ class HFB_Issue_Reporter {
 		}
 
 		$errors = self::get_captured_errors();
-		$cleared = isset( $_GET['cleared'] ) ? boolval( $_GET['cleared'] ) : false;
+		$cleared = isset( $_GET['cleared'] ) ? boolval( $_GET['cleared'] ) : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display flag set by our own redirect, no data is processed
 
 		?>
 		<div class="wrap">
@@ -134,7 +134,7 @@ class HFB_Issue_Reporter {
 			wp_die( esc_html__( 'Permission denied.', 'header-footer-builder-for-elementor' ) );
 		}
 
-		if ( ! isset( $_POST['hfb_clear_errors_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['hfb_clear_errors_nonce'] ), 'hfb_clear_errors_action' ) ) {
+		if ( ! isset( $_POST['hfb_clear_errors_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hfb_clear_errors_nonce'] ) ), 'hfb_clear_errors_action' ) ) {
 			wp_die( esc_html__( 'Invalid nonce.', 'header-footer-builder-for-elementor' ) );
 		}
 
@@ -152,7 +152,7 @@ class HFB_Issue_Reporter {
 			wp_die( esc_html__( 'Permission denied.', 'header-footer-builder-for-elementor' ) );
 		}
 
-		if ( ! isset( $_POST['hfb_update_settings_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['hfb_update_settings_nonce'] ), 'hfb_update_settings_action' ) ) {
+		if ( ! isset( $_POST['hfb_update_settings_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hfb_update_settings_nonce'] ) ), 'hfb_update_settings_action' ) ) {
 			wp_die( esc_html__( 'Invalid nonce.', 'header-footer-builder-for-elementor' ) );
 		}
 
