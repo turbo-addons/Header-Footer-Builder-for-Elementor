@@ -91,7 +91,7 @@ class HFB_Recommend_Turbo_Addons {
 
                     <div class="hfb-social-proof">
                         <!-- <span class="hfb-stars">★★★★★</span> -->
-                      <h3>  <?php esc_html_e( 'Thanks for Installing Header Footer Builder! ', 'header-footer-builder-for-elementor' ); ?></h3>
+                        <h3 class="hfb-notice-heading"><?php esc_html_e( 'Thanks for Installing Header Footer Builder!', 'header-footer-builder-for-elementor' ); ?></h3>
                     </div>
 
                     <p class="hfb-notice-headline">

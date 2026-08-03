@@ -24,6 +24,9 @@ class HFB_Issue_Reporter {
 		self::$previous_exception_handler = set_exception_handler( [ __CLASS__, 'handle_exception' ] );
 		register_shutdown_function( [ __CLASS__, 'handle_shutdown' ] );
 		add_action( 'wp_mail_failed', [ __CLASS__, 'log_mail_failure' ] );
+		// Admin tools: show captured errors and allow clearing them
+		add_action( 'admin_menu', [ __CLASS__, 'register_admin_page' ] );
+		add_action( 'admin_post_hfb_clear_errors', [ __CLASS__, 'admin_clear_errors' ] );
 	}
 
 	/**
@@ -35,8 +38,98 @@ class HFB_Issue_Reporter {
 		// enabled — never on a default production install (WP_DEBUG off).
 		if ( $wp_error instanceof WP_Error && defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- gated behind WP_DEBUG above; only runs when the site owner has opted into debug logging.
-			error_log( '[Turbo Addons] Issue reporter mail failed: ' . $wp_error->get_error_message() );
+			error_log( '[Header & Footer Builder] Issue reporter mail failed: ' . $wp_error->get_error_message() );
 		}
+	}
+
+	/**
+	 * Register an admin page under Tools to view captured errors.
+	 */
+	public static function register_admin_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		add_submenu_page(
+			'tools.php',
+			__( 'HFB Error Reports', 'header-footer-builder-for-elementor' ),
+			__( 'HFB Errors', 'header-footer-builder-for-elementor' ),
+			'manage_options',
+			'hfb-error-reports',
+			[ __CLASS__, 'render_admin_page' ]
+		);
+	}
+
+	/**
+	 * Render admin page showing captured errors.
+	 */
+	public static function render_admin_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Permission denied.', 'header-footer-builder-for-elementor' ) );
+		}
+
+		$errors = self::get_captured_errors();
+		$cleared = isset( $_GET['cleared'] ) ? boolval( $_GET['cleared'] ) : false;
+
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Header & Footer Builder — Captured Errors', 'header-footer-builder-for-elementor' ); ?></h1>
+			<?php if ( $cleared ) : ?>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Captured errors cleared.', 'header-footer-builder-for-elementor' ); ?></p></div>
+			<?php endif; ?>
+			<p><?php esc_html_e( 'This list shows recent fatal or uncaught errors captured by the plugin. It is safe to share with support.', 'header-footer-builder-for-elementor' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom:16px;">
+				<?php wp_nonce_field( 'hfb_clear_errors_action', 'hfb_clear_errors_nonce' ); ?>
+				<input type="hidden" name="action" value="hfb_clear_errors">
+				<button class="button button-secondary" type="submit"><?php esc_html_e( 'Clear Captured Errors', 'header-footer-builder-for-elementor' ); ?></button>
+			</form>
+			<?php if ( empty( $errors ) ) : ?>
+				<p><?php esc_html_e( 'No captured errors found.', 'header-footer-builder-for-elementor' ); ?></p>
+			<?php else : ?>
+				<table class="widefat fixed" cellspacing="0">
+					<thead>
+						<tr>
+							<th><?php esc_html_e( 'Message', 'header-footer-builder-for-elementor' ); ?></th>
+							<th><?php esc_html_e( 'File', 'header-footer-builder-for-elementor' ); ?></th>
+							<th><?php esc_html_e( 'Line', 'header-footer-builder-for-elementor' ); ?></th>
+							<th><?php esc_html_e( 'Count', 'header-footer-builder-for-elementor' ); ?></th>
+							<th><?php esc_html_e( 'First Seen', 'header-footer-builder-for-elementor' ); ?></th>
+							<th><?php esc_html_e( 'Last Seen', 'header-footer-builder-for-elementor' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $errors as $entry ) : ?>
+						<tr>
+							<td><?php echo esc_html( $entry['message'] ?? '' ); ?></td>
+							<td><?php echo esc_html( $entry['file'] ?? '' ); ?></td>
+							<td><?php echo esc_html( $entry['line'] ?? '' ); ?></td>
+							<td><?php echo esc_html( $entry['count'] ?? '' ); ?></td>
+							<td><?php echo esc_html( $entry['first_seen'] ?? '' ); ?></td>
+							<td><?php echo esc_html( $entry['last_seen'] ?? '' ); ?></td>
+						</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Handle clearing captured errors via admin-post.
+	 */
+	public static function admin_clear_errors() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Permission denied.', 'header-footer-builder-for-elementor' ) );
+		}
+
+		if ( ! isset( $_POST['hfb_clear_errors_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['hfb_clear_errors_nonce'] ), 'hfb_clear_errors_action' ) ) {
+			wp_die( esc_html__( 'Invalid nonce.', 'header-footer-builder-for-elementor' ) );
+		}
+
+		delete_option( 'hfb_captured_errors' );
+
+		wp_safe_redirect( admin_url( 'tools.php?page=hfb-error-reports&cleared=1' ) );
+		exit;
 	}
 
 	/**
@@ -213,12 +306,12 @@ class HFB_Issue_Reporter {
 
 		$sent = false;
 		if ( function_exists( 'wp_mail' ) ) {
-			$sent = wp_mail( 'support@turbo-addons.com', '[Turbo Addons] Fatal error report', $body, $headers );
+			$sent = wp_mail( 'support@turbo-addons.com', '[Header & Footer Builder] Fatal error report', $body, $headers );
 		}
 
 		if ( ! $sent ) {
 			$php_headers = implode( "\r\n", $headers );
-			$sent = mail( 'support@turbo-addons.com', '[Turbo Addons] Fatal error report', $body, $php_headers );
+			$sent = mail( 'support@turbo-addons.com', '[Header & Footer Builder] Fatal error report', $body, $php_headers );
 		}
 
 		if ( $sent ) {
