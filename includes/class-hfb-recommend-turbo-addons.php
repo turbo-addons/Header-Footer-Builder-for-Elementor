@@ -85,28 +85,6 @@ class HFB_Recommend_Turbo_Addons {
         <div id="hfb-turbo-notice" class="notice is-dismissible">
             <div class="hfb-notice-inner">
 
-<<<<<<< HEAD
-                <div class="hfb-notice-stripe"></div>
-
-                <div class="hfb-notice-body">
-
-                    <div class="hfb-social-proof">
-                        <!-- <span class="hfb-stars">★★★★★</span> -->
-                      <h3>  <?php esc_html_e( 'Thanks for Installing Header Footer Builder! ', 'header-footer-builder-for-elementor' ); ?></h3>
-                    </div>
-
-                    <p class="hfb-notice-headline">
-                        <?php esc_html_e( 'Add Turbo Addons → 200+ full website templates + library upgrades constantly + weekly fresh designs – offer active now', 'header-footer-builder-for-elementor' ); ?>
-                        <span class="hfb-badge"><?php esc_html_e( '60% OFF', 'header-footer-builder-for-elementor' ); ?></span>
-                    </p>
-
-                    <ul class="hfb-notice-features">
-                        <li><?php esc_html_e( 'Unlock WooCommerce Features', 'header-footer-builder-for-elementor' ); ?></li>
-                        <li><?php esc_html_e( '1-Click Import', 'header-footer-builder-for-elementor' ); ?></li>
-                        <li><?php esc_html_e( 'New Designs Added Weekly', 'header-footer-builder-for-elementor' ); ?></li>
-                        <li><?php esc_html_e( 'Works with Free Elementor', 'header-footer-builder-for-elementor' ); ?></li>
-                    </ul>
-=======
             <!-- Flex Layout -->
             <div style="
                 display:flex;
@@ -129,14 +107,13 @@ class HFB_Recommend_Turbo_Addons {
                             'header-footer-builder-for-elementor'
                         ); ?>
                     </p>
->>>>>>> 63e98d5c5b06aaaab92d088fe0cf37cb9683b202
 
                     <div class="hfb-notice-actions">
                         <a href="<?php echo esc_url( $action_url ); ?>" class="hfb-btn-primary">
                             <?php echo esc_html( $action_label ); ?>
                         </a>
-                        <a href="https://turbo-addons.com/templates/" target="_blank" rel="noopener noreferrer" class="hfb-btn-secondary">
-                            <?php esc_html_e( 'Browse All Templates →', 'header-footer-builder-for-elementor' ); ?>
+                        <a href="https://turbo-addons.com/pricing/" target="_blank" rel="noopener noreferrer" class="hfb-btn-secondary">
+                            <?php esc_html_e( 'Upgrade to Turbo Addons Pro →', 'header-footer-builder-for-elementor' ); ?>
                         </a>
                     </div>
 
