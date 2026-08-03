@@ -1,0 +1,23 @@
+name: PHPCS
+
+on:
+  push:
+    branches: [ release/**, main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+      - name: Install dependencies
+        run: |
+          composer require --dev squizlabs/php_codesniffer:^3.7 wp-coding-standards/wpcs:^2.3
+      - name: Run PHPCS (WordPress)
+        run: |
+          vendor/bin/phpcs --standard=vendor/wp-coding-standards/wpcs/WordPress --extensions=php --ignore=vendor/** --runtime-set testVersion 8.0
