@@ -57,6 +57,7 @@ class HFB_Issue_Reporter {
 			'hfb-error-reports',
 			[ __CLASS__, 'render_admin_page' ]
 		);
+		add_action( 'admin_post_hfb_update_settings', [ __CLASS__, 'admin_update_settings' ] );
 	}
 
 	/**
@@ -81,6 +82,17 @@ class HFB_Issue_Reporter {
 				<?php wp_nonce_field( 'hfb_clear_errors_action', 'hfb_clear_errors_nonce' ); ?>
 				<input type="hidden" name="action" value="hfb_clear_errors">
 				<button class="button button-secondary" type="submit"><?php esc_html_e( 'Clear Captured Errors', 'header-footer-builder-for-elementor' ); ?></button>
+			</form>
+
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom:24px;">
+				<?php wp_nonce_field( 'hfb_update_settings_action', 'hfb_update_settings_nonce' ); ?>
+				<input type="hidden" name="action" value="hfb_update_settings">
+				<label style="display:flex;align-items:center;gap:10px;">
+					<input type="checkbox" name="enable_wp_body_open_fallback" value="1" <?php checked( get_option( 'tahefobu_enable_wp_body_open_fallback', '1' ), '1' ); ?>>
+					<span><?php esc_html_e( 'Enable server-side header fallback (wp_body_open)', 'header-footer-builder-for-elementor' ); ?></span>
+				</label>
+				<p class="description" style="margin:8px 0 0;"><?php esc_html_e( 'When enabled the plugin will output a header fallback via wp_body_open where supported. Disable to revert to JS-only fallback.', 'header-footer-builder-for-elementor' ); ?></p>
+				<button class="button button-primary" type="submit" style="margin-top:8px;"><?php esc_html_e( 'Save Settings', 'header-footer-builder-for-elementor' ); ?></button>
 			</form>
 			<?php if ( empty( $errors ) ) : ?>
 				<p><?php esc_html_e( 'No captured errors found.', 'header-footer-builder-for-elementor' ); ?></p>
@@ -129,6 +141,25 @@ class HFB_Issue_Reporter {
 		delete_option( 'hfb_captured_errors' );
 
 		wp_safe_redirect( admin_url( 'tools.php?page=hfb-error-reports&cleared=1' ) );
+		exit;
+	}
+
+	/**
+	 * Handle updating HFB settings from admin page.
+	 */
+	public static function admin_update_settings() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Permission denied.', 'header-footer-builder-for-elementor' ) );
+		}
+
+		if ( ! isset( $_POST['hfb_update_settings_nonce'] ) || ! wp_verify_nonce( wp_unslash( $_POST['hfb_update_settings_nonce'] ), 'hfb_update_settings_action' ) ) {
+			wp_die( esc_html__( 'Invalid nonce.', 'header-footer-builder-for-elementor' ) );
+		}
+
+		$enabled = isset( $_POST['enable_wp_body_open_fallback'] ) && '1' === $_POST['enable_wp_body_open_fallback'] ? '1' : '0';
+		update_option( 'tahefobu_enable_wp_body_open_fallback', $enabled );
+
+		wp_safe_redirect( admin_url( 'tools.php?page=hfb-error-reports&updated=1' ) );
 		exit;
 	}
 
