@@ -8,7 +8,7 @@ Stable tag: 1.2.7
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
-**Header Footer Builder for Eelementor** for WordPress & WooCommerce. Beginner-friendly, eCommerce-ready, optimized and fully compatible Plugin.
+**Header Footer Builder for Elementor** for WordPress & WooCommerce. Beginner-friendly, eCommerce-ready, optimized and fully compatible Plugin.
 
 == Description ==
 

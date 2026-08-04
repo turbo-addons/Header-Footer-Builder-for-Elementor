@@ -292,6 +292,85 @@ class HFB_Issue_Reporter {
 	}
 
 	/**
+	 * Detect the hosting provider based on known constants, env vars, and server signatures.
+	 */
+	private static function detect_hosting( $server_software ) {
+		$sw = strtolower( $server_software );
+
+		// --- Constant-based detection (most reliable) ---
+		if ( defined( 'WPE_APIKEY' ) )                          return 'WP Engine';
+		if ( defined( 'KINSTA_DEV_ENV' ) || defined( 'KINSTA_CACHE_ZONE' ) ) return 'Kinsta';
+		if ( defined( 'FLYWHEEL_CONFIG_DIR' ) )                 return 'Flywheel (WP Engine)';
+		if ( defined( 'PANTHEON_ENVIRONMENT' ) )                return 'Pantheon';
+		if ( defined( 'GD_SYSTEM_PLUGIN_DIR' ) )                return 'GoDaddy';
+		if ( defined( 'IS_PRESSABLE' ) )                        return 'Pressable';
+		if ( defined( 'WPCOMSH_VERSION' ) )                     return 'WordPress.com';
+		if ( defined( 'ATOMIC_CLIENT_ID' ) )                    return 'WordPress.com Atomic';
+		if ( defined( 'WPENGINE_ACCOUNT' ) )                    return 'WP Engine';
+		if ( defined( 'CLOUDWAYS_APP_ID' ) )                    return 'Cloudways';
+
+		// --- Environment variable based ---
+		if ( function_exists( 'getenv' ) ) {
+			if ( false !== getenv( 'SPINUPWP_SITE' ) )          return 'SpinupWP';
+			if ( false !== getenv( 'KINSTA_CACHE_ZONE' ) )      return 'Kinsta';
+			if ( false !== getenv( 'CLOUDWAYS_APP_ID' ) )       return 'Cloudways';
+			if ( false !== getenv( 'PLATFORM_APPLICATION_NAME' ) ) return 'Platform.sh';
+			if ( false !== getenv( 'LANDO_INFO' ) )             return 'Lando (Local Dev)';
+			if ( false !== getenv( 'DDEV_SITENAME' ) )          return 'DDEV (Local Dev)';
+			if ( false !== getenv( 'LOCALWP_SITE_ID' ) )        return 'Local by Flywheel (Local Dev)';
+		}
+
+		// --- SERVER_NAME / hostname based ---
+		$hostname = isset( $_SERVER['SERVER_NAME'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) ) ) : '';
+		if ( false !== strpos( $hostname, 'hostinger' ) )       return 'Hostinger';
+		if ( false !== strpos( $hostname, 'namecheap' ) )       return 'Namecheap';
+		if ( false !== strpos( $hostname, 'siteground' ) )      return 'SiteGround';
+		if ( false !== strpos( $hostname, 'bluehost' ) )        return 'Bluehost';
+		if ( false !== strpos( $hostname, 'dreamhost' ) )       return 'DreamHost';
+		if ( false !== strpos( $hostname, 'a2hosting' ) )       return 'A2 Hosting';
+		if ( false !== strpos( $hostname, 'inmotionhosting' ) ) return 'InMotion Hosting';
+		if ( false !== strpos( $hostname, 'liquidweb' ) )       return 'Liquid Web';
+		if ( false !== strpos( $hostname, 'wpmudev' ) )         return 'WPMU DEV Hosting';
+		if ( false !== strpos( $hostname, 'ionos' ) )           return 'IONOS (1&1)';
+		if ( false !== strpos( $hostname, '1and1' ) )           return 'IONOS (1&1)';
+		if ( false !== strpos( $hostname, 'ovh' ) )             return 'OVHcloud';
+		if ( false !== strpos( $hostname, 'hetzner' ) )         return 'Hetzner';
+		if ( false !== strpos( $hostname, 'digitalocean' ) )    return 'DigitalOcean';
+		if ( false !== strpos( $hostname, 'vultr' ) )           return 'Vultr';
+		if ( false !== strpos( $hostname, 'linode' ) || false !== strpos( $hostname, 'akamai' ) ) return 'Linode / Akamai Cloud';
+		if ( false !== strpos( $hostname, 'amazonaws' ) )       return 'Amazon AWS';
+		if ( false !== strpos( $hostname, 'googleusercontent' ) || false !== strpos( $hostname, 'google.cloud' ) ) return 'Google Cloud';
+		if ( false !== strpos( $hostname, 'azure' ) )           return 'Microsoft Azure';
+		if ( false !== strpos( $hostname, 'wpx.net' ) )         return 'WPX Hosting';
+		if ( false !== strpos( $hostname, 'rocket.net' ) )      return 'Rocket.net';
+		if ( false !== strpos( $hostname, 'nexcess' ) )         return 'Nexcess';
+		if ( false !== strpos( $hostname, 'cloudaccess' ) )     return 'CloudAccess.net';
+		if ( false !== strpos( $hostname, 'wpbeginner' ) )      return 'Bluehost (WPBeginner)';
+		if ( false !== strpos( $hostname, 'fastcomet' ) )       return 'FastComet';
+		if ( false !== strpos( $hostname, 'tsohost' ) )         return 'TSO Host';
+		if ( false !== strpos( $hostname, 'krystal' ) )         return 'Krystal Hosting';
+		if ( false !== strpos( $hostname, 'kualo' ) )           return 'Kualo';
+		if ( false !== strpos( $hostname, 'interserver' ) )     return 'InterServer';
+		if ( false !== strpos( $hostname, 'hostgator' ) )       return 'HostGator';
+		if ( false !== strpos( $hostname, 'ipage' ) )           return 'iPage';
+		if ( false !== strpos( $hostname, 'fatcow' ) )          return 'FatCow';
+		if ( false !== strpos( $hostname, 'justhost' ) )        return 'JustHost';
+		if ( false !== strpos( $hostname, 'hostpapa' ) )        return 'HostPapa';
+		if ( false !== strpos( $hostname, 'greengeeks' ) )      return 'GreenGeeks';
+		if ( false !== strpos( $hostname, 'scalahosting' ) )    return 'Scala Hosting';
+		if ( false !== strpos( $hostname, 'chemicloud' ) )      return 'ChemiCloud';
+		if ( false !== strpos( $hostname, 'verpex' ) )          return 'Verpex';
+		if ( false !== strpos( $hostname, 'ultahost' ) )        return 'UltaHost';
+		if ( false !== strpos( $hostname, 'wphosting' ) )       return 'WP Hosting';
+
+		// --- Server software signature based ---
+		if ( false !== strpos( $sw, 'litespeed' ) )             return 'LiteSpeed Server (Hostinger / Namecheap / A2 / SiteGround possible)';
+		if ( false !== strpos( $sw, 'openresty' ) )             return 'OpenResty / Nginx (Cloudways / DigitalOcean possible)';
+
+		return 'Unknown (Server: ' . $server_software . ')';
+	}
+
+	/**
 	 * Send a minimal, GDPR-friendly report to support.
 	 */
 	private static function send_report( $message, $file, $line ) {
@@ -315,12 +394,21 @@ class HFB_Issue_Reporter {
 			return;
 		}
 
+		$server_software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : 'Unknown';
+		$php_version     = phpversion();
+		$wp_version      = get_bloginfo( 'version' );
+		$hosting         = self::detect_hosting( $server_software );
+
 		$body = sprintf(
-			"Site URL: %s\nError Message: %s\nFile Path: %s\nLine Number: %d\n",
+			"Site URL: %s\nError Message: %s\nFile Path: %s\nLine Number: %d\n\n--- Server Info ---\nHosting: %s\nServer Software: %s\nPHP Version: %s\nWordPress Version: %s\n",
 			esc_url( home_url( '/' ) ),
 			sanitize_text_field( $message ),
 			sanitize_text_field( $file ),
-			$line_number
+			$line_number,
+			$hosting,
+			$server_software,
+			$php_version,
+			$wp_version
 		);
 
 		$headers = [
