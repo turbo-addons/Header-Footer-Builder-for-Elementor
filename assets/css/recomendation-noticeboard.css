@@ -44,8 +44,8 @@
     background: linear-gradient(135deg, #1b2860 0%, #253a8b 45%, #243c94 100%);
     border-radius: 18px;
     overflow: hidden;
-    min-height: 200px;
-    max-height: 250px;
+    min-height: 240px ;
+    /* max-height: 250px; */
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -79,7 +79,7 @@
 .hfb-notice-headline {
     margin: 0;
     font-size: 16px;
-    color: #e8ebff;
+    color: #e8ebff !important;
     line-height: 1.7;
     max-width: 42rem;
 }
