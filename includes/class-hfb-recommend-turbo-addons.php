@@ -85,28 +85,26 @@ class HFB_Recommend_Turbo_Addons {
         <div id="hfb-turbo-notice" class="notice is-dismissible">
             <div class="hfb-notice-inner">
 
-            <!-- Flex Layout -->
-            <div style="
-                display:flex;
-                align-items:stretch; 
-                justify-content:space-between;
-                gap:20px;
-            ">
-                <!-- Left: Text + Button -->
-                <div style="width:70%; flex:1; display:flex; flex-direction:column; justify-content:center;">
-                         <!-- Heading -->
-                    <p style="margin:0 0 12px 0;">
-                        <strong style="color:#ff9a00; font-size:20px; line-height:1.4;">
-                            <?php esc_html_e( 'Thanks for Installing Header Footer Builder!', 'header-footer-builder-for-elementor' ); ?>
-                        </strong>
+                <div class="hfb-notice-stripe"></div>
+
+                <div class="hfb-notice-body">
+
+                    <div class="hfb-social-proof">
+                        <!-- <span class="hfb-stars">★★★★★</span> -->
+                        <h3 class="hfb-notice-heading"><?php esc_html_e( 'Thanks for Installing Header Footer Builder!', 'header-footer-builder-for-elementor' ); ?></h3>
+                    </div>
+
+                    <p class="hfb-notice-headline">
+                        <?php esc_html_e( 'Add Turbo Addons: Get 200+ full website templates, regular updates, and weekly fresh designs. Right now!', 'header-footer-builder-for-elementor' ); ?>
+                        <span class="hfb-badge"><?php esc_html_e( '60% OFF', 'header-footer-builder-for-elementor' ); ?></span>
                     </p>
 
-                    <p style="margin:0 0 15px 0; font-size:14px; line-height:1.6; color:#444;">
-                        <?php esc_html_e(
-                            'Add Turbo Addons → 200+ full website templates + library upgrades constantly + weekly fresh designs + 60% off – offer active now',
-                            'header-footer-builder-for-elementor'
-                        ); ?>
-                    </p>
+                    <ul class="hfb-notice-features">
+                        <li><?php esc_html_e( 'Unlock WooCommerce Features', 'header-footer-builder-for-elementor' ); ?></li>
+                        <li><?php esc_html_e( '1-Click Import', 'header-footer-builder-for-elementor' ); ?></li>
+                        <li><?php esc_html_e( 'New Designs Added Weekly', 'header-footer-builder-for-elementor' ); ?></li>
+                        <li><?php esc_html_e( 'Works with Free Elementor', 'header-footer-builder-for-elementor' ); ?></li>
+                    </ul>
 
                     <div class="hfb-notice-actions">
                         <a href="<?php echo esc_url( $action_url ); ?>" class="hfb-btn-primary">
