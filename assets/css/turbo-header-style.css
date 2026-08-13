@@ -98,3 +98,14 @@
   transition: transform .25s ease, opacity .25s ease;
   will-change: transform;
 }
+
+/* 6) Header Effects — Transparent → Solid on Scroll
+   (editor-driven; see includes/class-tahefobu-header-effects.php) */
+.tahefobu-effects-transparent-yes {
+  background-color: transparent !important;
+  position: absolute;
+}
+
+.tahefobu-effects-solid-shadow {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}

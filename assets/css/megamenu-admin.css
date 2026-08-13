@@ -1,0 +1,44 @@
+/*--------------------------------------------------------------
+   Mega Menu — admin fields in Appearance → Menus
+---------------------------------------------------------------*/
+.tahefobu-megamenu-item-fields {
+    margin: 6px 0 0;
+    padding: 10px 12px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-left: 3px solid #7c3aed;
+    border-radius: 3px;
+}
+
+.tahefobu-megamenu-item-fields hr {
+    margin: 8px 0 10px;
+    border: 0;
+    border-top: 1px solid #dcdcde;
+}
+
+.tahefobu-megamenu-item-fields .tahefobu-megamenu-title {
+    margin: 0 0 8px;
+    color: #7c3aed;
+}
+
+.tahefobu-megamenu-item-fields p {
+    margin: 6px 0 0;
+}
+
+.tahefobu-megamenu-item-fields label {
+    display: block;
+}
+
+.tahefobu-megamenu-item-fields .tahefobu-megamenu-edit-link {
+    margin-top: 8px;
+}
+
+.tahefobu-megamenu-item-fields .tahefobu-megamenu-edit-link a {
+    color: #7c3aed;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tahefobu-megamenu-item-fields .tahefobu-megamenu-edit-link a:hover {
+    text-decoration: underline;
+}

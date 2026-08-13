@@ -1,0 +1,21 @@
+# IDE & AI tools
+.claude/
+.github-copilot-instructions.md
+.cursor/
+.vscode/
+
+# Third-party vendor libraries (not authored by this plugin)
+vendor/freemius/
+vendor/select2/
+
+# Node / Composer dependencies
+node_modules/
+composer.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.zip
+*.tar.gz
