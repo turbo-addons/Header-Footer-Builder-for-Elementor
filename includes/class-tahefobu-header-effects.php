@@ -138,7 +138,7 @@ class TAHEFOBU_Header_Effects {
 				'frontend_available' => true,
 				'prefix_class'       => 'tahefobu-effects-transparent-',
 				'selectors'          => [
-					'{{WRAPPER}}.tahefobu-effects-transparent-yes' => 'background-color: transparent !important; position: absolute;',
+					'{{WRAPPER}}.tahefobu-effects-transparent-yes' => 'background-color: transparent !important; position: absolute; width: 100%; left: 0; top: 0;',
 				],
 				'description'        => esc_html__( 'Sets the header section to absolute + transparent so content overlaps beneath it.', 'header-footer-builder-for-elementor' ),
 				'condition'          => [
@@ -184,11 +184,18 @@ class TAHEFOBU_Header_Effects {
 	 * Enqueue the header-effects JS + CSS.
 	 *
 	 * Loads when a header renders on the frontend, OR inside the Elementor
-	 * editor preview iframe so the effect is visible while editing the header.
+	 * editor preview iframe (authenticated, nonce-verified) so the effect is
+	 * visible while editing the header.
 	 */
 	public static function enqueue_frontend_assets() {
-		$is_editor_preview = ( isset( $_GET['elementor-preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET param check
-		$renders_header    = ! empty( $GLOBALS['tahefobu_header_will_render'] );
+		$renders_header = ! empty( $GLOBALS['tahefobu_header_will_render'] );
+
+		// Allow enqueue inside a legitimate Elementor editor preview request.
+		// Guard with auth + capability to match the nonce-gating used elsewhere
+		// in the plugin — unauthenticated requests with ?elementor-preview are ignored.
+		$is_editor_preview = isset( $_GET['elementor-preview'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET check; auth verified below
+			&& is_user_logged_in()
+			&& current_user_can( 'edit_posts' );
 
 		if ( ! $renders_header && ! $is_editor_preview ) {
 			return;

@@ -97,7 +97,10 @@ jQuery(function ($) {
 
   tahefobuInitHeaderEffects();
 
-  // Re-evaluate once images/scripts finish loading so heights are final.
+  // Re-evaluate once images/scripts finish loading so heights are final and
+  // any lazily-rendered Elementor sections have their data-settings in place.
+  // tahefobuEffectsReady guards against re-binding the scroll handler, so only
+  // the element collection and an immediate state update run on this second call.
   $(window).on('load', function () {
     tahefobuInitHeaderEffects();
   });

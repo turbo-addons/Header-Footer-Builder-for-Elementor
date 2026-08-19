@@ -146,11 +146,20 @@ if ( ! function_exists( 'tahefobu_register_assets' ) ) {
             'all'
         );
 
+        // Font Awesome (used by the mega menu icon picker + walker icons).
+        wp_register_style(
+            'tahefobu-font-awesome',
+            TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/vendor/font-awesome/css/all.min.css',
+            [],
+            '5.15.4',
+            'all'
+        );
+
         // Standalone Mega Menu widget.
         wp_register_style(
             'tahefobu-mega-menu-style',
             TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/mega-menu-hf.css',
-            [],
+            [ 'tahefobu-font-awesome' ],
             $ver,
             'all'
         );
@@ -160,6 +169,13 @@ if ( ! function_exists( 'tahefobu_register_assets' ) ) {
             [ 'jquery' ],
             $ver,
             true
+        );
+        wp_localize_script(
+            'tahefobu-mega-menu-script',
+            'tahefobuMegaAjax',
+            [
+                'restUrl' => esc_url_raw( rest_url( 'tahefobu/v1/' ) ),
+            ]
         );
 
         // JS

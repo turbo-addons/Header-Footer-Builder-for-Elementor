@@ -130,7 +130,7 @@ jQuery( function ( $ ) {
         $( '#thfb-create-title' )
             .val( '' )
             .attr( 'placeholder', type === 'footer' ? 'e.g. Main Footer' : 'e.g. Main Header' );
-        $( '#thfb-create-sticky' ).prop( 'checked', false );
+        $( '#thfb-create-sticky' ).prop( 'checked', true );
         $( '#thfb-create-animation' ).prop( 'checked', false );
         $( '#thfb-create-header-opts' ).toggle( type === 'header' );
 

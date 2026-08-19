@@ -93,7 +93,8 @@ function tahefobu_render_header_template_popup() {
             <div class="tahefobu-header-popup-header-style">
                 <h3><?php esc_html_e('Header Style', 'header-footer-builder-for-elementor'); ?></h3>
                 <div class="tahefobu-style-options">
-                    <label><input type="checkbox" id="tahefobu_is_sticky" /> <?php esc_html_e('Make Header Sticky', 'header-footer-builder-for-elementor'); ?></label>
+                    <label><input type="checkbox" id="tahefobu_is_sticky" checked /> <?php esc_html_e('Make Header Sticky', 'header-footer-builder-for-elementor'); ?></label>
+                    <p class="tahefobu-sticky-warning"><?php esc_html_e('Note: The Header Effects feature will not work unless "Make Header Sticky" is enabled. Turn it on to use Header Effects.', 'header-footer-builder-for-elementor'); ?></p>
                     <label><input type="checkbox" id="tahefobu_has_animation" /> <?php esc_html_e('Enable Scroll Animation', 'header-footer-builder-for-elementor'); ?></label>
                 </div>
                 <div class="tahefobu-header-popup-actions" style="margin-top: 15px;">
@@ -657,6 +658,7 @@ add_action('admin_footer-edit.php', function () {
                 <h3><?php esc_html_e('Header Style', 'header-footer-builder-for-elementor'); ?></h3>
                 <div class="tahefobu-style-options">
                     <label><input type="checkbox" id="tahefobu_edit_is_sticky" /> <?php esc_html_e('Make Header Sticky', 'header-footer-builder-for-elementor'); ?></label>
+                    <p class="tahefobu-sticky-warning"><?php esc_html_e('Note: The Header Effects feature will not work unless "Make Header Sticky" is enabled. Turn it on to use Header Effects.', 'header-footer-builder-for-elementor'); ?></p>
                     <label><input type="checkbox" id="tahefobu_edit_has_animation" /> <?php esc_html_e('Enable Scroll Animation', 'header-footer-builder-for-elementor'); ?></label>
                 </div>
             </div>

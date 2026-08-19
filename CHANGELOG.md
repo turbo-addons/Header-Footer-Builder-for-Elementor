@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- Full ElementsKit-style Mega Menu feature set (per-menu-item): icon + icon color, badge (text/color/background), mega menu width type (Default / Full / Custom) with custom width, position type (Default / Relative), Ajax load, and mobile submenu content type (builder content vs WP submenu list).
+- Tabbed "Mega Menu" admin modal (Content / Icon / Badge / Settings) opened from Appearance → Menus, with a template select and a "Create Mega Menu Template" button that creates a new Elementor template and opens it in the editor.
+- Menu-level "Enable this menu for Megamenu content" metabox.
+- REST endpoints for saving/loading menu-item settings and Ajax-loading megamenu content, plus a content-editor redirect endpoint.
+- Mega Menu walker now renders badges, icons, submenu indicators, width data attributes, position classes, and the Elementor megamenu panel (with Ajax-load placeholder).
+
 ## [1.3.0] - 2026-08-12
 ### Added
 - Advanced display conditions for headers & footers: Front Page, All Pages, 404, Search Results, Date Archives, taxonomy term archives, author archives, logged-in/logged-out users, user roles, and device targeting (desktop/tablet/mobile). Backward-compatible with existing saved conditions.
