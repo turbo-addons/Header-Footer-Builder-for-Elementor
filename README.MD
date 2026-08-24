@@ -2,9 +2,9 @@
 Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
 Tags: header footer builder, elementor header, elementor footer, elementor templates, mega menu
 Requires at least: 4.7.0  
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv3  
 License URI: https://opensource.org/licenses/GPL-3.0  
 
@@ -188,6 +188,11 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 == Changelog ==
+
+### Version 1.3.1
+
+ - Update Plugin Logo
+ - Update the plugin user dashboard
 
 ### Version 1.3.0
 
