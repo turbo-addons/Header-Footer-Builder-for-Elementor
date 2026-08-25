@@ -184,6 +184,12 @@ Set up smart display rules for your headers and footers:
 ### Q: Can I make my header transparent and turn solid on scroll?
 **A:** Yes! Use the **Header Effects** panel in the Elementor editor (Advanced tab of any Section or Container in a header template). You can set a transparent header, a solid scroll state, the scroll distance that triggers the transition, and a bottom shadow.
 
+### Q: Can I combine a sticky header with scroll or transparent effects?
+**A:** Yes. You can enable the **sticky header** option and pair it with **scroll animations** or the **Header Effects** panel to keep your header fixed while it changes appearance as visitors scroll.
+
+### Q: How do I create a mega menu with this plugin?
+**A:** Assign an Elementor template to any top-level menu item from **Appearance → Menus**, or use the standalone **Mega Menu** widget. You can open the panel on hover or click, control its width and alignment, style it, and enable a responsive mobile menu.
+
 ### Q: How can I edit the display conditions of my header/footer?
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
