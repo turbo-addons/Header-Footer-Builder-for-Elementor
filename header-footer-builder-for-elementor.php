@@ -5,10 +5,10 @@
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
  * Version: 1.3.1
  * Requires at least: 4.7.0
- * Author: turbo addons 
+ * Author: turbo addons
  * Author URI: https://wp-turbo.com/
- * License: GPLv3
- * License URI: https://opensource.org/licenses/GPL-3.0
+ * License: GPL-3.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: header-footer-builder-for-elementor
  * Elementor tested up to: 4.2.3
  * Elementor Pro tested up to: 4.2.3
