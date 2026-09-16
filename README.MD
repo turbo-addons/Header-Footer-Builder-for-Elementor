@@ -195,6 +195,11 @@ Set up smart display rules for your headers and footers:
 
 == Changelog ==
 
+= Version 1.3.3 =
+
+ - Fixed : Fatal errors and header/footer showing without CSS (FOUC) issues.
+ - Improved : Mega Menu dropdown, mobile menu, and per-item settings.
+
 = Version 1.3.2 =
 
  - Fixed : Recommendation notice no longer reappears on every login after dismissal — dismissal is now saved per user.
