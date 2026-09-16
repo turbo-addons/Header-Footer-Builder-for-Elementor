@@ -3,7 +3,7 @@
  * Plugin Name: Header Footer Builder for Elementor
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
- * Version: 1.3.2
+ * Version: 1.3.3
  * Requires at least: 4.7.0
  * Author: turbo addons
  * Author URI: https://wp-turbo.com/
@@ -45,6 +45,28 @@ if ( class_exists( 'WPPulse_SDK' ) ) {
 
 
 /**
+ * Guarded require_once for plugin components.
+ *
+ * A plain `require_once` on a missing file fatals the whole site (e.g. after an
+ * interrupted or partial plugin update). This helper loads the file only when it
+ * actually exists and is readable, so a single missing file degrades gracefully
+ * instead of white-screening the site.
+ *
+ * @param string $relative_path Path relative to the plugin root.
+ * @return bool True if the file was loaded, false otherwise.
+ */
+function tahefobu_require_component( $relative_path ) {
+    $absolute_path = plugin_dir_path( __FILE__ ) . $relative_path;
+
+    if ( ! is_readable( $absolute_path ) ) {
+        return false;
+    }
+
+    require_once $absolute_path;
+    return true;
+}
+
+/**
  * Main Plugin Class
  * @since 1.0.0
  */
@@ -80,8 +102,15 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
                 global $hfbfe_fs;
 
                 if ( ! isset( $hfbfe_fs ) ) {
-                    // Include Freemius SDK.
-                    require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
+                    // Include Freemius SDK (guarded — a missing vendor file must not fatal the site).
+                    $freemius_start = dirname( __FILE__ ) . '/vendor/freemius/start.php';
+                    if ( file_exists( $freemius_start ) ) {
+                        require_once $freemius_start;
+                    }
+
+                    if ( ! function_exists( 'fs_dynamic_init' ) ) {
+                        return null;
+                    }
 
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Freemius SDK variable
                     $hfbfe_fs = fs_dynamic_init( array(
@@ -119,23 +148,25 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             do_action( 'hfbfe_fs_loaded' );
         }
 
-        require_once plugin_dir_path( __FILE__ ) . 'includes/class-hfb-issue-reporter.php';
+        tahefobu_require_component( 'includes/class-hfb-issue-reporter.php' );
         add_action( 'plugins_loaded', [ 'HFB_Issue_Reporter', 'bootstrap' ], 1 );
 
         // Header Effects (transparent → solid on scroll) — registered directly
         // on Elementor Section/Container elements inside header templates.
-        require_once plugin_dir_path( __FILE__ ) . 'includes/class-tahefobu-header-effects.php';
+        tahefobu_require_component( 'includes/class-tahefobu-header-effects.php' );
         add_action( 'elementor/init', [ 'TAHEFOBU_Header_Effects', 'init' ] );
 
         // Mega Menu — per-menu-item settings in the WordPress menu editor +
         // custom Walker used by the Mega Menu widget.
-        require_once plugin_dir_path( __FILE__ ) . 'includes/class-tahefobu-megamenu.php';
+        tahefobu_require_component( 'includes/class-tahefobu-megamenu.php' );
         add_action( 'plugins_loaded', [ 'TAHEFOBU_Mega_Menu', 'init' ] );
 
 
 
         // Load helper once — only here, not again in load_header_footer_templates().
-        include_once plugin_dir_path( __FILE__ ) . 'helper/helper.php';
+        if ( ! tahefobu_require_component( 'helper/helper.php' ) ) {
+            return;
+        }
         $this->define_constants();
         // Frontend assets are enqueued conditionally inside load_header_footer_templates()
         // after template matching runs (template_redirect priority 9).
@@ -162,7 +193,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     private function define_constants() {
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.3.2' );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.3.3' );
     }
 
     /**
@@ -172,8 +203,41 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
      * @since 1.0.0
      */
     public function tahefobu_header_footer_builder_for_elementor_enqueue_scripts_styles() {
-        // Only enqueue when our header will actually render on this page.
-        if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) {
+        // Enqueue only when a header or footer will actually render on this page.
+        $header_will_render = ! empty( $GLOBALS['tahefobu_header_will_render'] );
+        $footer_will_render = ! empty( $GLOBALS['tahefobu_footer_rendered'] );
+
+        if ( ! $header_will_render && ! $footer_will_render ) {
+            return;
+        }
+
+        // Ensure the widget base styles are registered before enqueuing them. The
+        // register hook runs on the same `wp_enqueue_scripts` action but is added
+        // after this callback, so call it directly to guarantee registration order.
+        if ( function_exists( 'tahefobu_register_assets' ) ) {
+            tahefobu_register_assets();
+        }
+
+        // Enqueue every widget base stylesheet early (into <head>) so the header
+        // and footer widgets are never painted as an unstyled list — the "menu
+        // without CSS" flash happens when these are enqueued too late (during
+        // wp_body_open / wp_footer Elementor rendering).
+        $widget_styles = [
+            'tahefobu-navigation-menu-style',
+            'tahefobu-icon-button-style',
+            'tahefobu-top-bar-widgets-style',
+            'tahefobu-site-logo-style',
+            'tahefobu-copy-right-style',
+            'tahefobu-font-awesome',
+            'tahefobu-mega-menu-style',
+        ];
+        foreach ( $widget_styles as $handle ) {
+            if ( wp_style_is( $handle, 'registered' ) && ! wp_style_is( $handle, 'enqueued' ) ) {
+                wp_enqueue_style( $handle );
+            }
+        }
+
+        if ( ! $header_will_render ) {
             return;
         }
 
@@ -522,7 +586,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
 /**
  * Recommend Turbo Addons if Elementor Pro is not active
  */
-require_once plugin_dir_path( __FILE__ ) . 'includes/class-hfb-recommend-turbo-addons.php';
+tahefobu_require_component( 'includes/class-hfb-recommend-turbo-addons.php' );
 
 /**
  * On plugin activation — set a flag so we can redirect to our dashboard.

@@ -1,10 +1,34 @@
 # Changelog
 
+## [1.3.3] - 2026-09-16
+### Added
+- "Menu Alignment" (left/center/right) control in the Mega Menu widget's Style → Mobile Menu section.
+- "Menu Padding" control in the Mega Menu widget's Style → Mobile Menu section.
+- "List Style" switcher in the Mega Menu widget's Style → Dropdown section (show/hide submenu bullets).
+- "Enable icon" toggle in the Mega Menu per-item settings modal (Appearance → Menus) so an icon can be switched off without deleting the selection.
+
+### Removed
+- Mega Menu Content tab "Item Alignment", "Toggle Alignment", and "Align" controls (they had no visible effect; mobile text alignment is now handled by "Menu Alignment" in the Style tab).
+- Menu-level "Enable this menu for Megamenu content" checkbox in Appearance → Menus (mega menu is now enabled per-item only, via the item's "Mega Menu" modal).
+
+### Fixed
+- Fatal error `Too few arguments to function TAHEFOBU_Mega_Menu::render_item_fields()` — the `wp_nav_menu_item_custom_fields` hook fires with 4 arguments on many sites while the callback required 5. The 5th parameter is now optional.
+- Fatal error `Failed opening required` after interrupted/partial plugin updates — plugin component `require_once` calls are now guarded so a single missing file degrades gracefully instead of white-screening the site.
+- Header/footer widgets (Menu, Icon Button, Top Bar, Site Logo, Copyright, Mega Menu) painting as an unstyled list — their base stylesheets are now enqueued in `<head>` whenever a header or footer will render, eliminating the "menu without CSS" flash and part of the FOUC.
+- Mega Menu mobile "Divider" switcher had no effect when unchecked — the divider is now opt-in via the switcher instead of an unconditional default border.
+- Mega Menu "Menu Item Width" control was resizing dropdown (submenu) items instead of top-level menu items.
+- Mega Menu mobile menu showed a double scrollbar (page + menu) when open — page scrolling is now locked while the menu is open.
+- Mega Menu dropdown (submenu) items were showing list-style bullets by default — now hidden unless the "List Style" switcher is enabled.
+- Mega Menu "Item Padding" (Dropdown section) left/right values now also inset the dropdown divider, so horizontal padding creates a visible gap (previously the divider stayed edge-to-edge).
+- Mega Menu regular submenu dropdowns were not showing on desktop (hover or click) — only the Elementor mega panel had show rules. Desktop dropdowns now appear on hover/click like the mobile accordion.
+- Mega Menu desktop dropdowns near the right edge of the screen were being clipped — they now flip to open leftward (right-aligned to the item) when they would overflow the viewport.
+- Mega Menu panel alignment could be wrong in the Elementor editor preview (measured before final layout) while correct on the live site — alignment now re-runs after the widget renders and when the panel opens.
+- Security: menu-item titles in the Mega Menu walker are now escaped with `wp_kses()` to prevent stored XSS.
+
 ## [Unreleased]
 ### Added
 - Full ElementsKit-style Mega Menu feature set (per-menu-item): icon + icon color, badge (text/color/background), mega menu width type (Default / Full / Custom) with custom width, position type (Default / Relative), Ajax load, and mobile submenu content type (builder content vs WP submenu list).
 - Tabbed "Mega Menu" admin modal (Content / Icon / Badge / Settings) opened from Appearance → Menus, with a template select and a "Create Mega Menu Template" button that creates a new Elementor template and opens it in the editor.
-- Menu-level "Enable this menu for Megamenu content" metabox.
 - REST endpoints for saving/loading menu-item settings and Ajax-loading megamenu content, plus a content-editor redirect endpoint.
 - Mega Menu walker now renders badges, icons, submenu indicators, width data attributes, position classes, and the Elementor megamenu panel (with Ajax-load placeholder).
 
