@@ -10,11 +10,15 @@
 ### Removed
 - Mega Menu Content tab "Item Alignment", "Toggle Alignment", and "Align" controls (they had no visible effect; mobile text alignment is now handled by "Menu Alignment" in the Style tab).
 - Menu-level "Enable this menu for Megamenu content" checkbox in Appearance → Menus (mega menu is now enabled per-item only, via the item's "Mega Menu" modal).
+- Unused Font Awesome CSS variants (`all.css`, `brands.css`, `regular.css`, `solid.css`, `font-awesome.css`, `fontawesome.css`, `svg-with-js.css`, `v4-shims.css` + their `.min` copies) — only `all.min.css` is enqueued.
+- Dead `assets/css/turbo-header-style.min.css` and empty `assets/css/turbo-footer-template-popup.css`.
+- The silent fatal-error reporter (`HFB_Issue_Reporter`) — the plugin no longer captures PHP errors or automatically emails `support@turbo-addons.com` from users' sites, and the `?test_turbo_error=1` diagnostic and "Tools → HFB Errors" admin page are gone.
 
 ### Fixed
 - Fatal error `Too few arguments to function TAHEFOBU_Mega_Menu::render_item_fields()` — the `wp_nav_menu_item_custom_fields` hook fires with 4 arguments on many sites while the callback required 5. The 5th parameter is now optional.
 - Fatal error `Failed opening required` after interrupted/partial plugin updates — plugin component `require_once` calls are now guarded so a single missing file degrades gracefully instead of white-screening the site.
 - Header/footer widgets (Menu, Icon Button, Top Bar, Site Logo, Copyright, Mega Menu) painting as an unstyled list — their base stylesheets are now enqueued in `<head>` whenever a header or footer will render, eliminating the "menu without CSS" flash and part of the FOUC.
+- Header could flash (or get stuck) as an unstyled list on cached/live sites — the header is now revealed right after first paint (once render-blocking stylesheets are applied), with `load`/timeout safety nets, instead of too early (DOM ready) or too late (`window.load`).
 - Mega Menu mobile "Divider" switcher had no effect when unchecked — the divider is now opt-in via the switcher instead of an unconditional default border.
 - Mega Menu "Menu Item Width" control was resizing dropdown (submenu) items instead of top-level menu items.
 - Mega Menu mobile menu showed a double scrollbar (page + menu) when open — page scrolling is now locked while the menu is open.
@@ -23,7 +27,13 @@
 - Mega Menu regular submenu dropdowns were not showing on desktop (hover or click) — only the Elementor mega panel had show rules. Desktop dropdowns now appear on hover/click like the mobile accordion.
 - Mega Menu desktop dropdowns near the right edge of the screen were being clipped — they now flip to open leftward (right-aligned to the item) when they would overflow the viewport.
 - Mega Menu panel alignment could be wrong in the Elementor editor preview (measured before final layout) while correct on the live site — alignment now re-runs after the widget renders and when the panel opens.
+- Mega Menu dropdown text could overflow past the dropdown edge — the dropdown now sizes to its content (`width: max-content`, capped at 360px) and links wrap with `white-space: normal` / `overflow-wrap: break-word`, so long item titles fit instead of clipping.
+- Navigation Menu dropdown text overflowed its fixed 180px box (inherited `white-space: nowrap`) — the submenu now auto-sizes to its content (capped at 300px) and wraps long item titles.
+- Navigation Menu dropdowns near the right edge of the screen were clipped — first-level submenus now flip to open leftward (right-aligned to the item) when they would overflow the viewport.
 - Security: menu-item titles in the Mega Menu walker are now escaped with `wp_kses()` to prevent stored XSS.
+- Performance: the header template was rendered twice per page (once into a large render-blocking inline JS fallback in `<head>` and again on `wp_body_open`) — the redundant `<head>` pre-render is removed, halving the Elementor render cost and letting the header appear together with the page instead of after it.
+- Performance: widget stylesheets (and the 58 KB Font Awesome) were enqueued on every header/footer page regardless of which widgets the template used — now only the CSS for widgets actually present in the template is loaded in `<head>`, with Font Awesome loading only when the Mega Menu widget is used.
+- Performance: `turbo-header-style.css` was registered under three handles (`tahefobu-header-style`, `tahefobu-site-logo-style`, `tahefobu-copy-right-style`), so the same file could load 2–3× — the site-logo/copyright handles are now stub dependencies of the single `tahefobu-header-style` handle, so the file loads once.
 
 ## [Unreleased]
 ### Added

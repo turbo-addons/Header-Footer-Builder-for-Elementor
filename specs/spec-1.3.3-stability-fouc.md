@@ -21,6 +21,13 @@ issues:
    widgets paint as an unstyled list before CSS arrives.
 4. **Stored XSS risk.** The Mega Menu walker echoes the menu-item title through
    `apply_filters('the_title', ...)` without escaping.
+5. **Performance — header renders twice.** `turbo-header-template.php` pre-rendered the
+   full header markup in `wp_head` (priority 2) as a large render-blocking inline JS
+   fallback, then rendered it again on `wp_body_open`. This doubled the Elementor render
+   cost and delayed `DOMContentLoaded` (which delays the `tahefobu-ready` reveal), making
+   the header appear after the page.
+6. **Dead assets.** Unused Font Awesome CSS variants and stray `.min`/empty CSS files were
+   shipped in the plugin zip.
 
 ## Goals
 
@@ -40,6 +47,8 @@ issues:
 - `includes/class-tahefobu-megamenu.php`
 - `header-footer-builder-for-elementor.php`
 - `header-footer-template/header-builder/turbo-header-render.php`
+- `header-footer-template/header-builder/turbo-header-template.php`
+- `assets/` (dead CSS/JS removal)
 - `CHANGELOG.md`, `README.md`, plugin version bump.
 
 ## Acceptance Criteria
@@ -67,7 +76,13 @@ issues:
    `require_once` calls through it (or equivalent `is_readable` guards).
 3. Escape the Mega Menu walker title with `wp_kses()`.
 4. Enqueue the widget base stylesheets early when header/footer will render.
-5. Bump version to 1.3.3 and update CHANGELOG/README.
+5. Remove the redundant `wp_head` JS-fallback pre-render so the header is rendered once.
+6. Load only the widget stylesheets present in the matched template (conditional asset loading, with a safe fallback), so Font Awesome and unused widget CSS are not enqueued on every page.
+7. Dedupe `turbo-header-style.css` so it is registered under one handle (`tahefobu-header-style`) with the site-logo/copyright handles as stub dependencies (file no longer loads 2–3×).
+8. Add `lint.ps1` — a pre-release PHP syntax checker so a fatal cannot ship again.
+9. Delete the unused Font Awesome CSS variants and stray dead CSS files.
+10. Remove the silent fatal-error reporter (`HFB_Issue_Reporter`, `?test_turbo_error=1`, and the "Tools → HFB Errors" admin page) — the plugin no longer emails `support@turbo-addons.com` from users' sites.
+11. Bump version to 1.3.3 and update CHANGELOG/README.
 
 ## Verification Checklist
 
