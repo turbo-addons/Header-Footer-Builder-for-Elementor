@@ -41,6 +41,10 @@
 - Tabbed "Mega Menu" admin modal (Content / Icon / Badge / Settings) opened from Appearance → Menus, with a template select and a "Create Mega Menu Template" button that creates a new Elementor template and opens it in the editor.
 - REST endpoints for saving/loading menu-item settings and Ajax-loading megamenu content, plus a content-editor redirect endpoint.
 - Mega Menu walker now renders badges, icons, submenu indicators, width data attributes, position classes, and the Elementor megamenu panel (with Ajax-load placeholder).
+- Dashboard cross-sell card promoting the free Turbo Guard security plugin, linking to its WordPress.org plugin page (`https://wordpress.org/plugins/turbo-guard/`).
+
+### Changed
+- Dashboard: creating a header/footer now shows an in-screen "Redirecting to Elementor editor…" loader while the browser navigates to the editor, instead of closing the modal and flashing the template list.
 
 ## [1.3.0] - 2026-08-12
 ### Added

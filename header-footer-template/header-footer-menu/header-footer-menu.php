@@ -487,6 +487,17 @@ function tahefobu_render_dashboard() {
             </div>
         </div>
 
+
+                <!-- Turbo Guard cross-sell (free plugin on WordPress.org) -->
+        <div class="thfb-promo thfb-promo-guard">
+            <h3><span class="dashicons dashicons-shield-alt"></span> <?php esc_html_e( 'Secure your site with Turbo Guard', 'header-footer-builder-for-elementor' ); ?></h3>
+            <p><?php esc_html_e( 'Free malware scanner, firewall, SEO Spam Cleanup, 2FA and vulnerability alerts', 'header-footer-builder-for-elementor' ); ?></p>
+            <a href="https://wordpress.org/plugins/turbo-guard/" target="_blank" rel="noopener noreferrer" class="thfb-btn-promo">
+                <span class="dashicons dashicons-download"></span>
+                <?php esc_html_e( 'Get Turbo Guard — Free', 'header-footer-builder-for-elementor' ); ?>
+            </a>
+        </div>
+
         <!-- Promo -->
         <div class="thfb-promo">
             <h3>🔥 <?php esc_html_e( '200+ Premium Templates', 'header-footer-builder-for-elementor' ); ?></h3>
@@ -497,7 +508,8 @@ function tahefobu_render_dashboard() {
             </a>
         </div>
 
-        
+
+
 
         <!-- Rate -->
         <div class="thfb-panel">
@@ -517,6 +529,7 @@ function tahefobu_render_dashboard() {
     <?php tahefobu_render_conditions_modal(); ?>
     <?php tahefobu_render_video_modal(); ?>
     <?php tahefobu_render_feedback_modal(); ?>
+    <?php tahefobu_render_redirect_overlay(); ?>
 
     <!-- Pass template data to JS -->
     <script>
@@ -792,6 +805,24 @@ function tahefobu_render_feedback_modal() {
                 </button>
                 <button type="button" class="thfb-btn thfb-btn-ghost" id="thfb-feedback-cancel"><?php esc_html_e( 'Cancel', 'header-footer-builder-for-elementor' ); ?></button>
             </div>
+        </div>
+    </div>
+    <?php
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13c. Redirect Loader Overlay HTML
+   Shown after a template is created while the browser navigates
+   to the Elementor editor, so the user gets clear on-screen
+   feedback instead of the tab's native loading spinner.
+───────────────────────────────────────────────────────────── */
+function tahefobu_render_redirect_overlay() {
+    ?>
+    <div id="thfb-redirect-overlay" class="thfb-redirect-overlay" style="display:none;" role="status" aria-live="polite">
+        <div class="thfb-redirect-box">
+            <span class="thfb-redirect-spinner" aria-hidden="true"></span>
+            <p class="thfb-redirect-text"><?php esc_html_e( 'Redirecting to Elementor editor…', 'header-footer-builder-for-elementor' ); ?></p>
+            <p class="thfb-redirect-note"><?php esc_html_e( 'Please wait and do not close this tab.', 'header-footer-builder-for-elementor' ); ?></p>
         </div>
     </div>
     <?php
