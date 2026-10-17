@@ -5,7 +5,6 @@
 .vscode/
 
 # Third-party vendor libraries (not authored by this plugin)
-vendor/freemius/
 vendor/select2/
 
 # Node / Composer dependencies

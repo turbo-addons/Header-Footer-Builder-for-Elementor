@@ -43,7 +43,6 @@ components:
     footer: "2.1.0"
     conditions: "2.1.0"
   admin_dashboard: "2.1.0"
-  freemius_sdk: "2.7.0"  # vendor/freemius
 
 # Dependencies
 requires:
@@ -75,7 +74,6 @@ deployment:
   wordpress_repo: "header-footer-builder-for-elementor"
   version_strategy: "semver"
   rollback: "git revert + tag"
-  freemius_deploy: "auto on tag"
 ```
 
 ## Skills Inventory (`.claude/skills/`)
@@ -114,7 +112,7 @@ deployment:
 # - This manifest (version:)
 # - CHANGELOG.md
 git tag v2.1.1
-git push --tags  # triggers Freemius deploy
+git push --tags
 ```
 
 ## Quality Checklist (per AGENTS.md + skills)

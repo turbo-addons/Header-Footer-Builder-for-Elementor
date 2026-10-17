@@ -1,8 +1,7 @@
 # Pre-release safety net: lint every PHP file in this plugin.
 # Usage: .\lint.ps1
 #
-# Skips vendor/ (Freemius SDK) and dot-directories so only our own code is
-# checked. Exits non-zero when any file fails, so it can be wired into CI or a
+# Skips vendor/ and dot-directories so only our own code is checked. Exits non-zero when any file fails, so it can be wired into CI or a
 # release script to stop a syntax error from shipping a fatal to customers.
 
 $ErrorActionPreference = 'SilentlyContinue'

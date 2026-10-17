@@ -376,6 +376,7 @@ function tahefobu_render_dashboard() {
     $ver       = defined( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION' )
                     ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION : '';
     $logo      = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png';
+    $logoTurboGuard = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-guard-icon.png';
     $templates = tahefobu_get_all_templates_json();
     $headers   = array_filter( $templates, fn($t) => $t['type'] === 'tahefobu_header' );
     $footers   = array_filter( $templates, fn($t) => $t['type'] === 'tahefobu_footer' );
@@ -466,6 +467,24 @@ function tahefobu_render_dashboard() {
     <!-- ══ SIDEBAR ═══════════════════════════════════════════ -->
     <div class="thfb-right-col">
 
+        <!-- Turbo Guard cross-sell (free plugin on WordPress.org) -->
+        <div class="thfb-promo thfb-promo-guard">
+            <h3> 
+                <img src="<?php echo esc_url( $logoTurboGuard ); ?>" alt="Turbo Guard Logo" class="thfb-hero-logoTurboGuard">   
+               <?php esc_html_e( 'Turbo Guard – Security & Malware Scanner - Free', 'header-footer-builder-for-elementor' ); ?></h3>
+            <p><?php esc_html_e( 'Free malware scanner, firewall, SEO Spam Cleanup, 2FA and vulnerability alerts', 'header-footer-builder-for-elementor' ); ?></p>
+            
+            <div class="thfb-turbo-guard-actions">
+                <a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=search&type=term&s=turbo+guard&plugin-search-input=Search+Plugins' ) ); ?>" class="thfb-btn-promo">
+                <span class="dashicons dashicons-download"></span>
+                <?php esc_html_e( 'Install Turbo Guard', 'header-footer-builder-for-elementor' ); ?>
+                </a>
+
+                <a href="https://wordpress.org/plugins/turbo-guard/" target="_blank" rel="noopener noreferrer" class="thfb-btn-promo">
+                    <?php esc_html_e( 'Details', 'header-footer-builder-for-elementor' ); ?>
+                </a>
+            </div>
+        </div>
 
     <!-- How it works -->
         <div class="thfb-panel">
@@ -485,17 +504,6 @@ function tahefobu_render_dashboard() {
                     <li><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e( 'Toggle Active/Draft to show or hide without deleting.', 'header-footer-builder-for-elementor' ); ?></li>
                 </ul>
             </div>
-        </div>
-
-
-                <!-- Turbo Guard cross-sell (free plugin on WordPress.org) -->
-        <div class="thfb-promo thfb-promo-guard">
-            <h3><span class="dashicons dashicons-shield-alt"></span> <?php esc_html_e( 'Secure your site with Turbo Guard', 'header-footer-builder-for-elementor' ); ?></h3>
-            <p><?php esc_html_e( 'Free malware scanner, firewall, SEO Spam Cleanup, 2FA and vulnerability alerts', 'header-footer-builder-for-elementor' ); ?></p>
-            <a href="https://wordpress.org/plugins/turbo-guard/" target="_blank" rel="noopener noreferrer" class="thfb-btn-promo">
-                <span class="dashicons dashicons-download"></span>
-                <?php esc_html_e( 'Get Turbo Guard — Free', 'header-footer-builder-for-elementor' ); ?>
-            </a>
         </div>
 
         <!-- Promo -->

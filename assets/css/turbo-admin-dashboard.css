@@ -53,12 +53,30 @@
 }
 .thfb-hero-text h1 { color:#fff; font-size:24px; font-weight:700; margin:0 0 6px; line-height:1.2; }
 .thfb-hero-text p  { color:rgba(255,255,255,.78); font-size:16px; margin:0; line-height:1.6; }
-.thfb-hero-logo    { height:60px; width:auto; flex-shrink:0; filter:brightness(0) invert(1); opacity:.9; position:relative; z-index:1; }
+.thfb-hero-logo    { 
+    height:60px; 
+    width:auto; 
+    flex-shrink:0; 
+    filter:brightness(0) invert(1); 
+    opacity:.9; 
+    position:relative; 
+    z-index:1; 
+}
+.thfb-hero-logoTurboGuard    { 
+    height:40px; 
+    width:auto; 
+    flex-shrink:0; 
+    position:relative; 
+    z-index:1; 
+}
 .thfb-hero-actions { display:flex; gap:10px; flex-shrink:0; position:relative; z-index:1; }
 .thfb-version-badge {
     display:inline-flex; align-items:center; gap:4px;
     background:rgba(255,255,255,.18); color:rgba(255,255,255,.9);
     padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; margin-top:10px;
+}
+.thfb-turbo-guard-actions{
+    display:flex; gap:10px; flex-shrink:0; position:relative; z-index:1;
 }
 .thfb-version-badge .dashicons { font-size:12px; width:12px; height:12px; }
 
