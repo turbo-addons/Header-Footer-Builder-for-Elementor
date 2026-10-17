@@ -43,7 +43,6 @@ if ( class_exists( 'WPPulse_SDK' ) ) {
     ] );
 }
 
-
 /**
  * Guarded require_once for plugin components.
  *

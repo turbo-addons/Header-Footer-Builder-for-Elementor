@@ -13,11 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  */
 class WPPulse_SDK {
 
-	/**
-	 * Default telemetry endpoint, also used by uninstall.php where init() never runs.
-	 */
-	const DEFAULT_ENDPOINT = 'https://wp-turbo.com/wp-json/wppulse/v1/collect';
-
 	private static $cfg = [];
 	private static $file = '';
 
@@ -38,8 +33,9 @@ class WPPulse_SDK {
 
 		// Track main events.
 		register_activation_hook( self::$file, [ __CLASS__, 'activated' ] );
-		register_deactivation_hook( self::$file, [ __CLASS__, 'deactivated' ] );
+		register_deactivation_hook( self::$file, [ __CLASS__, 'noop' ] ); // Modal handles real deactivation.
 		add_action( 'upgrader_process_complete', [ __CLASS__, 'updated' ], 10, 2 );
+		add_action( 'deleted_plugin', [ __CLASS__, 'uninstalled' ], 10, 2 );
 
 		// Modal + AJAX for deactivation feedback.
 		add_filter( 'plugin_action_links_' . plugin_basename( self::$file ), [ __CLASS__, 'filter_links' ] );
@@ -53,70 +49,23 @@ class WPPulse_SDK {
 		self::send( 'activated' );
 	}
 
-	/**
-	 * Plugin Deactivated fallback.
-	 *
-	 * The deactivation modal sends this event over AJAX before redirecting to the
-	 * deactivate link. In that case a short-lived flag is set so this fallback
-	 * does not send a duplicate. WP-CLI, bulk actions, and JS failures are still
-	 * tracked here.
-	 */
-	public static function deactivated() {
-		$flag = 'wppulse_deact_' . md5( plugin_basename( self::$file ) );
-
-		if ( get_transient( $flag ) ) {
-			delete_transient( $flag );
-			return;
-		}
-
-		self::send( 'deactivated' );
-	}
+	/** Placeholder for deactivate hook (real handled by modal) */
+	public static function noop() {}
 
 	/** ✅ Plugin Updated */
 	public static function updated( $upgrader, $options ) {
-		if ( ! is_array( $options ) || 'plugin' !== ( $options['type'] ?? '' ) || 'update' !== ( $options['action'] ?? '' ) ) {
-			return;
-		}
-
-		$plugin  = plugin_basename( self::$file );
-		$plugins = [];
-
-		// Single updates pass 'plugin'; bulk updates pass 'plugins'.
-		if ( ! empty( $options['plugins'] ) && is_array( $options['plugins'] ) ) {
-			$plugins = $options['plugins'];
-		} elseif ( ! empty( $options['plugin'] ) ) {
-			$plugins = [ $options['plugin'] ];
-		}
-
-		if ( in_array( $plugin, $plugins, true ) ) {
-			self::send( 'updated' );
+		if ( 'plugin' === $options['type'] && 'update' === $options['action'] ) {
+			if ( in_array( plugin_basename( self::$file ), $options['plugins'] ?? [], true ) ) {
+				self::send( 'updated' );
+			}
 		}
 	}
 
-	/**
-	 * Send the uninstall event from uninstall.php.
-	 *
-	 * By the time WordPress deletes a plugin its normal code is not loaded, so the
-	 * init hooks above cannot fire. uninstall.php runs before the files are
-	 * removed and calls this method instead.
-	 *
-	 * @param string $main_file Main plugin file (used for name/version headers).
-	 * @param string $endpoint  Telemetry endpoint.
-	 */
-	public static function track_uninstall( $main_file, $endpoint = self::DEFAULT_ENDPOINT ) {
-		$data = get_file_data( $main_file, [
-			'Name'    => 'Plugin Name',
-			'Version' => 'Version',
-		] );
-
-		self::$cfg = [
-			'name'     => $data['Name'],
-			'slug'     => dirname( plugin_basename( $main_file ) ),
-			'version'  => $data['Version'],
-			'endpoint' => $endpoint,
-		];
-
-		self::send( 'uninstalled' );
+	/** ✅ Plugin Uninstalled */
+	public static function uninstalled( $plugin ) {
+		if ( $plugin === plugin_basename( self::$file ) ) {
+			self::send( 'uninstalled' );
+		}
 	}
 
 	/** 🔹 Modify deactivate link to open modal instead */
@@ -258,20 +207,21 @@ class WPPulse_SDK {
 				modal.fadeOut(200);
 			});
 
-			// Skip button → send skip event, then follow the deactivate link
+			// Skip button → send skip event
 			$('#wppulse-skip').on('click', function(){
-				$.post(ajaxurl, { action:'wppulse_reason_skip', nonce:'<?php echo esc_js( $nonce ); ?>' })
-					.always(function(){ window.location.href = deactivateLink; });
+				$.post(ajaxurl, { action:'wppulse_reason_skip', nonce:'<?php echo esc_js( $nonce ); ?>' });
+				window.location.href = deactivateLink;
 			});
 
-			// Submit feedback → send reason + desc, then follow the deactivate link
+			// Submit feedback → send reason + desc
 			$('#wppulse-submit').on('click', function(){
 				$.post(ajaxurl, {
 					action:'wppulse_reason_submit',
 					nonce:'<?php echo esc_js( $nonce ); ?>',
 					reason_id:selectedReason,
 					reason_text:$('#wppulse-desc').val()
-				}).always(function(){ window.location.href = deactivateLink; });
+				});
+				window.location.href = deactivateLink;
 			});
 		});
 		</script>
@@ -285,7 +235,6 @@ class WPPulse_SDK {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			wp_send_json_error( __( 'Permission denied.', self::$cfg['slug'] ) );
 		}
-		set_transient( 'wppulse_deact_' . md5( plugin_basename( self::$file ) ), 1, MINUTE_IN_SECONDS );
 		self::send( 'deactivated' );
 		wp_send_json_success();
 	}
@@ -298,7 +247,6 @@ class WPPulse_SDK {
 		}
 		$reason = isset( $_POST['reason_id'] ) ? sanitize_text_field( wp_unslash( $_POST['reason_id'] ) ) : '';
 		$text   = isset( $_POST['reason_text'] ) ? sanitize_textarea_field( wp_unslash( $_POST['reason_text'] ) ) : '';
-		set_transient( 'wppulse_deact_' . md5( plugin_basename( self::$file ) ), 1, MINUTE_IN_SECONDS );
 		self::send( 'deactivated', [ 'reason_id' => $reason, 'reason_text' => $text ] );
 		wp_send_json_success();
 	}
