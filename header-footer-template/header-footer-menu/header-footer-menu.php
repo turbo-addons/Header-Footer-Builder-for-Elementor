@@ -557,7 +557,7 @@ function tahefobu_render_template_rows( $templates, $tag_labels ) {
         echo '<div class="thfb-empty-state">';
         echo '<div class="thfb-empty-icon"><span class="dashicons dashicons-layout"></span></div>';
         echo '<h3>' . esc_html__( 'No templates yet', 'header-footer-builder-for-elementor' ) . '</h3>';
-        echo '<p>' . esc_html__( 'Click "Create New Heder/Footer" above to create your first template.', 'header-footer-builder-for-elementor' ) . '</p>';
+        echo '<p>' . esc_html__( 'Click "Create New Header" or "Create New Footer" above to create your first template.', 'header-footer-builder-for-elementor' ) . '</p>';
         echo '</div>';
         return;
     }

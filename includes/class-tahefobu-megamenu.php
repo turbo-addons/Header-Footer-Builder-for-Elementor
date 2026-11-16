@@ -67,6 +67,23 @@ class TAHEFOBU_Mega_Menu {
 	}
 
 	/**
+	 * Per-request cache of decoded item settings (the walker reads each item
+	 * in both start_el() and end_el()).
+	 *
+	 * @var array<int,array<string,mixed>>
+	 */
+	private static $settings_cache = [];
+
+	/**
+	 * Post types whose Elementor content may be used as a mega menu panel.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function template_post_types() {
+		return [ 'elementor_library', 'page', 'tahefobu_header', 'tahefobu_footer' ];
+	}
+
+	/**
 	 * Get a menu item's mega menu settings, migrating any legacy array format.
 	 *
 	 * @param int $item_id Nav menu item ID.
@@ -78,6 +95,20 @@ class TAHEFOBU_Mega_Menu {
 			return self::defaults();
 		}
 
+		if ( ! isset( self::$settings_cache[ $item_id ] ) ) {
+			self::$settings_cache[ $item_id ] = self::read_item_settings( $item_id );
+		}
+
+		return self::$settings_cache[ $item_id ];
+	}
+
+	/**
+	 * Read + migrate a menu item's settings from post meta (uncached).
+	 *
+	 * @param int $item_id Nav menu item ID.
+	 * @return array<string,mixed>
+	 */
+	private static function read_item_settings( $item_id ) {
 		$raw = get_post_meta( $item_id, self::META_KEY, true );
 
 		$data = [];
@@ -138,6 +169,7 @@ class TAHEFOBU_Mega_Menu {
 		}
 		$settings = wp_parse_args( (array) $settings, self::defaults() );
 		$settings['menu_id'] = $item_id;
+		unset( self::$settings_cache[ $item_id ] );
 		return update_post_meta( $item_id, self::META_KEY, wp_json_encode( $settings, JSON_UNESCAPED_UNICODE ) );
 	}
 
@@ -164,7 +196,7 @@ class TAHEFOBU_Mega_Menu {
 
 		$options = [];
 
-		$post_types = [ 'elementor_library', 'page', 'tahefobu_header', 'tahefobu_footer' ];
+		$post_types = self::template_post_types();
 
 		foreach ( $post_types as $pt ) {
 			if ( ! post_type_exists( $pt ) ) {
@@ -576,7 +608,8 @@ class TAHEFOBU_Mega_Menu {
 	 */
 	public static function register_rest_routes() {
 		register_rest_route( 'tahefobu/v1', '/megamenu/save_menuitem_settings', [
-			'methods'             => [ 'POST', 'GET' ],
+			// State-changing route: POST only (the admin JS already uses POST).
+			'methods'             => 'POST',
 			'callback'            => [ __CLASS__, 'rest_save_menuitem_settings' ],
 			'permission_callback' => [ __CLASS__, 'rest_permission_save' ],
 		] );
@@ -685,11 +718,11 @@ class TAHEFOBU_Mega_Menu {
 		$settings = self::sanitize_menuitem_settings( $request->get_param( 'settings' ) );
 		$item_id  = $settings['menu_id'];
 
-		if ( ! $item_id ) {
+		if ( ! $item_id || 'nav_menu_item' !== get_post_type( $item_id ) ) {
 			return new WP_Error( 'tahefobu_invalid_menu', __( 'Invalid menu item.', 'header-footer-builder-for-elementor' ), [ 'status' => 400 ] );
 		}
 
-		$existing          = self::get_item_settings( $item_id );
+		$existing         = self::get_item_settings( $item_id );
 		$settings          = array_merge( $existing, $settings );
 		self::save_item_settings( $item_id, $settings );
 
@@ -719,7 +752,14 @@ class TAHEFOBU_Mega_Menu {
 	public static function rest_get_megamenu_content( $request ) {
 		$content_id = absint( $request->get_param( 'id' ) );
 
-		if ( ! $content_id || 'publish' !== get_post_status( $content_id ) ) {
+		// Public endpoint: only render published, non-password-protected content
+		// of the post types that can be picked as a mega menu template, so it
+		// cannot be used to render arbitrary posts.
+		if ( ! $content_id
+			|| 'publish' !== get_post_status( $content_id )
+			|| ! in_array( get_post_type( $content_id ), self::template_post_types(), true )
+			|| post_password_required( $content_id )
+		) {
 			return new WP_Error( 'tahefobu_invalid_content', __( 'Invalid content.', 'header-footer-builder-for-elementor' ), [ 'status' => 404 ] );
 		}
 
@@ -921,8 +961,9 @@ class TAHEFOBU_Mega_Menu_Walker extends Walker_Nav_Menu {
 
 		// Menu icon (only when the icon toggle is enabled for this item).
 		if ( ! empty( $item_meta['menu_icon_enable'] ) && '' !== $item_meta['menu_icon'] ) {
-			$icon_style   = 'color:' . sanitize_hex_color( $item_meta['menu_icon_color'] );
-			$item_output .= '<i class="tahefobu-menu-icon ' . esc_attr( $item_meta['menu_icon'] ) . '" style="' . esc_attr( $icon_style ) . '"></i>';
+			$icon_color   = sanitize_hex_color( $item_meta['menu_icon_color'] );
+			$icon_style   = $icon_color ? ' style="' . esc_attr( 'color:' . $icon_color ) . '"' : '';
+			$item_output .= '<i class="tahefobu-menu-icon ' . esc_attr( $item_meta['menu_icon'] ) . '"' . $icon_style . ' aria-hidden="true"></i>';
 		}
 
 		$item_output .= isset( $args->link_before ) ? $args->link_before : '';

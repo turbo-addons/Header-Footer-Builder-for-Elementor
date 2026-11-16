@@ -105,26 +105,9 @@ add_action( 'wp_enqueue_scripts', function () {
         wp_enqueue_style( $handle );
     }
 
-    $css = '
-    body.tahefobu-hide-theme-footer footer,
-    body.tahefobu-hide-theme-footer .site-footer,
-    body.tahefobu-hide-theme-footer #colophon,
-    body.tahefobu-hide-theme-footer .footer,
-    body.tahefobu-hide-theme-footer .footer-bottom,
-    body.tahefobu-hide-theme-footer .footer-wrap,
-    body.tahefobu-hide-theme-footer .elementor-location-footer,
-    body.tahefobu-hide-theme-footer .ast-footer-copyright,
-    body.tahefobu-hide-theme-footer .ast-footer-overlay,
-    body.tahefobu-hide-theme-footer .generatepress-footer,
-    body.tahefobu-hide-theme-footer .storefront-footer,
-    body.tahefobu-hide-theme-footer .footer-widgets,
-    body.tahefobu-hide-theme-footer .main-footer,
-    body.tahefobu-hide-theme-footer #footer,
-    body.tahefobu-hide-theme-footer .theme-footer {
-        display: none !important;
-    }';
-
-    wp_add_inline_style( $handle, $css );
+    // Scoped so it never hides our own footer markup or <footer> elements in
+    // post content / comments / widgets (see tahefobu_theme_hide_css()).
+    wp_add_inline_style( $handle, tahefobu_theme_hide_css( 'footer' ) );
 }, 20 );
 
 /**

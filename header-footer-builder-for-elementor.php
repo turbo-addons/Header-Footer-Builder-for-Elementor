@@ -3,8 +3,9 @@
  * Plugin Name: Header Footer Builder for Elementor
  * Plugin URI: https://wp-turbo.com/header-footer-builder-for-elementor/
  * Description: Header Footer Builder for Elementor & WooCommerce. Easy, customizable plugin for headers/footers with display rules, sticky header & include/exclude.
- * Version: 1.3.4
- * Requires at least: 4.7.0
+ * Version: 1.3.5
+ * Requires at least: 5.3
+ * Requires PHP: 7.4
  * Author: turbo addons
  * Author URI: https://wp-turbo.com/
  * License: GPL-3.0-or-later
@@ -135,7 +136,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
     private function define_constants() {
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL', trailingslashit( plugins_url( '/', __FILE__ ) ) );
         define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.3.4' );
+        define( 'TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION', '1.3.5' );
     }
 
     /**
@@ -179,7 +180,7 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             'tahefobu-header-behavior',
             TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-behavior.js',
             [ 'jquery' ],
-            TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION,
+            function_exists( 'tahefobu_asset_ver' ) ? tahefobu_asset_ver( 'assets/js/turbo-header-behavior.js' ) : TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION,
             true
         );
     }
@@ -322,7 +323,18 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
 
         // Ensure Elementor CSS for the matched Header is enqueued in <head> to avoid FOUC
        add_action( 'wp_enqueue_scripts', function () {
-            // Register a base stylesheet (can be empty if you don’t have a file)
+            // Only needed when our header renders on this request (the matcher
+            // runs on template_redirect, before wp_enqueue_scripts).
+            if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) {
+                return;
+            }
+
+            // Skip the opacity gate inside the Elementor editor preview so the header is immediately visible.
+            $is_elementor_preview = ( isset( $_GET['elementor-preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            if ( $is_elementor_preview ) {
+                return;
+            }
+
             wp_register_style(
                 'tahefobu-frontend',
                 false, // no file, just for inline use
@@ -331,17 +343,17 @@ final class TAHEFOBU_Header_Footer_Builder_For_Elementor {
             );
             wp_enqueue_style( 'tahefobu-frontend' );
 
-            // Skip the opacity gate inside the Elementor editor preview so the header is immediately visible.
-            $is_elementor_preview = ( isset( $_GET['elementor-preview'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            if ( ! $is_elementor_preview ) {
-                // Fail-safe opacity gate: the header is hidden by default and revealed by JS
-                // (turbo-header-behavior.js) to avoid an unstyled flash. To guarantee the header
-                // is never invisible when JS is unavailable, the hide rule is scoped to
-                // `html.tahefobu-js` (a class only added by our inline script) and a
-                // <noscript> override forces full visibility without JavaScript.
-                $dynamic_css = 'html.tahefobu-js #tahefobu-header { opacity: 0; transform: none; pointer-events: none; } html.tahefobu-js #tahefobu-header.tahefobu-ready { opacity: 1; pointer-events: auto; transition: opacity .25s linear; }';
-                wp_add_inline_style( 'tahefobu-frontend', $dynamic_css );
-            }
+            // Fail-safe opacity gate: the header is hidden until JS
+            // (turbo-header-behavior.js) adds `tahefobu-ready`, to avoid an
+            // unstyled flash. It is scoped to `html.tahefobu-js` (added only by
+            // our inline script) so the header is never invisible without JS.
+            //
+            // Only the *not ready* state is styled. The previous rule also forced
+            // `transform:none` and `opacity:1` on the ready state with ID-level
+            // specificity, which silently overrode the scroll-animation classes
+            // (.ta-scroll-down / .ta-header-hide) so the header never slid away.
+            $dynamic_css = 'html.tahefobu-js #tahefobu-header:not(.tahefobu-ready){opacity:0;pointer-events:none;}';
+            wp_add_inline_style( 'tahefobu-frontend', $dynamic_css );
         }, 1 );
 
         // Add the `tahefobu-js` class to <html> as early as possible. Without JS this

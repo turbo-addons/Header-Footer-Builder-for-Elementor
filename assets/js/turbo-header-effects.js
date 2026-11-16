@@ -49,36 +49,59 @@ jQuery(function ($) {
     });
   }
 
+  // The transparent class is kept in BOTH states: it also carries
+  // `position:absolute`, and removing it on scroll used to drop the section
+  // back into normal flow, shifting page content down by the header height.
+  // The solid colour is applied as an inline `!important` declaration so it
+  // beats the transparent rule's `background-color: transparent !important`.
   function tahefobuApplySolid(entry) {
-    var $el = entry.$el;
+    var el = entry.$el[0];
     var s = entry.settings;
-    $el.removeClass('tahefobu-effects-transparent-yes');
+    entry.$el.addClass('tahefobu-effects-solid');
     if (s.tahefobu_effects_background) {
-      $el.css('background-color', s.tahefobu_effects_background);
+      el.style.setProperty('background-color', s.tahefobu_effects_background, 'important');
     }
     if (s.tahefobu_effects_shadow === 'yes') {
-      $el.addClass('tahefobu-effects-solid-shadow');
+      entry.$el.addClass('tahefobu-effects-solid-shadow');
     }
   }
 
   function tahefobuApplyTransparent(entry) {
-    var $el = entry.$el;
+    var el = entry.$el[0];
     var s = entry.settings;
     if (s.tahefobu_transparent_header === 'yes') {
-      $el.addClass('tahefobu-effects-transparent-yes');
+      entry.$el.addClass('tahefobu-effects-transparent-yes');
     }
-    $el.css('background-color', '');
-    $el.removeClass('tahefobu-effects-solid-shadow');
+    el.style.removeProperty('background-color');
+    entry.$el.removeClass('tahefobu-effects-solid tahefobu-effects-solid-shadow');
   }
 
   function tahefobuUpdateEffects() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
     $.each(tahefobuEffects, function (i, entry) {
-      if (y >= entry.scrollDistance) {
+      var solid = y >= entry.scrollDistance;
+      // Touch the DOM only when this element's state actually changes.
+      if (entry.solid === solid) {
+        return;
+      }
+      entry.solid = solid;
+      if (solid) {
         tahefobuApplySolid(entry);
       } else {
         tahefobuApplyTransparent(entry);
       }
+    });
+  }
+
+  var tahefobuTicking = false;
+  function tahefobuRequestUpdate() {
+    if (tahefobuTicking) {
+      return;
+    }
+    tahefobuTicking = true;
+    window.requestAnimationFrame(function () {
+      tahefobuTicking = false;
+      tahefobuUpdateEffects();
     });
   }
 
@@ -90,8 +113,9 @@ jQuery(function ($) {
       return;
     }
 
-    // Single window handler — bind once, iterate all collected elements.
-    $(window).on('scroll.tahefobuEffects resize.tahefobuEffects', tahefobuUpdateEffects);
+    // Single passive, rAF-throttled window handler — bind once.
+    window.addEventListener('scroll', tahefobuRequestUpdate, { passive: true });
+    window.addEventListener('resize', tahefobuRequestUpdate, { passive: true });
     tahefobuEffectsReady = true;
   }
 

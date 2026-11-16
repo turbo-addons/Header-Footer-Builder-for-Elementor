@@ -189,7 +189,10 @@ class TAHEFOBU_Site_Logo extends Widget_Base {
         }
 
         if (!$logo_url) {
-            echo '<div class="tahefobu-site-logo-wrapper">Logo Not Set</div>';
+            // Placeholder only for editors inside Elementor — never shown to visitors.
+            if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+                echo '<div class="tahefobu-site-logo-wrapper">' . esc_html__( 'Logo Not Set', 'header-footer-builder-for-elementor' ) . '</div>';
+            }
             return;
         }
 

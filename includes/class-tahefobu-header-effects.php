@@ -209,7 +209,7 @@ class TAHEFOBU_Header_Effects {
 			'tahefobu-header-effects',
 			TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/js/turbo-header-effects.js',
 			[ 'jquery' ],
-			$ver,
+			function_exists( 'tahefobu_asset_ver' ) ? tahefobu_asset_ver( 'assets/js/turbo-header-effects.js' ) : $ver,
 			true
 		);
 
@@ -221,7 +221,7 @@ class TAHEFOBU_Header_Effects {
 				$handle,
 				TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-style.css',
 				[],
-				$ver,
+				function_exists( 'tahefobu_asset_ver' ) ? tahefobu_asset_ver( 'assets/css/turbo-header-style.css' ) : $ver,
 				'all'
 			);
 		}

@@ -220,7 +220,15 @@ jQuery(function ($) {
 
     $.get(restUrl + 'megamenu/get_megamenu_content', { id: id }, function (html) {
       if (html) {
-        $holder.replaceWith(html);
+        var $content = $($.parseHTML(String(html), document, true));
+        $holder.replaceWith($content);
+        // Initialise Elementor handlers (tabs, sliders, motion effects…) for
+        // the injected elements — they were not in the DOM at page init.
+        if (window.elementorFrontend && window.elementorFrontend.elementsHandler) {
+          $content.find('.elementor-element').addBack('.elementor-element').each(function () {
+            window.elementorFrontend.elementsHandler.runReadyTrigger(this);
+          });
+        }
       }
     }).fail(function () {
       $holder.removeClass('tahefobu-loaded');

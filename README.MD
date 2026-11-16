@@ -1,10 +1,10 @@
 === Header Footer Builder for Elementor ===  
 Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
 Tags: header footer builder, elementor header, elementor footer, elementor templates, mega menu
-Requires at least: 4.7.0  
+Requires at least: 5.3  
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -194,6 +194,17 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 == Changelog ==
+
+= Version 1.3.5 =
+
+ - Fixed : Post/page titles and article footers were hidden on pages using a Turbo header/footer (theme-hide CSS was too broad).
+ - Fixed : "Scroll Animation" header did not hide on scroll down.
+ - Fixed : Header Effects transparent header caused page content to jump at the scroll distance, dropped down in the Elementor editor, and left a small gap above the header.
+ - Fixed : Mega Menu Ajax-loaded content now initialises Elementor widgets inside it.
+ - Fixed : Admin dashboard template list is now usable on mobile screens.
+ - Fixed : Sticky header no longer covers the WordPress admin bar for logged-in users.
+ - Security : Hardened the public mega menu content REST endpoint.
+ - Improved : Faster frontend — fewer duplicate template lookups, throttled scroll handlers, less inline CSS on pages without a header.
 
 = Version 1.3.4 =
 

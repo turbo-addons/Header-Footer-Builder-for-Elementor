@@ -262,6 +262,27 @@ add_action('admin_post_tahefobu_create_header_template', function () {
 function tahefobu_get_matching_header_template_id() {
     if ( is_admin() || wp_doing_ajax() ) return null;
 
+    // Memoize per request once the main query is set up — the matcher is called
+    // from template_redirect and again from the render hook.
+    static $memo = [];
+    $can_memo = did_action( 'wp' ) > 0;
+    if ( $can_memo && array_key_exists( 'id', $memo ) ) {
+        return $memo['id'];
+    }
+
+    $result = tahefobu_find_matching_header_template_id();
+    if ( $can_memo ) {
+        $memo['id'] = $result;
+    }
+    return $result;
+}
+
+/**
+ * Uncached header matcher — use tahefobu_get_matching_header_template_id().
+ *
+ * @return int|null
+ */
+function tahefobu_find_matching_header_template_id() {
     $current_page_id = get_queried_object_id();
 
     // If the current page uses the Elementor 'Canvas' page layout, do not match headers (Canvas intentionally has no theme header).
@@ -463,21 +484,10 @@ add_action( 'wp_enqueue_scripts', function () {
         wp_enqueue_style( $handle );
     }
 
-    // Scope every selector under the body class so it only applies when we render
-    $css = '
-    body.turbo-hide-theme-header header,
-    body.turbo-hide-theme-header .site-header,
-    body.turbo-hide-theme-header .main-header,
-    body.turbo-hide-theme-header #masthead,
-    body.turbo-hide-theme-header .ast-site-header,
-    body.turbo-hide-theme-header .storefront-header,
-    body.turbo-hide-theme-header .generatepress-header,
-    body.turbo-hide-theme-header .neve-header,
-    body.turbo-hide-theme-header .hello-elementor-header,
-    body.turbo-hide-theme-header .elementor-location-header {
-        display: none !important;
-    }';
-    wp_add_inline_style( $handle, $css );
+    // Scoped under the body class, and never matching post content or our own
+    // template markup (see tahefobu_theme_hide_css()). Printed in <head> via the
+    // enqueued handle, so the theme header is hidden before first paint.
+    wp_add_inline_style( $handle, tahefobu_theme_hide_css( 'header' ) );
     // If Elementor is active, ensure its frontend assets are enqueued early so header appears correctly without delay.
     if ( class_exists( '\Elementor\Plugin' ) && did_action( 'elementor/loaded' ) ) {
         $elementor = \Elementor\Plugin::instance();
@@ -489,25 +499,10 @@ add_action( 'wp_enqueue_scripts', function () {
     }
 }, 20 );
 
-// Print critical inline CSS early in <head> so theme header hides before render (prevents FOUC)
-add_action( 'wp_head', function () {
-    if ( empty( $GLOBALS['tahefobu_header_will_render'] ) ) {
-        return;
-    }
-
-    echo "<style>\n" .
-        "body.turbo-hide-theme-header .elementor-location-header{display:block!important;}\n" .
-        "body.turbo-hide-theme-header header,\n" .
-        "body.turbo-hide-theme-header .site-header,\n" .
-        "body.turbo-hide-theme-header .main-header,\n" .
-        "body.turbo-hide-theme-header #masthead,\n" .
-        "body.turbo-hide-theme-header .ast-site-header,\n" .
-        "body.turbo-hide-theme-header .storefront-header,\n" .
-        "body.turbo-hide-theme-header .generatepress-header,\n" .
-        "body.turbo-hide-theme-header .neve-header,\n" .
-        "body.turbo-hide-theme-header .hello-elementor-header{display:none!important;}\n" .
-    "</style>\n";
-}, 1 );
+// Note: a duplicate copy of the theme-hide CSS used to be echoed here on
+// wp_head. It is redundant (the enqueued inline style above is also printed in
+// <head>) and its `.elementor-location-header{display:block}` rule contradicted
+// the enqueued rule, so it was removed in 1.3.5.
 
 /**
  * ---------------- Columns/UI for "Edit Conditions"

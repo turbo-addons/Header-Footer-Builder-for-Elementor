@@ -3,6 +3,23 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+if ( ! function_exists( 'tahefobu_asset_ver' ) ) {
+    /**
+     * Cache-busting version for a plugin asset: plugin version + file mtime.
+     * Keeps the CSS and JS of the header behavior in sync in browser caches,
+     * so a stale JS file can never run against a newer stylesheet.
+     *
+     * @param string $rel Path relative to the plugin root.
+     * @return string
+     */
+    function tahefobu_asset_ver( $rel ) {
+        $ver  = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION;
+        $file = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . ltrim( $rel, '/' );
+        $mtime = file_exists( $file ) ? filemtime( $file ) : false;
+        return $mtime ? $ver . '.' . $mtime : $ver;
+    }
+}
+
 if ( ! function_exists( 'tahefobu_hf_allowed_html' ) ) {
     /**
      * Allowed HTML for rendering Elementor template output safely (with icon support).
@@ -98,6 +115,15 @@ if ( ! function_exists( 'tahefobu_hf_allowed_html' ) ) {
 if ( ! function_exists( 'tahefobu_register_assets' ) ) {
 
     function tahefobu_register_assets() {
+        // This runs from several hooks (wp_enqueue_scripts, Elementor's
+        // before_enqueue_scripts and the main enqueue callback). Registering is
+        // idempotent, but wp_localize_script() is not — every extra run would
+        // print the `tahefobuMegaAjax` object again — so only run once.
+        static $registered = false;
+        if ( $registered ) {
+            return;
+        }
+        $registered = true;
 
         // Use the plugin version constant for cache-busting instead of filemtime()
         // (avoids a filesystem stat call on every page load in production).
@@ -136,7 +162,7 @@ if ( ! function_exists( 'tahefobu_register_assets' ) ) {
             'tahefobu-header-style',
             TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/css/turbo-header-style.css',
             [],
-            $ver,
+            tahefobu_asset_ver( 'assets/css/turbo-header-style.css' ),
             'all'
         );
 
@@ -200,6 +226,55 @@ if ( ! function_exists( 'tahefobu_register_assets' ) ) {
             true
         );
     }
+}
+
+/**
+ * Build the CSS that hides the theme's own header or footer while a Turbo
+ * template renders.
+ *
+ * Two rules are emitted:
+ *  1. Theme-specific selectors (Astra, GeneratePress, Elementor Pro locations…).
+ *  2. Generic selectors (`header`, `footer`, `.footer`…) which are additionally
+ *     scoped so they never hit post content: `<header class="entry-header">`
+ *     (post titles), comment/blockquote `<footer>`s, sidebar widgets, etc.
+ *
+ * Both rules exclude elements inside our own template wrappers, so Elementor
+ * containers using the `header`/`footer` HTML tag inside a Turbo template stay
+ * visible. Rules are separate so a browser that cannot parse complex `:not()`
+ * drops only that rule (fail-open: the theme header shows, ours still renders).
+ *
+ * @since 1.3.5
+ * @param string $type 'header' or 'footer'.
+ * @return string
+ */
+function tahefobu_theme_hide_css( $type ) {
+    if ( 'footer' === $type ) {
+        $scope    = 'body.tahefobu-hide-theme-footer';
+        $own      = [ '.turbo-footer-template' ];
+        $theme    = [ '.site-footer', '#colophon', '#footer', '.main-footer', '.theme-footer', '.elementor-location-footer', '.ast-footer-copyright', '.ast-footer-overlay', '.generatepress-footer', '.storefront-footer' ];
+        $generic  = [ 'footer', '.footer', '.footer-bottom', '.footer-wrap', '.footer-widgets' ];
+    } else {
+        $scope    = 'body.turbo-hide-theme-header';
+        $own      = [ '#tahefobu-header', '.turbo-header-template' ];
+        $theme    = [ '.site-header', '.main-header', '#masthead', '.ast-site-header', '.storefront-header', '.generatepress-header', '.neve-header', '.hello-elementor-header', '.elementor-location-header' ];
+        $generic  = [ 'header' ];
+    }
+
+    $not_own = '';
+    foreach ( $own as $wrapper ) {
+        $not_own .= ':not(' . $wrapper . ' *)';
+    }
+    $not_content = ':not(article *):not(main *):not(blockquote *):not(aside *)';
+
+    $build = static function ( $selectors, $suffix ) use ( $scope ) {
+        $out = [];
+        foreach ( $selectors as $selector ) {
+            $out[] = $scope . ' ' . $selector . $suffix;
+        }
+        return implode( ',', $out ) . '{display:none!important;}';
+    };
+
+    return $build( $theme, $not_own ) . "\n" . $build( $generic, $not_own . $not_content );
 }
 
 /**
