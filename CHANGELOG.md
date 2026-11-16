@@ -1,5 +1,35 @@
 # Changelog
 
+## [1.3.5] - 2026-11-16
+See `specs/spec-1.3.5-audit-fixes.md`.
+### Fixed
+- Theme-hide CSS hid every `<header>`/`<footer>` on the page — including post titles (`.entry-header`), comment/blockquote footers, and `header`/`footer`-tag containers inside Turbo templates. Selectors are now scoped away from post content and our own wrappers (`tahefobu_theme_hide_css()`).
+- Removed the duplicate theme-hide `<style>` printed on `wp_head` (its `.elementor-location-header{display:block}` contradicted the enqueued rule).
+- Header "Scroll Animation" never hid the header: the FOUC reveal gate (`transform:none`, `opacity:1` at ID specificity) overrode the scroll classes. The gate now only styles the not-ready state.
+- Header Effects: switching to the solid state removed the transparent (absolute) class and shifted page content; the class is now kept and the solid colour applied inline with `!important`.
+- `tahefobuMegaAjax` was localized up to 3× per page (`tahefobu_register_assets()` now runs once).
+- Mega Menu Ajax-loaded panels now run Elementor element handlers for the injected content.
+- Copyright widget year now uses the site timezone (`wp_date`).
+- Site Logo "Logo Not Set" placeholder is translatable and only shown inside the Elementor editor.
+- Mega Menu walker no longer prints an empty `style="color:"` on icons.
+- Plugin header: `Requires at least` raised to 5.3 (uses `wp_body_open` / `wp_date`), added `Requires PHP: 7.4`.
+- Header Effects "Transparent Header": in the Elementor editor the section dropped ~60px (the empty section wrap let the Add Section box's margin collapse through); the section now stays in normal flow while editing.
+- Header Effects on the frontend: the transparent header sat a few px below the top edge because the next element's margin collapsed through the 0-height header wrapper; the wrapper is now `display:flow-root`.
+- Logged-in users: the sticky / scroll-animation header slid over the WP admin bar and blocked its links. The top offset now follows the admin bar (32px, 46px, or 0 below 600px where the bar scrolls away), the fixed header's z-index sits below the bar, and a hidden header no longer catches clicks.
+- Scroll animation with a transparent Header Effects section never moved the header (its wrapper is 0px tall); the section itself now slides out of view.
+- Animation-only mode was never sticky: the `#tahefobu-header { position: relative }` rule out-ranked the class rule. Sticky is now applied inline.
+- Admin dashboard on phones: the template table stretched the page past the viewport and cut off the action buttons; rows now stack as cards under 640px.
+- Dashboard empty-state text typo ("Heder") and the mismatched "Add New" text after deleting the last template.
+- Header behavior/effects JS and the header stylesheet are versioned with the file modification time (`tahefobu_asset_ver()`), so a cached old JS can no longer run against a newer stylesheet.
+### Security
+- `tahefobu/v1/megamenu/get_megamenu_content` (public) now only renders mega-menu template post types and refuses password-protected posts.
+- `tahefobu/v1/megamenu/save_menuitem_settings` is POST-only and validates the id is a nav menu item.
+### Performance
+- Header/footer matchers are memoized per request; footer `body_class` reuses the computed result instead of re-matching.
+- Reveal-gate inline CSS is only enqueued on pages where a Turbo header renders.
+- Sticky, scroll-animation and header-effects scroll handlers are passive and `requestAnimationFrame`-throttled; effects touch the DOM only on state change.
+- Mega Menu item settings are decoded once per request.
+
 ## [1.3.3] - 2026-09-16
 ### Added
 - "Menu Alignment" (left/center/right) control in the Mega Menu widget's Style → Mobile Menu section.

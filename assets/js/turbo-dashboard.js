@@ -420,7 +420,7 @@ if ( tpl.has_animation ) $name.after( '<span class="thfb-badge" style="backgroun
                             '<div class="thfb-empty-state">' +
                                 '<div class="thfb-empty-icon"><span class="dashicons dashicons-layout"></span></div>' +
                                 '<h3>No templates yet</h3>' +
-                                '<p>Click "Add New" above to create your first template.</p>' +
+                                '<p>Click "Create New Header" or "Create New Footer" above to create your first template.</p>' +
                             '</div>'
                         );
                     }

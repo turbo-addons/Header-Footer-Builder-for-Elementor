@@ -292,6 +292,26 @@ add_action('manage_tahefobu_footer_posts_custom_column', function ($column, $pos
 function tahefobu_get_matching_footer_template_id() {
     if ( is_admin() || wp_doing_ajax() ) return null;
 
+    // Memoize per request once the main query is set up.
+    static $memo = [];
+    $can_memo = did_action( 'wp' ) > 0;
+    if ( $can_memo && array_key_exists( 'id', $memo ) ) {
+        return $memo['id'];
+    }
+
+    $result = tahefobu_find_matching_footer_template_id();
+    if ( $can_memo ) {
+        $memo['id'] = $result;
+    }
+    return $result;
+}
+
+/**
+ * Uncached footer matcher — use tahefobu_get_matching_footer_template_id().
+ *
+ * @return int|null
+ */
+function tahefobu_find_matching_footer_template_id() {
     $current_page_id = get_queried_object_id();
     // If the page is using Elementor Canvas layout, skip matching footers (Canvas intentionally excludes theme header/footer).
     if ( $current_page_id ) {
@@ -467,11 +487,11 @@ add_action( 'delete_post', 'tahefobu_bust_footer_template_cache' );
  * 10. Add body class when footer template is active
  */
 add_filter('body_class', function ($classes) {
-    if (!is_admin() && !wp_doing_ajax() && function_exists('tahefobu_get_matching_footer_template_id')) {
-        $footer_template_id = tahefobu_get_matching_footer_template_id();
-        if ($footer_template_id) {
-            $classes[] = 'ta-custom-footer-enabled';
-        }
+    // Reuse the result computed on template_redirect (turbo-footer-render.php)
+    // instead of running the matcher again — this also keeps the class in sync
+    // with whether the footer actually renders (e.g. not during CPT previews).
+    if ( ! empty( $GLOBALS['tahefobu_footer_template_id'] ) ) {
+        $classes[] = 'ta-custom-footer-enabled';
     }
     return $classes;
 });

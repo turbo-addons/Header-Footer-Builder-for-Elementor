@@ -45,19 +45,29 @@ jQuery(function ($) {
   sticky = String(sticky === undefined ? $wrap.hasClass('ta-sticky-header') : sticky) === '1';
   anim   = String(anim   === undefined ? $wrap.hasClass('ta-header-scroll-animation') : anim) === '1';
 
-  // WordPress pushes body down by the admin bar height via margin-top on <body>.
-  // For sticky headers, the body margin already accounts for the admin bar height,
-  // so we keep the sticky top at 0 to avoid double-offsetting the header.
-  // For animation-only mode, we still position the element directly under the bar.
-  var adminBarH = $('#wpadminbar').length ? $('#wpadminbar').outerHeight() : 0;
+  // Fixed/sticky positions are measured from the viewport, so the WP admin
+  // bar (position:fixed, 32px / 46px) must be added to the top offset or the
+  // header slides over it and blocks its links. Below 600px the bar is
+  // position:absolute and scrolls away, so the offset is 0 there.
+  var $adminBar = $('#wpadminbar');
+  var topOffset = 0;
 
+  function calcTopOffset() {
+    var off = 0;
+    if ($adminBar.length && $adminBar.css('position') === 'fixed') {
+      off = $adminBar.outerHeight() || 0;
+    }
+    if (off !== topOffset || !$wrap[0].style.getPropertyValue('--ta-sticky-top')) {
+      topOffset = off;
+      $wrap[0].style.setProperty('--ta-sticky-top', topOffset + 'px');
+    }
+  }
+  calcTopOffset();
+
+  // Animation-only mode: stick via CSS sticky. Inline, because the base
+  // `#tahefobu-header { position: relative }` rule out-ranks class selectors.
   if (anim && !sticky) {
-    $wrap.css({
-      position: 'sticky',
-      top: adminBarH + 'px'
-    });
-  } else {
-    $wrap.css('--ta-sticky-top', '0px');
+    $wrap.css({ position: 'sticky', top: 'var(--ta-sticky-top, 0px)' });
   }
 
   // ── Sticky-only or Sticky+Animation mode ─────────────────────────────────
@@ -74,7 +84,8 @@ jQuery(function ($) {
   function onScrollSticky() {
     var sc = window.pageYOffset || document.documentElement.scrollTop;
 
-    if (sc > headerTop) {
+    // Switch to fixed when the header reaches the bottom of the admin bar.
+    if (sc > headerTop - topOffset) {
       if (!$wrap.hasClass('ta-sticky-active')) {
         headerH = $wrap.outerHeight();
         if (!$spacer) $spacer = $('<div class="ta-header-spacer" />').insertBefore($wrap).hide();
@@ -89,39 +100,69 @@ jQuery(function ($) {
     }
   }
 
-  if (sticky) {
-    recalc();
-    $(window).on('scroll.taSticky resize.taSticky', function () {
-      recalc();
-      onScrollSticky();
-    });
-    onScrollSticky();
+  // ── Scroll animation ─────────────────────────────────────────────────────
+  var lastY = window.pageYOffset || document.documentElement.scrollTop;
+  var hideThreshold = 80; // px scrolled down before hiding
+  var hidden = false;
+
+  function onScrollAnim() {
+    var y    = window.pageYOffset || document.documentElement.scrollTop;
+    var diff = y - lastY;
+
+    if (diff > 0 && y > hideThreshold) {
+      if (!hidden) {
+        hidden = true; // Scrolling DOWN — hide header
+        $wrap.addClass('ta-scroll-down ta-header-hide ta-header-hidden')
+             .removeClass('ta-scroll-up ta-header-show');
+      }
+    } else if (diff < 0 && hidden) {
+      hidden = false; // Scrolling UP — show header
+      $wrap.addClass('ta-scroll-up ta-header-show')
+           .removeClass('ta-scroll-down ta-header-hide ta-header-hidden');
+    }
+
+    lastY = y;
   }
 
-  // ── Scroll animation ─────────────────────────────────────────────────────
   if (anim) {
-    var lastY = window.pageYOffset || document.documentElement.scrollTop;
-    var hideThreshold = 80; // px scrolled down before hiding
-
     // Start fully visible
     $wrap.removeClass('ta-scroll-down ta-header-hide ta-header-hidden')
          .addClass('ta-scroll-up ta-header-show');
+  }
 
-    $(window).on('scroll.taAnim', function () {
-      var y    = window.pageYOffset || document.documentElement.scrollTop;
-      var diff = y - lastY;
+  if (!sticky && !anim) return;
 
-      if (diff > 0 && y > hideThreshold) {
-        // Scrolling DOWN — hide header
-        $wrap.addClass('ta-scroll-down ta-header-hide ta-header-hidden')
-             .removeClass('ta-scroll-up ta-header-show');
-      } else if (diff < 0) {
-        // Scrolling UP — show header
-        $wrap.addClass('ta-scroll-up ta-header-show')
-             .removeClass('ta-scroll-down ta-header-hide ta-header-hidden');
-      }
+  // One passive, rAF-throttled listener: layout reads (outerHeight/offset)
+  // run at most once per frame instead of on every scroll event.
+  var ticking = false;
+  function onFrame() {
+    ticking = false;
+    if (sticky) {
+      recalc();
+      onScrollSticky();
+    }
+    if (anim) onScrollAnim();
+  }
+  $(window).on('resize.tahefobuTop', calcTopOffset);
+  function requestTick() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onFrame);
+    }
+  }
 
-      lastY = y;
-    });
+  var passive = false;
+  try {
+    window.addEventListener('tahefobuTest', null, Object.defineProperty({}, 'passive', {
+      get: function () { passive = { passive: true }; return true; }
+    }));
+  } catch (e) {}
+
+  window.addEventListener('scroll', requestTick, passive);
+  window.addEventListener('resize', requestTick, passive);
+
+  if (sticky) {
+    recalc();
+    onScrollSticky();
   }
 });
