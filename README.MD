@@ -1,5 +1,5 @@
 === Header Footer Builder for Elementor ===  
-Contributors: turboaddons, sharifok, wpanik, siraji2017, rabiulalam01833
+Contributors: turboaddons, sharifok, siraji2017, wpanik
 Tags: header footer builder, elementor header, elementor footer, elementor templates, mega menu
 Requires at least: 5.3  
 Tested up to: 7.1
@@ -13,7 +13,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 == Description ==
 
 Looking for the easiest way to **create custom header and footer in Elementor**?  
-Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code.
+Turbo Header Footer Builder for Elementor is the ultimate free solution to design, customize, and control your website’s header and footer without touching a single line of code. It also includes a free **Elementor Mega Menu** builder, so you can turn any menu item into a rich, multi-column mega menu designed with Elementor.
 
 = Get Advanced Features for Modern Website Design — Explore <a href="https://turbo-addons.com/" target="_blank">Turbo Addons For Elementor</a> =
 
@@ -26,12 +26,14 @@ https://youtu.be/4psOlhRV78E?si=0pY2M0ap9JHYZS9H
 - **No coding required** — design entirely in Elementor  
 - Works with both **Elementor Free and Elementor Pro**  
 - Advanced **conditional display rules** for different pages. 
+- Built-in **Mega Menu builder** — create mega menus with any Elementor template, free
 - Lightweight, **SEO-friendly**, and performance optimized  
 
 == Key Features ==
 
 = **Essential Elementor Widgets for Header and Elementor Footer Builder** =
 * **Navigation Menu Widget** – Build fully customizable menus with dropdowns, hover effects, and responsive controls.
+* **Mega Menu Widget** – Build a responsive Elementor mega menu with full-width or custom-width panels, menu icons, badges, and a mobile-friendly menu.
 * **Site Logo Widget** – Display dynamic site logo with custom link, width controls, and responsive options.
 * **Icon Button Widget** – Create modern icon-based buttons with full styling controls.
 * **Top Bar Widget** – Add contact info, social icons, announcements, or custom text in a stylish top bar.
@@ -62,6 +64,7 @@ https://youtu.be/4psOlhRV78E?si=0pY2M0ap9JHYZS9H
 - **Panel Width & Alignment Controls**: Responsive panel width (px, %, vw) plus left / center / right alignment relative to the screen.
 - **Responsive Mobile Menu**: A hamburger toggle with a scrollable, accordion-style mobile menu and full-width dropdown.
 - **Complete Styling**: Typography, color, background, border, shadow, divider, and hover/active styling for menu items, dropdowns, and the panel.
+- **Menu Icons & Badges**: Add an icon (with custom color) and a badge such as "New" or "Hot" (custom text, color, and background) to any menu item.
 - **AJAX Loading**: Load large Elementor mega menu content on demand for better performance.
 
 = **Footer Builder** =
