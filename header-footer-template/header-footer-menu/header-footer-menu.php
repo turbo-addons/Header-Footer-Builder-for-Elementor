@@ -54,7 +54,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         'thfb-dashboard',
         $url . 'assets/css/turbo-admin-dashboard.css',
         [],
-        $ver
+        file_exists( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/turbo-admin-dashboard.css' ) ? $ver . '.' . filemtime( TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_PATH . 'assets/css/turbo-admin-dashboard.css' ) : $ver
     );
     // Select2 for condition selects — use a prefixed handle to avoid
     // conflicts with other plugins (WooCommerce, Elementor, ACF, etc.)
@@ -377,6 +377,7 @@ function tahefobu_render_dashboard() {
                     ? TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_VERSION : '';
     $logo      = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-logo.png';
     $logoTurboGuard = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo-guard-icon.png';
+    $blackfriday_Offer = TAHEFOBU_HEADER_FOOTER_BUILDER_FOR_ELEMENTOR_PLUGIN_URL . 'assets/images/turbo_guard_black_friday2.jpg';
     $templates = tahefobu_get_all_templates_json();
     $headers   = array_filter( $templates, fn($t) => $t['type'] === 'tahefobu_header' );
     $footers   = array_filter( $templates, fn($t) => $t['type'] === 'tahefobu_footer' );
@@ -484,6 +485,14 @@ function tahefobu_render_dashboard() {
                     <?php esc_html_e( 'Details', 'header-footer-builder-for-elementor' ); ?>
                 </a>
             </div>
+        </div>
+
+
+        <!-- Turbo Guard Black Friday offer -->
+        <div class="thfb-promo-black-friday">
+            <a href="https://wp-turbo.com/turbo-guard/#pricing" target="_blank" rel="noopener noreferrer" class="thfb-promo-black-friday-link">
+                <img src="<?php echo esc_url( $blackfriday_Offer ); ?>" alt="<?php esc_attr_e( 'Turbo Guard Black Friday Offer', 'header-footer-builder-for-elementor' ); ?>" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;">
+            </a>
         </div>
 
     <!-- How it works -->

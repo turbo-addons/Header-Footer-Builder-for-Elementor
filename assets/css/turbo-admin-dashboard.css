@@ -223,6 +223,13 @@
 .thfb-promo-guard .thfb-btn-promo { color:#b91c1c; margin-top: 10px; }
 .thfb-promo-guard .thfb-btn-promo:hover { background:#fff1f1; color:#7f1d1d; }
 
+/* Turbo Guard Black Friday banner (matches sidebar card width/radius/spacing) */
+.thfb-promo-black-friday { margin-bottom:20px; border-radius:var(--thfb-radius); overflow:hidden; box-shadow:0 4px 16px rgba(220,38,38,.22); line-height:0; transition:transform .15s ease, box-shadow .15s ease; }
+.thfb-promo-black-friday:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(220,38,38,.30); }
+.thfb-promo-black-friday-link { display:block; }
+.thfb-promo-black-friday-link:focus-visible { outline:2px solid var(--thfb-primary); outline-offset:-3px; }
+.thfb-promo-black-friday img { display:block; width:100%; height:auto; max-width:100%; }
+
 /* ── Soft Feedback CTA ──────────────────────────────────────── */
 .thfb-feedback-banner { margin-top:4px; }
 .thfb-btn-feedback {
