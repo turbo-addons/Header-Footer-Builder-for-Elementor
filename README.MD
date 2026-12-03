@@ -4,7 +4,7 @@ Tags: header footer builder, elementor header, elementor footer, elementor templ
 Requires at least: 5.3  
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -197,6 +197,14 @@ Set up smart display rules for your headers and footers:
 **A:** After creating your header or footer template, you can edit the display conditions by clicking the **Edit** button from the template list.
 
 == Changelog ==
+
+= Version 1.3.6 =
+
+ - Fixed : Mega Menu "Mega Menu Width as" setting (Default / Full Width / Custom Width) in Appearance → Menus now works on the site.
+ - Fixed : On phones, widgets inside a mega menu panel (Icon List, buttons, cards) no longer break apart because of the mobile menu's link styles.
+ - Removed : The expired Black Friday banner from the dashboard sidebar.
+ - Improved : The Turbo Guard card in the dashboard sidebar shows Install, Activate or Open Malware Scanner depending on the plugin's state.
+ - New : A dismissible suggestion to run a free malware scan with Turbo Guard. It appears only on the Dashboard, Plugins screen and this plugin's page, after 7 days of use, and never again once dismissed.
 
 = Version 1.3.5 =
 

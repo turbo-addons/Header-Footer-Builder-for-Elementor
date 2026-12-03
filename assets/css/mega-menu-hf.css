@@ -315,7 +315,7 @@ body.tahefobu-mega-mobile-lock {
        No default border here — otherwise unchecking the Divider control has no effect. */
 }
 
-.tahefobu-mega-menu-container.tahefobu-mega-responsive .tahefobu-mega-mobile-menu a {
+.tahefobu-mega-menu-container.tahefobu-mega-responsive .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item) {
     display: block;
     padding: 12px 18px;
     color: #333333;
@@ -325,7 +325,7 @@ body.tahefobu-mega-mobile-lock {
     transition: color .2s ease;
 }
 
-.tahefobu-mega-menu-container.tahefobu-mega-responsive .tahefobu-mega-mobile-menu a:hover {
+.tahefobu-mega-menu-container.tahefobu-mega-responsive .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item):hover {
     color: #7c3aed;
 }
 
