@@ -445,12 +445,6 @@ add_action( 'template_redirect', function () {
         $GLOBALS['tahefobu_header_will_render'] = true;
         $GLOBALS['tahefobu_header_template_id'] = $header_id;
 
-        // Enqueue the Elementor post CSS for the header template.
-        if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
-            $css_file = new \Elementor\Core\Files\CSS\Post( $header_id );
-            $css_file->enqueue();
-        }
-
         // Tell Elementor's atomic styles system that this post will be rendered.
         // This registers the post ID so atomic CSS gets generated during wp_head().
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Elementor's own hook
@@ -496,6 +490,13 @@ add_action( 'wp_enqueue_scripts', function () {
             $elementor->frontend->enqueue_styles();
             $elementor->frontend->enqueue_scripts();
         }
+    }
+
+    // Must run after Elementor registers 'elementor-frontend' (priority 5): earlier, Elementor
+    // echoes inline CSS straight into the response (robots.txt, sitemaps, feeds, before the doctype).
+    if ( ! empty( $GLOBALS['tahefobu_header_template_id'] ) && class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+        $css_file = new \Elementor\Core\Files\CSS\Post( $GLOBALS['tahefobu_header_template_id'] );
+        $css_file->enqueue();
     }
 }, 20 );
 

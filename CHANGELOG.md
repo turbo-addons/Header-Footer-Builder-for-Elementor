@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.7] - 2026-12-30
+### Fixed
+- With Elementor's CSS Print Method set to "Internal Embedding", the header/footer template CSS was echoed at the start of the response: robots.txt (Google Search Console syntax errors), `wp-sitemap.xml` and feeds (invalid XML), and normal pages before the doctype (quirks mode). The template CSS is now enqueued on `wp_enqueue_scripts` (priority 20) instead of `template_redirect`, after Elementor registers `elementor-frontend`.
+### Changed
+- With "External File", the header/footer template stylesheet now loads after the theme and page stylesheets instead of before them.
+
 ## [1.3.6] - 2026-12-03
 See `specs/mega-menu-item-width.md` and `specs/turbo-guard-cross-promo.md`.
 ### Removed
