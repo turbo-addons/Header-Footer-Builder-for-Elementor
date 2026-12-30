@@ -11,7 +11,7 @@
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: header-footer-builder-for-elementor
- * Elementor tested up to: 4.4.1
+ * Elementor tested up to: 4.4.5
  * Elementor Pro tested up to: 4.4.1
  */
 
