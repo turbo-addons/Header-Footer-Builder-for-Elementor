@@ -1,17 +1,11 @@
 === Header Footer Builder for Elementor ===  
 Contributors: turboaddons, sharifok, siraji2017, wpanik
-
 Tags: header footer builder, elementor header, elementor footer, elementor templates, mega menu
-
 Requires at least: 5.3  
 Tested up to: 7.2
-
 Requires PHP: 7.4
-
 Stable tag: 1.3.7
-
 License: GPL-3.0-or-later
-
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 **Header Footer Builder for Elementor** — create headers, footers & a mega menu for WordPress & WooCommerce. Beginner-friendly & optimized.
@@ -25,7 +19,7 @@ Turbo Header Footer Builder for Elementor is the ultimate free solution to desig
 
 Whether you’re building a business site, eCommerce store, or personal blog, this plugin gives you **complete control** over your header and footer designs — directly inside Elementor’s drag-and-drop editor.
 
-[https://youtu.be/tunHElSiADc?si=c4OXrt98UNWlorNE](https://youtu.be/tunHElSiADc?si=c4OXrt98UNWlorNE)
+https://youtu.be/tunHElSiADc?si=c4OXrt98UNWlorNE
 
 = Why Choose Turbo Header Footer Builder For Elementor? =
 - **User-Friendly**: Designed for beginners and advanced users alike
