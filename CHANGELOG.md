@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.7] - 2026-12-30
+### Fixed
+- With Elementor's CSS Print Method set to "Internal Embedding", the header/footer template CSS was echoed at the start of the response: robots.txt (Google Search Console syntax errors), `wp-sitemap.xml` and feeds (invalid XML), and normal pages before the doctype (quirks mode). The template CSS is now enqueued on `wp_enqueue_scripts` (priority 20) instead of `template_redirect`, after Elementor registers `elementor-frontend`.
+### Changed
+- With "External File", the header/footer template stylesheet now loads after the theme and page stylesheets instead of before them.
+
+## [1.3.6] - 2026-12-03
+See `specs/mega-menu-item-width.md` and `specs/turbo-guard-cross-promo.md`.
+### Removed
+- Expired Turbo Guard Black Friday banner (markup, CSS and the two banner images) from the dashboard sidebar.
+### Added
+- Dismissible Turbo Guard recommendation notice (`includes/class-hfb-recommend-turbo-guard.php`): Dashboard, Plugins and the plugin's own page only; after 7 days; hidden while Turbo Guard is active or while the Turbo Addons recommendation shows; permanent per-user dismissal shared with other WP-Turbo plugins.
+### Changed
+- Sidebar Turbo Guard card: context-aware button (`tahefobu_turbo_guard_cta()`): Install, Activate or Open Malware Scanner; ICP copy for hacked / SEO-spam sites.
+### Fixed
+- Mega Menu: the per-item **Mega Menu Width as** setting in Appearance → Menus (Default / Full Width / Custom Width + Menu Width) had no effect on the site; every panel used the widget's Panel Width. Full Width now spans the screen and Custom Width uses the item's px width on desktop; Default Width still follows the widget's Panel Width.
+- Mega Menu on phones: the mobile menu's link styles (block, padding, colour, typography, width) also hit every link inside a mega menu template, so Icon Lists, buttons and cards in the panel broke apart (icons above their text). The styles and the widget's Mobile Menu controls now target only the menu's own links.
+
 ## [1.3.5] - 2026-11-16
 See `specs/spec-1.3.5-audit-fixes.md`.
 ### Fixed

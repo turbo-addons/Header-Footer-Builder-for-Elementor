@@ -792,7 +792,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#333333',
 				'selectors' => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item)' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -835,7 +835,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 					'right'  => 'text-align: right;',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a' => '{{VALUE}}',
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item)' => '{{VALUE}}',
 				],
 			]
 		);
@@ -859,7 +859,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 				'default'   => [ 'size' => 18 ],
 				'range'     => [ 'px' => [ 'min' => 0, 'max' => 60 ] ],
 				'selectors' => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a' => 'padding-left: {{SIZE}}{{UNIT}}; padding-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item)' => 'padding-left: {{SIZE}}{{UNIT}}; padding-right: {{SIZE}}{{UNIT}};',
 				],
 				'separator' => 'before',
 			]
@@ -873,7 +873,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 				'default'   => [ 'size' => 12 ],
 				'range'     => [ 'px' => [ 'min' => 0, 'max' => 40 ] ],
 				'selectors' => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a' => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item)' => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -929,7 +929,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 					'%'  => [ 'min' => 10, 'max' => 100 ],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item)' => 'width: {{SIZE}}{{UNIT}};',
 				],
 				'separator'  => 'before',
 			]
@@ -982,7 +982,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'tahefobu_mega_mobile_typo',
-				'selector' => '{{WRAPPER}} .tahefobu-mega-mobile-menu a',
+				'selector' => '{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item)',
 			]
 		);
 
@@ -1001,7 +1001,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#7c3aed',
 				'selectors' => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:hover,
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item):hover,
 					 {{WRAPPER}} .tahefobu-mega-mobile-menu li.current-menu-item > a' => 'color: {{VALUE}};',
 				],
 			]
@@ -1013,7 +1013,7 @@ class TAHEFOBU_Mega_Menu_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Background Color', 'header-footer-builder-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:hover,
+					'{{WRAPPER}} .tahefobu-mega-mobile-menu a:is(.tahefobu-menu-nav-link, .tahefobu-dropdown-item):hover,
 					 {{WRAPPER}} .tahefobu-mega-mobile-menu li.current-menu-item > a' => 'background-color: {{VALUE}};',
 				],
 			]

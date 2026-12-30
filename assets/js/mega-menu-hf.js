@@ -91,9 +91,19 @@ jQuery(function ($) {
   });
 
   // ── Panel width ────────────────────────────────────────────────────────
-  // Panel width is now fully driven by the widget's responsive "Panel Width"
-  // control (CSS). The old per-item data-vertical-menu inline width is no
-  // longer applied, so it cannot override the widget setting on desktop.
+  // "Default Width" items follow the widget's responsive "Panel Width"
+  // control (CSS). Items set to "Full Width" or "Custom Width" in
+  // Appearance → Menus override it on desktop (see tahefobuApplyPanelAlign).
+  function tahefobuItemWidth($li) {
+    if ($li.hasClass('tahefobu-dropdown-menu-full_width')) {
+      return 'full';
+    }
+    if ($li.hasClass('tahefobu-dropdown-menu-custom_width')) {
+      var w = parseInt($li.attr('data-vertical-menu'), 10);
+      return w > 0 ? w + 'px' : '';
+    }
+    return '';
+  }
 
   // ── Full-width mobile menu: anchor to the viewport left edge ───────────
   // The container can collapse to the hamburger's width inside flex headers,
@@ -158,6 +168,14 @@ jQuery(function ($) {
 
         var liLeft = liOffset.left;
         var liRight = viewportWidth - (liOffset.left + $li.outerWidth());
+        var itemWidth = tahefobuItemWidth($li);
+
+        if ('full' === itemWidth) {
+          // Full Width: edge to edge, whatever the widget's width/alignment.
+          $panel.css({ 'width': document.documentElement.clientWidth + 'px', 'left': -liLeft + 'px', 'right': 'auto', 'transform': 'none' });
+          return;
+        }
+        $panel.css({ 'width': itemWidth, 'transform': '' });
 
         if ($scope.hasClass('tahefobu-mega-panel-align-center')) {
           $panel.css({ 'left': (viewportWidth / 2 - liLeft) + 'px', 'right': 'auto' });

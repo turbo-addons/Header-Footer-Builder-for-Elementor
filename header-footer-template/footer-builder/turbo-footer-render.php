@@ -51,12 +51,6 @@ add_action( 'template_redirect', function () {
         $GLOBALS['tahefobu_footer_template_id'] = $matched_footer;
         $GLOBALS['tahefobu_footer_rendered']    = true;
 
-        // Enqueue the Elementor post CSS for the footer template.
-        if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
-            $css_file = new \Elementor\Core\Files\CSS\Post( $matched_footer );
-            $css_file->enqueue();
-        }
-
         // Tell Elementor's atomic styles system that this post will be rendered.
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Elementor's own hook
         do_action( 'elementor/post/render', $matched_footer );
@@ -108,6 +102,13 @@ add_action( 'wp_enqueue_scripts', function () {
     // Scoped so it never hides our own footer markup or <footer> elements in
     // post content / comments / widgets (see tahefobu_theme_hide_css()).
     wp_add_inline_style( $handle, tahefobu_theme_hide_css( 'footer' ) );
+
+    // Must run after Elementor registers 'elementor-frontend' (priority 5): earlier, Elementor
+    // echoes inline CSS straight into the response (robots.txt, sitemaps, feeds, before the doctype).
+    if ( ! empty( $GLOBALS['tahefobu_footer_template_id'] ) && class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+        $css_file = new \Elementor\Core\Files\CSS\Post( $GLOBALS['tahefobu_footer_template_id'] );
+        $css_file->enqueue();
+    }
 }, 20 );
 
 /**
